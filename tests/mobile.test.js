@@ -297,3 +297,29 @@ mobile(
     assert.equal(await page.evaluate(() => scrollY), 0);
   },
 );
+
+mobile(
+  "run and graph controls have touch-sized targets in both densities",
+  async ({ page, go, button }) => {
+    await go("#lab");
+    for (const compact of [false, true]) {
+      if (compact) await page.getByRole("switch", { name: "Compact" }).tap();
+      for (const name of [
+        "Baseline",
+        "Revised",
+        "Zoom in",
+        "Zoom out",
+        "Flow",
+        "Orbit",
+        "Reset",
+      ]) {
+        await target(button(name), 36, 36);
+      }
+      await button("Replay").tap();
+      await button("Pause").tap();
+      await page.getByLabel("Run playhead").tap();
+      await button("Baseline").tap();
+      await button("Revised").tap();
+    }
+  },
+);

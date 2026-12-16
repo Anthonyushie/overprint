@@ -22,6 +22,12 @@
   border: 1px solid var(--op-edge);
   font: 12px var(--op-mono);
 }
+@media (pointer: coarse) {
+  .op-net-bar button {
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
 .op-net-bar button[aria-pressed="true"] {
   background: var(--op-selected);
   color: var(--op-on-selected);
