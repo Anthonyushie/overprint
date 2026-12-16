@@ -18,11 +18,31 @@ Choose new output paths. The CLI refuses to replace an existing file. The same o
 
 Copy [the token document](../src/tokens.json). Retain the scales and clone a theme under a fresh key such as `overprint-lake`. Each role takes a six-digit hex value. Keep every scale ascending and preserve its length. Run the token compiler. Load the generated sheet after the core stylesheet and set `data-theme="overprint-lake"` on the section with class `op`. The bundled theme names also work as classes. Choose one theme per element.
 
-Body text and secondary text use ink and muted. Use edge for control boundaries, rule for decorative dividers and action for interactive emphasis. Use the five spot colours for graphics. Never assume a spot is a legible text colour. Mono has zero chroma. Night uses a Tokyo Night palette with indigo panels, a darker rail, periwinkle text, cyan and violet plots. Use primary with on-primary, and selected with on-selected. Existing custom palettes derive these pairs from ink and paper until you set them explicitly.
+Body text and secondary text use ink and muted. Use edge for control boundaries, rule for decorative dividers and action for interactive emphasis. Use the five spot colours for graphics. Never assume a spot is a legible text colour. Mono has zero chroma. Night uses a near-black plum ground. Rail, panel and well get progressively lighter. Set ordinary text in neutral ink, reserve lilac and orchid for actions and selection, and use teal and violet to compare series. Keep illustration and status colours separate. Use primary with on-primary, and selected with on-selected. Existing custom palettes derive these pairs from ink and paper until you set them explicitly.
 
 Set `finish="paper"` on Surface or `data-finish="paper"` on the outer .op element for a fine grain. It uses a local monochrome tile, ignores pointer events and disappears in print and forced colours. Use one paper layer per page. Motion follows the reduced motion preference. The compiler checks text, action pairs and essential boundaries. Check the final composition in the browser as well.
 
 Space, type, radius, layout and depth steps use pixels. Motion uses milliseconds. Reference the scale with `var(--op-space-4)` or `var(--op-motion-0)`. Choose compact density for repeated rows with `data-density="compact"`. Keep the more generous default for touch-heavy views. Use wrapping rows and the responsive grid. An overflowing table should scroll inside its labelled region.
+
+## Size and align a view
+
+Choose one density for a row. The control scale maps steps 0 through 4 to 32, 36, 40, 44 and 52 CSS pixels. These are minimum outer heights, including borders. Let long labels wrap and increase the row height.
+
+| Variant | Comfortable | Compact | Workspace at 780px and below, both densities |
+| --- | ---: | ---: | ---: |
+| Library button, input or tab | 44 | 32 | Inherit density |
+| Cards title action and period group | 44 | 32 | 40 |
+| Press title action and period group | 36 | 32 | 40 |
+| Toolbar, job filters and graph tools | 36 | 32 | 40 |
+| Library panel padding | 20 | 8 | Inherit density |
+| Library grid gap | 24 | 8 | Inherit density |
+
+Use a 4px spacing rhythm and a 20px line box for field and button labels. Centre icons on the label line. Count the enclosing frame once for a segmented group. Keep hairlines at 1px. On narrow phones the menu and inbox can use 36px of width while retaining their 40px height.
+
+- Centre example navigation, covers and footers on the 1240px measure (`--op-measure-0`). Reserve 3vw on each side, clamped to 16–48px. Cover text uses a 24–64px inset and a 52px action. The theme group is 44px high, or 40px through 740px.
+- Centre the workspace on the 1600px measure (`--op-measure-1`) **after** reserving the rail. Use the same outer gutter for the toolbar and main grid. Compact uses 16px on desktop. At phone widths use 16px for comfortable and 12px for compact. Put metadata above the title row and centre the action on the heading itself.
+- From 1200px, use four metric columns. Align the chart and Lab canvas to the first three and start the adjacent panel on the fourth. Centre a sparkline beside its value. Match the first and last ticks to the plot edges. Supply a `legend` to the Solid `Chart` to pair the key with the live reading. They wrap together below the plot. Keep `label` meaningful for assistive technology.
+- Align the first checkbox to the section heading. Apply `op-number` to the header and cells of a numeric column. Put the sort arrow before the label so the last digit stays on the right guide. At small widths let the labelled table scroll independently.
 
 ## Compose a workflow
 
