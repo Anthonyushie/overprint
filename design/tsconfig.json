@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["@figma/plugin-typings"],
+    "lib": ["ES2023"],
+    "noEmit": true
+  },
+  "include": ["plugin.ts"]
+}

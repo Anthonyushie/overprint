@@ -29,3 +29,13 @@ execFileSync(
   { stdio: "inherit" },
 );
 console.log("Built private library");
+
+import { build } from "esbuild";
+await build({
+  entryPoints: ["design/plugin.ts"],
+  outfile: "dist/design/plugin.js",
+  format: "iife",
+  target: "es2018",
+  bundle: true,
+});
+await copyFile("design/manifest.json", "dist/design/manifest.json");
