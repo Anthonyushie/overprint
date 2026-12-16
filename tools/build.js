@@ -39,3 +39,5 @@ await build({
   bundle: true,
 });
 await copyFile("design/manifest.json", "dist/design/manifest.json");
+
+await import("./site.js");
