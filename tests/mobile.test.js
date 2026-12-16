@@ -124,3 +124,37 @@ mobile(
     assert.equal(await page.locator("dialog[open]").count(), 0);
   },
 );
+
+mobile(
+  "mobile job filters and editor use readable fields and save a draft",
+  async ({ go, page, button }) => {
+    await go("#jobs");
+    await button("New job").tap();
+    const dialog = page.getByRole("dialog");
+    for (const el of await page
+      .locator(".filters .op-input,dialog[open] .op-input")
+      .all()) {
+      assert.ok(
+        await el.evaluate(
+          (e) => parseFloat(getComputedStyle(e).fontSize) >= 16,
+        ),
+      );
+    }
+    const title = dialog.getByLabel("Job title");
+    await title.tap();
+    await title.fill("   ");
+    await dialog.getByLabel("Sheets").tap();
+    await dialog.getByText(/Spaces alone/).waitFor();
+    assert.ok(await button("Create job").isDisabled());
+    await title.fill("Synthetic proof");
+    await button("Create job").tap();
+    await page
+      .locator(".job-name")
+      .filter({ hasText: "Synthetic proof" })
+      .waitFor();
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      320,
+    );
+  },
+);

@@ -736,6 +736,10 @@
     font-size: 12px;
     padding: 6px;
   }
+  .desk .queue .filters .op-input {
+    font-size: 16px;
+    min-height: 38px;
+  }
   .desk .bar.foot {
     gap: 6px;
   }

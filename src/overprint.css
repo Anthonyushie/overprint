@@ -168,6 +168,11 @@
   padding: var(--op-field-pad) 12px;
   font-weight: 400;
 }
+@media (pointer: coarse) {
+  .op .op-input {
+    font-size: max(1em, 16px);
+  }
+}
 .op .op-input::placeholder {
   color: var(--op-muted);
 }

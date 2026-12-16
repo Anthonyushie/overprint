@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Raised touch field text to at least 16px in forms and job filters, including native selects.
 - Enlarged row and page checkboxes and sorting controls in mobile job tables.
 - Increased tap areas for navigation, notifications, commands and theme choices in both workspace layouts.
 - Widened the Lab link in the mobile navigation without moving it to a separate row.
