@@ -243,6 +243,20 @@ try {
       .getAttribute("aria-selected"),
     "true",
   );
+  const sample = page.getByRole("slider", { name: "Print run sample" });
+  await sample.focus();
+  await sample.press("ArrowLeft");
+  assert.match(await sample.getAttribute("aria-valuetext"), /Th · 0 sheets/);
+  await sample.press("ArrowLeft");
+  assert.match(await sample.getAttribute("aria-valuetext"), /We · n\/a/);
+  await button("Bars").click();
+  assert.equal(await page.locator(".op-column").count(), 4);
+  await button("Line").click();
+  await page.locator(".op-chart summary").click();
+  await page
+    .locator(".op-chart")
+    .getByRole("cell", { name: "n/a", exact: true })
+    .waitFor();
   await button("Mark ready").click();
   await button("Dismiss").click();
   await button("Paper notes").click();

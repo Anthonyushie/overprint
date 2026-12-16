@@ -29,7 +29,7 @@ Space, type, radius, layout and depth steps use pixels. Motion uses milliseconds
 | --- | --- | --- |
 | Check progress | Metric, Meter, Badge | Include the unit, limit and time window. A missing value gets words. Zero stays zero. |
 | Inspect activity | Timeline, Log, Drawer | Give entries a timestamp and outcome. Limit the log to a bounded recent slice. Provide full history separately. |
-| Compare quantities | Chart, Heatmap, Table | Plot equally spaced samples. Use a null for missing measurements. Give each point a short label and one shared unit. Heatmap counts are nonnegative. |
+| Compare quantities | Chart, Sparkline, Heatmap, Table | Plot equally spaced samples. Use a null for missing measurements. Give each point a short label and one shared unit. Set `previous` on each sample to trace a comparison. Use `mode="bar"` for counts. Keep a sparkline beside the number it summarises. Heatmap counts are nonnegative. |
 | Browse a collection | Input, Grid, Pagination, Drawer | Label the search field. Preserve filters while inspecting details. Start at page one. |
 | Change settings | Field controls, Switch, Notice | State what will change. Use a switch for immediate effects and checkboxes for selections. Describe the recovery action after a failure. |
 | Show a command | CommandPalette, Dialog, Button | Offer a visible trigger alongside any shortcut. Restore focus on Escape. Reserve modal dialogs for decisions. |

@@ -128,8 +128,14 @@
   {
     "name": "Chart",
     "group": "Data",
-    "usage": "Plot a time series. Label the unit. Leave a break at every missing value.",
-    "example": "<Chart label=\"Print run\" unit=\"sheets\" points={[{label:\"Mo\",value:3},{label:\"Tu\",value:7},{label:\"We\",value:null},{label:\"Th\",value:0},{label:\"Fr\",value:9}]}/>"
+    "usage": "Plot a time series. Inspect samples with the pointer or arrow keys. Null leaves a gap. The data table includes zeroes and previous values.",
+    "example": "<><Row><Button aria-pressed={!enabled()} onClick={()=>setEnabled(false)}>Line</Button><Button aria-pressed={enabled()} onClick={()=>setEnabled(true)}>Bars</Button></Row><Chart mode={enabled()?\"bar\":\"line\"} label=\"Print run\" unit=\"sheets\" points={[{label:\"Mo\",value:3,previous:5},{label:\"Tu\",value:7,previous:3},{label:\"We\",value:null,previous:2},{label:\"Th\",value:0,previous:4},{label:\"Fr\",value:9,previous:6}]}/></>"
+  },
+  {
+    "name": "Sparkline",
+    "group": "Data",
+    "usage": "Show the direction next to a metric. Label the trend and period. Use Chart for individual readings.",
+    "example": "<Row><strong>320 sheets</strong><Sparkline label=\"Output rose from 90 to 320 sheets in one week\" values={[90,180,120,210,300,235,320]}/></Row>"
   },
   {
     "name": "Heatmap",

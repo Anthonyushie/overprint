@@ -291,19 +291,6 @@
   flex-wrap: wrap;
   margin-bottom: 8px;
 }
-.op-chart ol {
-  display: flex;
-  flex-wrap: wrap;
-  list-style: none;
-  padding: 0;
-  margin: 8px 0;
-  gap: 8px;
-  font: var(--op-type-0)/1.5 var(--op-mono);
-}
-.op-chart li {
-  flex: 1;
-  white-space: nowrap;
-}
 .op-heat {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
@@ -606,5 +593,99 @@ body.op[data-finish="paper"]::after {
   .op-commands [aria-selected="true"] {
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+}
+
+.op .op-spark {
+  width: 100px;
+  display: block;
+  max-width: 100%;
+}
+.op-plot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  --plot-height: clamp(140px, 16vw, 208px);
+}
+.op-chart .op-graph {
+  position: relative;
+  min-width: 0;
+}
+.op-graph svg {
+  height: var(--plot-height);
+  color: var(--op-cyan);
+  background: none;
+}
+.op-graph input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  height: var(--plot-height);
+  width: 100%;
+  cursor: crosshair;
+  opacity: 0;
+}
+.op-graph:has(input:focus-visible) svg {
+  outline: 2px solid var(--op-action);
+  outline-offset: 2px;
+}
+.op-scale,
+.op-ticks,
+.op-reading {
+  display: flex;
+  justify-content: space-between;
+  font: 12px var(--op-mono);
+  color: var(--op-muted);
+  gap: 4px;
+}
+.op-scale {
+  flex-direction: column;
+  height: var(--plot-height);
+  padding-block: 2px;
+  text-align: right;
+}
+.op-ticks {
+  margin-block: 4px;
+  overflow-wrap: anywhere;
+}
+.op-chart summary {
+  cursor: pointer;
+  color: var(--op-muted);
+  font: 12px var(--op-mono);
+  padding-block: 6px;
+}
+.op-chart details {
+  margin-top: 8px;
+}
+.op-reading {
+  color: var(--op-cyan);
+}
+.op-stroke {
+  stroke-dasharray: 1;
+  animation: op-draw 0.65s ease-out;
+}
+.op-column {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: op-rise 0.38s ease-out;
+}
+@keyframes op-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes op-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@media (forced-colors: active) {
+  .op-graph svg path[stroke],
+  .op-graph svg circle,
+  .op-spark path {
+    stroke: CanvasText;
+  }
+  .op-column {
+    fill: Highlight;
   }
 }

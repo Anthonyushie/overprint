@@ -406,77 +406,293 @@ export function Meter(p: { label: string; value: number; max: number }) {
     </div>
   );
 }
+
 type Series = {
   label: string;
   unit: string;
-  points: { label: string; value: number | null }[];
+  points: { label: string; value: number | null; previous?: number | null }[];
 };
-export function Chart(p: Series) {
-  const bounds = () => {
-    const values = p.points.map((v) => v.value ?? 0);
-    return { low: Math.min(0, ...values), high: Math.max(0, ...values) };
+type Sample = number | null | undefined;
+// Close each filled segment at the baseline. Missing samples must stay empty.
+function trace(
+  values: Sample[],
+  x: (i: number) => number,
+  y: (n: number) => number,
+  fill = false,
+) {
+  let path = "";
+  values.forEach((v, i) => {
+    if (v == null) return;
+    const start = values[i - 1] == null;
+    const end = values[i + 1] == null;
+    if (start && fill) path += "M" + x(i) + " " + y(0);
+    path += (start && !fill ? "M" : "L") + x(i) + " " + y(v);
+    if (end && fill) path += "L" + x(i) + " " + y(0) + "Z";
+  });
+  return path;
+}
+export function Sparkline(p: { values: number[]; label: string }) {
+  const path = createMemo(() => {
+    const lo = Math.min(...p.values),
+      hi = Math.max(...p.values);
+    return trace(
+      p.values,
+      (i) => 2 + (96 * i) / (p.values.length - 1 || 1),
+      (v) => (hi === lo ? 16 : 29 - (26 * (v - lo)) / (hi - lo)),
+    );
+  });
+  return (
+    <svg role="img" aria-label={p.label} class="op-spark" viewBox="0 0 100 32">
+      <path
+        class="op-stroke"
+        d={path()}
+        pathLength="1"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      <Show when={p.values.length === 1}>
+        <circle cx="50" cy="16" r="2" fill="currentColor" />
+      </Show>
+    </svg>
+  );
+}
+export function Chart(p: Series & { mode?: "line" | "bar" }) {
+  const gradient = createUniqueId();
+  const [cursor, setCursor] = createSignal<number>();
+  const last = () => p.points.length - 1;
+  const selected = () => Math.min(cursor() ?? last(), last());
+  const compare = createMemo(() =>
+    p.points.some((v) => v.previous !== undefined),
+  );
+  const limits = createMemo(() => {
+    let low = 0,
+      high = 0;
+    for (const { value, previous } of p.points) {
+      low = Math.min(low, value ?? 0, previous ?? 0);
+      high = Math.max(high, value ?? 0, previous ?? 0);
+    }
+    return { low, high: high === low ? 1 : high };
+  });
+  const bars = () => p.mode === "bar";
+  const gap = () => 600 / Math.max(p.points.length, 1);
+  const x = (i: number) =>
+    last() === 0 ? 300 : bars() ? (i + 0.5) * gap() : 6 + (588 * i) / last();
+  const y = (n: number) =>
+    168 - (158 * (n - limits().low)) / (limits().high - limits().low);
+  const current = createMemo(() => p.points.map((a) => a.value));
+  const read = (v: Sample) =>
+    v == null ? "n/a" : v.toLocaleString("en-US", { maximumFractionDigits: 3 });
+  const summary = () => {
+    const item = p.points[selected()];
+    if (!item) return "";
+    return (
+      item.label +
+      " · " +
+      read(item.value) +
+      " " +
+      p.unit +
+      (compare() ? " · Previous " + read(item.previous) : "")
+    );
   };
-  const pos = (i: number, v: number) => {
-    const { low, high } = bounds();
-    return [
-      p.points.length === 1 ? 250 : 10 + (i * 480) / (p.points.length - 1),
-      132 - ((v - low) * 120) / (high - low || 1),
-    ];
-  };
-  const line = () =>
-    p.points
-      .map((a, i) =>
-        a.value === null
-          ? ""
-          : (p.points[i - 1]?.value == null ? "M" : "L") +
-            pos(i, a.value).join(" "),
-      )
-      .join(" ");
+  const ticks = createMemo(() =>
+    p.points.flatMap((a, i) =>
+      i === last() ||
+      (i % Math.ceil(p.points.length / 4) === 0 &&
+        i < last() - Math.floor(last() / 8))
+        ? [a.label]
+        : [],
+    ),
+  );
   return (
     <figure class="op-chart">
       <figcaption>
         <strong>{p.label}</strong>
-        <span class="op-meta">{p.unit}</span>
+        <span class="op-reading">{summary()}</span>
       </figcaption>
       <Show
-        when={p.points.some((v) => v.value !== null)}
+        when={p.points.some((v) => v.value !== null || v.previous != null)}
         fallback={<span>No readings available.</span>}
       >
-        <svg viewBox="0 0 500 144" aria-hidden="true">
-          <path
-            d={"M8 " + pos(0, 0)[1] + "h484"}
-            stroke="var(--op-edge)"
-            stroke-dasharray="4 4"
-          />
-          <path d={line()} stroke="currentColor" stroke-width="3" fill="none" />
-          <For each={p.points}>
-            {(a, i) => (
-              <Show when={a.value !== null}>
-                <circle
-                  cx={pos(i(), a.value!)[0]}
-                  cy={pos(i(), a.value!)[1]}
-                  r="5"
-                  fill="currentColor"
-                >
-                  <title>{a.label + " · " + a.value + " " + p.unit}</title>
-                </circle>
+        <div class="op-plot">
+          <div class="op-scale" aria-hidden="true">
+            <span>{read(limits().high)}</span>
+            <span>{read(limits().low)}</span>
+          </div>
+          <div class="op-graph">
+            <svg
+              viewBox="0 0 600 178"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="currentColor" stop-opacity=".3" />
+                  <stop
+                    offset="1"
+                    stop-color="currentColor"
+                    stop-opacity=".015"
+                  />
+                </linearGradient>
+              </defs>
+              <For each={[10, 49.5, 89, 128.5, 168]}>
+                {(v) => (
+                  <path
+                    d={"M0 " + v + "h600"}
+                    stroke="var(--op-rule)"
+                    stroke-dasharray="3 4"
+                  />
+                )}
+              </For>
+              <path d={"M0 " + y(0) + "h600"} stroke="var(--op-edge)" />
+              <Show when={!bars()}>
+                <path
+                  d={trace(current(), x, y, true)}
+                  fill={"url(#" + gradient + ")"}
+                />
+                <path
+                  class="op-stroke"
+                  pathLength="1"
+                  d={trace(current(), x, y)}
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linejoin="round"
+                  fill="none"
+                />
               </Show>
-            )}
-          </For>
-        </svg>
+              <For each={p.points}>
+                {(a, i) => (
+                  <Show when={a.value !== null}>
+                    <Show
+                      when={bars()}
+                      fallback={
+                        <Show
+                          when={
+                            last() < 15 ||
+                            selected() === i() ||
+                            p.points[i() - 1]?.value == null ||
+                            p.points[i() + 1]?.value == null
+                          }
+                        >
+                          <circle
+                            cx={x(i())}
+                            cy={y(a.value!)}
+                            r={selected() === i() ? 5 : 3}
+                            fill="var(--op-panel)"
+                            stroke="currentColor"
+                            stroke-width="2"
+                          />
+                        </Show>
+                      }
+                    >
+                      <rect
+                        class="op-column"
+                        x={x(i()) - gap() * 0.34}
+                        y={Math.min(y(a.value!), y(0))}
+                        width={gap() * 0.68}
+                        height={Math.max(1, Math.abs(y(a.value!) - y(0)))}
+                        fill="currentColor"
+                        opacity={selected() === i() ? 1 : 0.78}
+                      />
+                    </Show>
+                  </Show>
+                )}
+              </For>
+              <Show when={compare()}>
+                <path
+                  d={trace(
+                    p.points.map((a) => a.previous),
+                    x,
+                    y,
+                  )}
+                  stroke="var(--op-violet)"
+                  stroke-width="2"
+                  stroke-dasharray="5 4"
+                  fill="none"
+                />
+                <For each={p.points}>
+                  {(a, i) => (
+                    <Show
+                      when={
+                        a.previous != null &&
+                        (selected() === i() ||
+                          p.points[i() - 1]?.previous == null ||
+                          p.points[i() + 1]?.previous == null)
+                      }
+                    >
+                      <rect
+                        x={x(i()) - 3}
+                        y={y(a.previous!) - 3}
+                        width="6"
+                        height="6"
+                        fill="var(--op-violet)"
+                      />
+                    </Show>
+                  )}
+                </For>
+              </Show>
+              <path
+                d={"M" + x(selected()) + " 6v164"}
+                stroke="var(--op-ink)"
+                stroke-dasharray="3 4"
+              />
+            </svg>
+            <Show when={last() > 0}>
+              <input
+                type="range"
+                min="0"
+                max={last()}
+                value={selected()}
+                aria-label={p.label + " sample"}
+                aria-valuetext={summary()}
+                onInput={(e) => setCursor(e.currentTarget.valueAsNumber)}
+                onPointerMove={(e) => {
+                  if (e.pointerType !== "mouse" || e.buttons) return;
+                  const ratio = e.offsetX / e.currentTarget.clientWidth;
+                  setCursor(
+                    Math.max(
+                      0,
+                      Math.min(
+                        last(),
+                        bars()
+                          ? Math.floor(ratio * p.points.length)
+                          : Math.round(ratio * last()),
+                      ),
+                    ),
+                  );
+                }}
+                onPointerLeave={(e) => {
+                  if (!e.currentTarget.matches(":focus-visible"))
+                    setCursor(undefined);
+                }}
+                onBlur={() => setCursor(undefined)}
+              />
+            </Show>
+            <div class="op-ticks" aria-hidden="true">
+              <For each={ticks()}>{(label) => <span>{label}</span>}</For>
+            </div>
+          </div>
+        </div>
       </Show>
-      <ol>
-        <For each={p.points}>
-          {(a) => (
-            <li>
-              {a.label} {a.value ?? "n/a"}
-            </li>
-          )}
-        </For>
-      </ol>
+      <details>
+        <summary>Data table · {p.unit}</summary>
+        <Table
+          caption={p.label}
+          columns={
+            compare() ? ["Sample", "Current", "Previous"] : ["Sample", "Value"]
+          }
+          rows={p.points.map((a) => [
+            a.label,
+            read(a.value),
+            ...(compare() ? [read(a.previous)] : []),
+          ])}
+        />
+      </details>
     </figure>
   );
 }
+
 export function Heatmap(p: Series) {
   const high = () => Math.max(1, ...p.points.map((a) => a.value ?? 0));
   return (

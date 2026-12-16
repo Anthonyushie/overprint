@@ -88,7 +88,7 @@ export function Workshop() {
             </For>
             <Chart
               label="Sessions selected"
-              unit="per hour"
+              unit="per session"
               points={events.map((e) => ({
                 label: e[0],
                 value: +saved().includes(e[0]),
