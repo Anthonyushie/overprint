@@ -4,3 +4,10 @@ dist/
 .DS_Store
 *.tgz
 test-results/
+.env
+.env.*
+!.env.example
+*.local
+npm-debug.log*
+coverage/
+playwright-report/
