@@ -3,6 +3,7 @@ import {
   createMemo,
   createSignal,
   For,
+  Index,
   Show,
   Match,
   Switch,
@@ -72,6 +73,9 @@ function Band(p: {
     </div>
   );
 }
+function delta(n: number | null) {
+  return n === null ? "New" : (n > 0 ? "↗ +" : n < 0 ? "↘ " : "→ ") + n + "%";
+}
 function Insights(p: { studio: Studio; press: boolean }) {
   const s = p.studio;
   const [metric, setMetric] = createSignal(0);
@@ -110,31 +114,26 @@ function Insights(p: { studio: Studio; press: boolean }) {
   return (
     <>
       <div class="metrics" role="group" aria-label="Choose a metric to chart">
-        <For each={rows()}>
+        <Index each={rows()}>
           {(m, i) => (
             <button
               class="stat sheet"
-              aria-pressed={metric() === i()}
-              onClick={() => setMetric(i())}
-              style={{ "--series": "var(--op-" + m.color + ")" }}
+              aria-pressed={metric() === i}
+              onClick={() => setMetric(i)}
+              style={{ "--series": "var(--op-" + m().color + ")" }}
             >
-              <span>{m.name}</span>
-              <strong>{fmt(m.total)}</strong>
-              <small data-down={(m.change ?? 0) < 0}>
-                {m.change == null
-                  ? "New"
-                  : (m.change > 0 ? "↗ +" : m.change < 0 ? "↘ " : "→ ") +
-                    m.change +
-                    "%"}{" "}
-                <span>vs prior {s.period()}d</span>
+              <span>{m().name}</span>
+              <strong>{fmt(m().total)}</strong>
+              <small data-down={(m().change ?? 0) < 0}>
+                {delta(m().change)} <span>vs prior {s.period()}d</span>
               </small>
               <Sparkline
-                label={m.name + " in the last " + s.period() + " days"}
-                values={m.values}
+                label={m().name + " in the last " + s.period() + " days"}
+                values={m().values}
               />
             </button>
           )}
-        </For>
+        </Index>
       </div>
       <div class="visuals">
         <section class="chart-panel sheet">
@@ -151,16 +150,12 @@ function Insights(p: { studio: Studio; press: boolean }) {
             <span>Current</span>
             <span>Previous {s.period()} days</span>
           </div>
-          <Show when={plot()} keyed>
-            {(m) => (
-              <Chart
-                mode={mode() === "Line" ? "line" : "bar"}
-                label={m.name}
-                unit={metric() === 0 ? "sheets" : "jobs"}
-                points={m.points}
-              />
-            )}
-          </Show>
+          <Chart
+            mode={mode() === "Line" ? "line" : "bar"}
+            label={plot().name}
+            unit={metric() === 0 ? "sheets" : "jobs"}
+            points={plot().points}
+          />
           <Show when={metric() === 3}>
             <p class="op-help">Large runs have at least 500 sheets.</p>
           </Show>

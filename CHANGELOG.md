@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Route changes animate only the page, while live metric and chart updates keep their elements and focus.
 - Added FrostPanel and a shared frosted backdrop for dialogs, drawers and command search. Reduced transparency uses opaque surfaces.
 - Added an opt-in Press and Cards comparison using the same sample jobs and filters. The standard preview keeps its existing layout.
 - Added a responsive studio admin example and shared workspace navigation. Compare periods, edit sample print jobs, export filtered rows and record deliveries.

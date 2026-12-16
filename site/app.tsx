@@ -119,13 +119,30 @@ function App() {
     setCommands(false);
     location.hash = slug;
   };
+  let entrance: Animation | undefined;
   function navigate() {
     if (compare) setPress(layout() === "press");
     setCommands(false);
     studio.setEditing(undefined);
     if (location.hash !== "#components") setQuery("");
     setPage(location.hash.slice(1));
-    document.querySelector("main")?.focus({ preventScroll: true });
+    const main = document.querySelector("main");
+    main?.focus({ preventScroll: true });
+    entrance?.cancel();
+    if (main && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      entrance = main.animate(
+        [
+          { opacity: 0.68, transform: "translateY(5px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        {
+          duration: parseFloat(
+            getComputedStyle(main).getPropertyValue("--op-motion-1"),
+          ),
+          easing: "cubic-bezier(.2,.75,.25,1)",
+        },
+      );
+    }
     window.scrollTo(0, 0);
   }
   const actions = (): Command[] => [

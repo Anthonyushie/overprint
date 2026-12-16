@@ -326,7 +326,15 @@ try {
   await density.uncheck();
   const sheets = await count(0);
   const n = await count(1);
+  const originalPlot = await page
+    .locator(".chart-panel .op-graph")
+    .elementHandle();
   await button("7D").click();
+  assert.ok(await originalPlot.evaluate((n) => n.isConnected));
+  assert.equal(
+    await page.locator("main").evaluate((el) => el.getAnimations().length),
+    0,
+  );
   assert.ok((await count(0)) < sheets);
   await page.locator(".stat").nth(1).click();
   await button("Bars").click();
