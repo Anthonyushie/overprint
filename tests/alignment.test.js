@@ -80,6 +80,15 @@ test("shared alignment guides across themes, layouts and densities", async (t) =
         near(g.title.x, g.metrics.x, label + " title");
         if (width > 780)
           near(g.title.cy, g.actions.cy, label + " title actions");
+        const utility = width <= 780 ? 40 : compact ? 32 : 36;
+        for (const item of g.toolbar) near(item.h, utility, label + " toolbar");
+        near(g.actions.h, g.band.h, label + " action row");
+        near(
+          g.actions.h,
+          width <= 780 ? 40 : compact ? 32 : layout === "press" ? 36 : 44,
+          label + " primary",
+        );
+        for (const item of g.filters) near(item.h, utility, label + " filters");
       }
     }
   }

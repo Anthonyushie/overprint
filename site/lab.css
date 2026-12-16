@@ -137,9 +137,6 @@
     width: 100%;
     justify-content: space-between;
   }
-  .desk .lab .band button {
-    min-height: 36px;
-  }
   .lab .op-net-bar {
     gap: 10px;
   }

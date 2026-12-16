@@ -7,6 +7,9 @@
   --gap: var(--op-flow);
   --rail-width: 212px;
   --top: 72px;
+  --utility: var(--op-control-1);
+  --title-hit: var(--op-hit);
+  --group-frame: var(--op-space-2);
   display: grid;
   grid-template-columns: var(--rail-width) minmax(0, 1fr);
   min-height: 100dvh;
@@ -19,8 +22,9 @@
 [data-density="compact"] .desk {
   --rim: 16px;
   --top: 52px;
+  --utility: var(--op-control-0);
   --pad: 12px;
-  --gap: 9px;
+  --gap: var(--op-space-2);
 }
 .rail {
   background: var(--op-rail);
@@ -141,13 +145,15 @@
 }
 .desk .crumb .op-button {
   padding: 4px;
-  width: 30px;
+  width: var(--utility);
+  min-height: var(--utility);
+  flex: none;
 }
 .desk .crumb .menu {
   display: none;
 }
 .desk .launch {
-  min-height: 34px;
+  min-height: var(--utility);
   margin-left: auto;
   min-width: 150px;
   flex: 1;
@@ -163,15 +169,20 @@
   padding: 0 4px;
   background: var(--op-well);
 }
+.desk :is(.themes, .band) button {
+  min-height: calc(var(--group-hit, var(--utility)) - var(--group-frame));
+  line-height: var(--op-space-4);
+}
 .desk .themes button {
   font-size: 12px;
-  padding: 5px 9px;
+  padding: 2px 9px;
 }
 .desk .themes i {
   width: 10px;
   height: 10px;
 }
 .view-options .op-check {
+  min-height: var(--utility);
   font-size: 13px;
   gap: 6px;
 }
@@ -211,6 +222,7 @@
   margin: 0;
 }
 .desk .page-title {
+  --group-hit: var(--title-hit);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   row-gap: var(--op-space-2);
@@ -245,8 +257,8 @@
 .desk .op-dialog .op-row {
   flex-wrap: wrap;
 }
-.desk .op-button,
-.desk .op-input {
+.desk .page-title .op-button {
+  min-height: var(--title-hit);
 }
 .desk .op-button[data-tone="primary"] {
   font-weight: 600;
@@ -287,7 +299,6 @@
   padding: 0;
 }
 .band button {
-  min-height: 26px;
   padding: 2px 10px;
   color: var(--op-muted);
   font: 500 12px var(--op-mono);
@@ -491,9 +502,9 @@
 }
 .queue :is(.op-button, .op-input) {
   width: auto;
-  min-height: 34px;
+  min-height: var(--utility);
   font-size: 13px;
-  padding: 6px 10px;
+  padding: var(--op-space-1) 10px;
 }
 .queue input[type="search"] {
   min-width: 0;
@@ -661,7 +672,6 @@
     justify-self: start;
     margin: 0;
     padding: 4px 8px;
-    min-height: 32px;
   }
   .desk .themes,
   .desk .view-options {
@@ -669,10 +679,9 @@
     justify-self: end;
   }
   .desk .themes button {
-    padding: 5px 8px;
+    padding: 2px 8px;
   }
   .view-options .op-check {
-    min-height: 32px;
     font-size: 12px;
   }
   .desk,
@@ -681,7 +690,6 @@
     --rim: var(--op-space-4);
   }
   [data-density="compact"] .desk {
-    --top: 96px;
     --rim: var(--op-space-3);
   }
   .metrics,
@@ -702,7 +710,6 @@
   }
   .desk .page-title .op-button {
     font-size: 13px;
-    min-height: 36px;
     padding: 7px 10px;
   }
   .breakdown {
@@ -746,7 +753,6 @@
   }
   .desk .queue .filters .op-input {
     font-size: 16px;
-    min-height: 38px;
   }
   .desk .bar.foot {
     gap: 6px;
@@ -804,7 +810,7 @@
     display: none;
   }
   .desk .themes button {
-    padding: 5px 6px;
+    padding: 2px 6px;
   }
   .desk .donut {
     width: 106px;
@@ -854,19 +860,28 @@
   }
 }
 @media (max-width: 780px) {
+  .desk,
+  [data-density="compact"] .desk {
+    --utility: var(--op-control-2);
+    --title-hit: var(--utility);
+  }
   .desk .tools .crumb .op-button {
-    width: 36px;
-    min-height: 36px;
-    flex: none;
+    /* Keep the two comparison groups on the first row at 320px. */
+    width: var(--op-control-1);
   }
   .desk .tools .launch {
-    min-width: 36px;
+    min-width: var(--op-control-2);
     width: max-content;
-    min-height: 36px;
+  }
+  .page-title .band {
+    --group-frame: var(--op-space-1);
+    padding: 1px;
+  }
+  .page-title .band button {
+    min-width: var(--op-control-1);
   }
   .desk .tools :is(.themes, .band) button {
-    min-width: 32px;
-    min-height: 32px;
+    min-width: var(--op-control-0);
   }
   .desk .page-title {
     grid-template-columns: minmax(0, 1fr);
@@ -949,7 +964,7 @@
   }
   .op .kit-groups button {
     font-size: 12px;
-    padding: 5px 8px;
+    padding: 2px 8px;
   }
   .kitchen .page-title .op-row {
     gap: 6px;

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Segmented controls, switches, search fields, selects and buttons share row heights in Cards and Press.
 - The sticky toolbar follows the workspace on ultrawide displays. Titles and actions share a row below the metadata, with stacked controls on phones.
 - Added control and measure scales for the web and design samples. Older custom palettes inherit the new sizes.
 - Paper grain is lighter on dark surfaces. The three showcases now draw backgrounds, headings and shadows from the active Night palette.

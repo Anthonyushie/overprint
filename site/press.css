@@ -40,7 +40,6 @@
   }
   .tools .layout-choice button {
     padding-inline: 7px;
-    min-height: 26px;
   }
 }
 @media (max-width: 390px) {
@@ -77,11 +76,11 @@
 }
 .press .desk {
   --top: 56px;
-  --field-size: 34px;
+  --title-hit: var(--utility);
+  --field-size: var(--utility);
 }
 .press[data-density="compact"] .desk {
   --top: 46px;
-  --field-size: 29px;
 }
 .press .desk .logo {
   font-size: 19px;
@@ -148,6 +147,7 @@
 }
 .press .desk .themes,
 .press .desk .band {
+  --group-frame: 2px;
   padding: 0;
   gap: 0;
   background: none;
@@ -164,7 +164,6 @@
   letter-spacing: 0.04em;
 }
 .press .desk :is(.band, .themes) button {
-  min-height: calc(var(--field-size) - 2px);
   padding: 4px 10px;
   color: var(--op-ink);
 }
@@ -186,7 +185,7 @@
   min-height: var(--field-size);
 }
 .press .desk .op-button {
-  padding: 6px 10px;
+  padding: 4px 10px;
 }
 .press .desk .op-input {
   padding-block: 4px;
@@ -488,7 +487,6 @@
   .press[data-density="compact"] .desk {
     --top: 98px;
     --space: 18px;
-    --field-size: 34px;
   }
   .press .desk .tools {
     padding-block: 6px;
