@@ -1,0 +1,152 @@
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { chromium, webkit } from "playwright";
+import { preview } from "../tools/preview.js";
+
+let server, url, browser;
+before(async () => {
+  ({ server, url } = await preview());
+  browser = process.env.WEBKIT_PATH
+    ? await webkit.launch({ executablePath: process.env.WEBKIT_PATH })
+    : await chromium.launch({ channel: "chromium" });
+});
+after(async () => {
+  await browser?.close();
+  server?.close();
+});
+
+async function room(t, width = 320, route = "?theme=night#proof") {
+  const p = await browser.newPage({
+    viewport: { width, height: 768 },
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: "reduce",
+  });
+  t.after(() => p.close());
+  const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  t.after(() => assert.deepEqual(errors, []));
+  p.setDefaultTimeout(6000);
+  await p.goto(url + route);
+  await p.locator("h1").waitFor();
+  return {
+    p,
+    button: (name) => p.getByRole("button", { name, exact: true }),
+    draft: p.getByRole("textbox", { name: "Message Folio" }),
+  };
+}
+
+test("sample selection links count, share, rank and interval views", async (t) => {
+  const { p, button } = await room(t);
+  const slider = p.getByRole("slider", { name: "Daily run sample" });
+  await slider.waitFor();
+  assert.match(
+    await slider.getAttribute("aria-valuetext"),
+    /Jun 28, 210 sheets/,
+  );
+  await slider.press("Home");
+  assert.match(await p.locator(".op-ranks figcaption").innerText(), /Jun 1/);
+  await button("14 days").tap();
+  assert.equal(await slider.getAttribute("max"), "13");
+  assert.match(await slider.getAttribute("aria-valuetext"), /Jun 15/);
+  await button("Share").tap();
+  assert.match(await slider.getAttribute("aria-valuetext"), /%/);
+  const legend = p.locator(".op-series button").first();
+  await legend.tap();
+  assert.equal(await legend.getAttribute("aria-pressed"), "true");
+  assert.ok(
+    (await p.locator(".op-composition rect[opacity='0.24']").count()) > 0,
+  );
+  await legend.tap();
+  await slider.tap({ position: { x: 8, y: 60 } });
+  assert.equal(await slider.inputValue(), "0");
+  const colours = await p.evaluate(() =>
+    [...document.querySelectorAll(".op-ranks li")].map((item) => {
+      const name = item.querySelector("span:nth-child(2)").textContent;
+      const key = Array.from(
+        document.querySelectorAll(".op-series button"),
+      ).find((b) => b.textContent.includes(name));
+      return (
+        getComputedStyle(item.querySelector(".op-track b")).backgroundColor ===
+        getComputedStyle(key.querySelector("i")).backgroundColor
+      );
+    }),
+  );
+  assert.deepEqual(colours, [true, true, true, true]);
+  await p.locator(".op-composition summary").tap();
+  assert.equal(await p.locator(".op-composition tbody tr").count(), 14);
+  assert.equal(
+    await p.evaluate(() => document.documentElement.scrollWidth),
+    320,
+  );
+});
+
+test("composer guards blank and composing input, cancels without losing a new draft", async (t) => {
+  const { p, button, draft } = await room(t, 390);
+  await button("Ask Folio").tap();
+  assert.ok(await draft.evaluate((el) => document.activeElement === el));
+  await draft.fill("   ");
+  assert.ok(await button("Send").isDisabled());
+  await draft.fill("<b>Compare</b>");
+  await draft.dispatchEvent("keydown", { key: "Enter", isComposing: true });
+  assert.equal(await draft.inputValue(), "<b>Compare</b>");
+  await draft.press("Shift+Enter");
+  assert.ok((await draft.inputValue()).includes("\n"));
+  await draft.press("Enter");
+  await button("Stop").waitFor();
+  await draft.fill("Follow up");
+  await button("Stop").tap();
+  assert.equal(await draft.inputValue(), "Follow up");
+  assert.equal(await p.locator(".op-message p b").count(), 0);
+  assert.equal(
+    await p.locator(".op-tool").getAttribute("data-state"),
+    "stopped",
+  );
+  await draft.press("Enter");
+  await p.locator('.op-tool[data-state="done"]').waitFor();
+  assert.match(await p.getByRole("log").innerText(), /210 sheets/);
+});
+
+test("approval keeps the requested sample and a declined proof never saves", async (t) => {
+  const { p, button, draft } = await room(t);
+  await button("Save proof").tap();
+  assert.equal(await draft.inputValue(), "Save proof");
+  await button("Send").tap();
+  await button("Approve once").waitFor();
+  await p.getByRole("slider").press("Home");
+  await button("Approve once").tap();
+  await p.getByText("Saved drafts (1)", { exact: true }).tap();
+  assert.match(await p.locator(".proof-assistant ol").innerText(), /Jun 28/);
+  await button("Save proof").tap();
+  await button("Send").tap();
+  await button("Decline").tap();
+  assert.equal(await p.locator(".proof-assistant ol li").count(), 1);
+  assert.match(await p.getByRole("log").innerText(), /Declined/);
+  await p.locator(".op-tool summary").tap();
+  assert.match(await p.locator(".op-tool dd").first().innerText(), /Jun 1/);
+  assert.equal(
+    await p.evaluate(() => document.documentElement.scrollWidth),
+    320,
+  );
+});
+
+test("tool retry recovers and the seven component examples remain discoverable", async (t) => {
+  const { p, button } = await room(t, 390, "?theme=mono&layout=press#proof");
+  await button("Check stock").tap();
+  await button("Send").tap();
+  await button("Retry").tap();
+  await p.locator('.op-tool[data-state="done"]').waitFor();
+  assert.match(await p.getByRole("log").innerText(), /Stock confirmed/);
+  for (const [group, count] of [
+    ["charts", 3],
+    ["conversation", 4],
+  ]) {
+    await p.goto(url + "?group=" + group + "#components");
+    await p.locator(".example").first().waitFor();
+    assert.equal(await p.locator(".example").count(), count);
+    assert.equal(
+      await p.evaluate(() => document.documentElement.scrollWidth),
+      390,
+    );
+  }
+});
