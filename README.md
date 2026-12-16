@@ -20,6 +20,7 @@ To compare two treatments of the same data, append `?layout=press&theme=pop#admi
 
 | Example | Try this | Phone |
 | --- | --- | --- |
+| [Proof room](docs/previews/proof.png) | Compare the daily mix, ask about one sample and review a draft. | [Night](docs/previews/mobile-proof.png) |
 | [Run explorer](docs/previews/lab.png) | Replay an image-caption trace, inspect a step and compare two evaluations. | [Pop](docs/previews/mobile-lab.png) |
 | [Print studio](docs/previews/admin.png) | Select a metric, compare periods, create a job and update the queue. | [Night](docs/previews/mobile-admin.png) |
 | [Paper Studies](docs/previews/showcase.png) | Inspect a print, save it and filter the collection. | [Pop](docs/previews/mobile-showcase.png) |
