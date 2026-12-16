@@ -238,5 +238,11 @@
     "group": "Charts",
     "usage": "Compare ordered parts of a total. Hover, drag or use the arrow keys to inspect a sample. Select a legend entry to highlight it. A missing part leaves a gap. The table keeps every measured value.",
     "example": "<Stack><Button aria-pressed={enabled()} onClick={()=>setEnabled(!enabled())}>Show shares</Button><StackedChart label=\"Edition mix\" unit=\"sheets\" mode={enabled()?\"share\":\"count\"} series={[\"Posters\",\"Books\",\"Cards\"]} points={[[12,8,2],[9,7,4],[14,9,7],[16,6,6],[8,10,4],[14,null,2],[9,12,4],[8,16,6],[11,14,2],[9,8,4],[13,7,4],[18,6,5]].map((values,i)=>({label:\"Jun \"+(i+1),values}))}/></Stack>"
+  },
+  {
+    "name": "RankedBars",
+    "group": "Charts",
+    "usage": "Rank counts against a common baseline. A vertical mark compares each value with its previous count. Supply a short history for an inline trend.",
+    "example": "<RankedBars label=\"Print orders\" unit=\"jobs\" items={[{label:\"Books\",value:84,previous:73,history:[30,52,44,79,64,84]},{label:\"Editions\",value:106,previous:86,history:[38,47,62,39,90,106]},{label:\"Cards\",value:49,previous:62,history:[12,30,48,76,55,49]}]}/>"
   }
 ]

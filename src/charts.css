@@ -62,3 +62,65 @@
     outline: 2px solid Highlight;
   }
 }
+
+.op-ranks ol {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+.op-ranks li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 16%) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding-block: var(--op-cell);
+  border-top: 1px solid var(--op-rule);
+  overflow-wrap: anywhere;
+}
+.op-ranks .op-meta,
+.op-ranks small {
+  color: var(--op-muted);
+}
+.op-ranks li strong {
+  grid-column: 4;
+  text-align: end;
+  font: 600 var(--op-type-1) var(--op-mono);
+}
+.op-ranks .op-spark {
+  height: 22px;
+  width: 100%;
+  color: var(--op-action);
+  background: none;
+}
+.op-track {
+  position: relative;
+  height: 8px;
+  background: var(--op-well);
+  grid-column: 2/5;
+}
+.op-track b {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  animation: op-grow var(--op-motion-1) ease-out;
+}
+.op-track i {
+  position: absolute;
+  top: -3px;
+  height: 14px;
+  border-left: 2px solid var(--op-ink);
+  transform: translateX(-1px);
+}
+.op-ranks small {
+  grid-column: 2/5;
+  text-align: end;
+  font: var(--op-type-0) var(--op-mono);
+}
+@media (forced-colors: active) {
+  .op-track b {
+    background: Highlight !important;
+  }
+  .op-track i {
+    border-color: CanvasText;
+  }
+}

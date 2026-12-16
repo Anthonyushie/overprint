@@ -1,6 +1,6 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { stacks, type StackSample } from "./composition.js";
-import { Table } from "./solid.js";
+import { Table, Sparkline } from "./solid.js";
 export type { StackSample };
 
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
@@ -214,6 +214,73 @@ export function StackedChart(p: {
             ])}
           />
         </details>
+      </Show>
+    </figure>
+  );
+}
+export type RankItem = {
+  label: string;
+  value: number;
+  previous?: number;
+  history?: number[];
+};
+export function RankedBars(p: {
+  label: string;
+  unit: string;
+  items: readonly RankItem[];
+}) {
+  const sorted = createMemo(() =>
+    p.items.slice().sort((a, b) => b.value - a.value),
+  );
+  const peak = createMemo(() =>
+    p.items.reduce((n, v) => Math.max(n, v.value, v.previous ?? 0), 0),
+  );
+  const valid = () =>
+    p.items.every((r) =>
+      [r.value, r.previous ?? 0, ...(r.history ?? [])].every(
+        (v) => Number.isFinite(v) && v >= 0,
+      ),
+    );
+  const span = (v: number) => (peak() ? (100 * v) / peak() : 0) + "%";
+  return (
+    <figure class="op-chart op-ranks">
+      <figcaption>
+        <strong>{p.label}</strong>
+        <span class="op-meta">{p.unit}</span>
+      </figcaption>
+      <Show when={valid()} fallback={<p>Supply nonnegative counts.</p>}>
+        <ol>
+          <For each={sorted()} fallback={<li>No counts yet.</li>}>
+            {(item, i) => (
+              <li>
+                <span class="op-meta">{String(i() + 1).padStart(2, "0")}</span>
+                <span>{item.label}</span>
+                <Show when={item.history?.length}>
+                  <Sparkline
+                    label={
+                      item.label +
+                      " trend, " +
+                      item.history!.map(read).join(", ")
+                    }
+                    values={item.history!}
+                  />
+                </Show>
+                <strong>{read(item.value)}</strong>
+                <div aria-hidden="true" class="op-track">
+                  <b
+                    style={{ width: span(item.value), background: colour(i()) }}
+                  />
+                  <Show when={item.previous !== undefined}>
+                    <i style={{ left: span(item.previous!) }} />
+                  </Show>
+                </div>
+                <Show when={item.previous !== undefined}>
+                  <small>Previous {read(item.previous!)}</small>
+                </Show>
+              </li>
+            )}
+          </For>
+        </ol>
       </Show>
     </figure>
   );
