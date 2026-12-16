@@ -291,6 +291,19 @@ try {
   await page.locator("[role=tooltip]").waitFor({ state: "hidden" });
   await page.locator(".op-details summary").click();
   await page.locator(".op-details[open]").waitFor();
+  await button("AI tools").click();
+  assert.equal(new URL(page.url()).searchParams.get("group"), "ai");
+  assert.deepEqual(await page.locator(".example h2").allTextContents(), [
+    "NetworkGraph",
+    "TraceWaterfall",
+    "ContextMeter",
+    "EvalMatrix",
+  ]);
+  await page.getByLabel("Find a component").fill("Switch");
+  assert.equal(await page.locator(".example").count(), 0);
+  await button("Clear filters").click();
+  assert.equal(new URL(page.url()).searchParams.has("group"), false);
+  await button("AI tools").click();
   await page.getByLabel("Find a component").fill("TraceWaterfall");
   const span = page.locator(".op-span").nth(2);
   await span.press("Enter");
@@ -539,6 +552,10 @@ try {
   await page.getByRole("switch", { name: "Compact", exact: true }).check();
   await page.getByRole("switch", { name: "Paper", exact: true }).uncheck();
   assert.deepEqual(await baseSettings(), initialSettings);
+  await page.goto(url + "?layout=press&group=ai&theme=night#components");
+  await ready();
+  assert.equal(await choose("AI tools").getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator(".example").count(), 4);
   await page.goto(url + "native.html");
   await page.getByLabel("Add a sleeve").check();
   assert.equal(await page.locator("script").count(), 0);

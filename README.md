@@ -28,6 +28,8 @@ To compare two treatments of the same data, append `?layout=press&theme=pop#admi
 
 Open `?theme=night#admin` on the preview to start in Tokyo Night. Click a status under the ring to filter recent jobs. Pick a title to edit it or select rows to change their status together. CSV exports include every matching row. Paper stock tracks sample deliveries independently of the print queue. Jobs, deliveries and activity reset on reload. The browser remembers theme, finish and density.
 
+Open `?group=ai#components` for the graph, trace waterfall, context meter and evaluation matrix. Select another group to change the examples or use ⌘K to jump straight to a component.
+
 In **Lab**, click any step on the graph or timeline. The inspector shows the input, output, timing and JSON for that step. Replay or scrub through parallel calls, then select an evaluation cell to compare the baseline and revised runs. These examples run locally on synthetic data. No API key or model connection is needed.
 
 [![Side B, the monochrome listening room](docs/previews/records.png)](docs/previews/records.png)

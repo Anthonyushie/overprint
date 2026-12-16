@@ -1,4 +1,5 @@
 import {
+  createMemo,
   createSignal,
   createEffect,
   For,
@@ -125,7 +126,11 @@ function App() {
     if (compare) setPress(layout() === "press");
     setCommands(false);
     studio.setEditing(undefined);
-    if (location.hash !== "#components") setQuery("");
+    if (location.hash === "#components") selectGroup(initialGroup());
+    else {
+      setQuery("");
+      if (group() !== "All") setGroup("All");
+    }
     setPage(location.hash.slice(1));
     const main = document.querySelector("main");
     main?.focus({ preventScroll: true });
@@ -184,6 +189,7 @@ function App() {
       group: "Component",
       keywords: c.group,
       run: () => {
+        setGroup("All");
         setQuery(c.name);
         if (page() === "components") document.querySelector("main")?.focus();
         else go("components");
@@ -366,51 +372,109 @@ function App() {
     </>
   );
 }
+
+const entries = catalog.map((c, i) => ({ ...c, i }));
+const groups = [
+  "All",
+  "AI tools",
+  ...new Set(entries.map((c) => c.group).filter((name) => name !== "AI tools")),
+];
+function groupKey(name: string) {
+  return name === "AI tools" ? "ai" : name.toLowerCase().replaceAll(" ", "-");
+}
+function initialGroup() {
+  const key = new URLSearchParams(location.search).get("group");
+  return groups.find((name) => groupKey(name) === key) ?? "All";
+}
+const [group, selectGroup] = createSignal(initialGroup());
+function setGroup(name: string) {
+  selectGroup(name);
+  const url = new URL(location.href);
+  if (name === "All") url.searchParams.delete("group");
+  else url.searchParams.set("group", groupKey(name));
+  history.replaceState(null, "", url);
+}
 function Catalogue() {
-  const visible = () =>
-    catalog
-      .map((c, i) => ({ ...c, i }))
-      .filter((c) =>
-        (c.group + " " + c.name).toLowerCase().includes(query().toLowerCase()),
-      );
+  const visible = createMemo(() =>
+    entries.filter(
+      (c) =>
+        (group() === "All" || c.group === group()) &&
+        (c.group + " " + c.name)
+          .toLowerCase()
+          .includes(query().trim().toLowerCase()),
+    ),
+  );
+  function showGroup(name: string) {
+    setQuery("");
+    setGroup(name);
+  }
   return (
-    <section class="manual">
+    <section class="manual kitchen">
       <div class="bar page-title">
         <div>
-          <div class="op-meta">Design system / {catalog.length} examples</div>
+          <div class="op-meta">
+            Design system / {catalog.length} live examples
+          </div>
           <h1>
             Components<span class="period">.</span>
           </h1>
         </div>
-        <a class="op-button" href="#admin">
-          Studio overview <Icon name="arrow" />
-        </a>
+        <Row>
+          <a class="op-button" href="#admin">
+            Studio overview <Icon name="arrow" />
+          </a>
+          <a class="op-button" data-tone="primary" href="#lab">
+            Run explorer <Icon name="arrow" />
+          </a>
+        </Row>
       </div>
-      <div class="bar">
+      <div class="kit-filter">
         <Input
           label="Find a component"
           value={query()}
           type="search"
+          placeholder="Search by component or group"
           onInput={(e) => setQuery(e.currentTarget.value)}
         />
+        <div class="op-row">
+          <span role="status">
+            {visible().length} of {catalog.length}
+          </span>
+          <Show when={query() || group() !== "All"}>
+            <Button tone="quiet" onClick={() => showGroup("All")}>
+              Clear filters
+            </Button>
+          </Show>
+        </div>
       </div>
-      <p class="op-help">
-        Open Source under any example to inspect its JSX and local state.
-      </p>
+      <div class="kit-groups" role="group" aria-label="Component groups">
+        <For each={groups}>
+          {(name) => (
+            <button
+              aria-pressed={name === group()}
+              onClick={() => showGroup(name)}
+            >
+              {name}
+            </button>
+          )}
+        </For>
+      </div>
       <For
         each={visible()}
         fallback={
           <Notice>
-            No matching component. Clear the search to see them all.
+            No matching component. Clear the filters to see all examples.
           </Notice>
         }
       >
         {(c) => {
           const Demo = examples[c.i];
           return (
-            <article class="example">
+            <article class="example" data-name={c.name}>
               <div>
-                <span class="op-meta">{c.group}</span>
+                <span class="op-meta">
+                  {c.group} / {String(c.i + 1).padStart(2, "0")}
+                </span>
                 <h2>{c.name}</h2>
                 <p>{c.usage}</p>
               </div>
@@ -432,6 +496,7 @@ function Catalogue() {
     </section>
   );
 }
+
 function Tokens() {
   return (
     <section class="manual">
