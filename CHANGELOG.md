@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Switch and Checkbox now restore the controlled value when a host rejects or defers a change.
+- Desktop alerts are opt-in per tab and omit job details. The inbox remains available if browser permission or delivery fails.
 - The workspace bell and command palette open a session inbox for job changes and stock deliveries. Clearing it preserves the activity log.
 - Added NotificationList with unread labels, bulk read and clear actions and an interactive kitchen sink example.
 - The studio now announces job counts and selections, explains blank titles and identifies stock measurements. Meter values stay within the announced range.

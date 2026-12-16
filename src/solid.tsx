@@ -205,7 +205,12 @@ export function Checkbox(p: Toggle & { switch?: boolean }) {
         role={p.switch ? "switch" : undefined}
         disabled={p.disabled}
         checked={p.checked}
-        onChange={(e) => p.onChange(e.currentTarget.checked)}
+        onChange={(e) => {
+          const input = e.currentTarget;
+          p.onChange(input.checked);
+          // Permission prompts can reject or defer a change without touching the signal.
+          input.checked = p.checked;
+        }}
       />
       {p.label}
     </label>
