@@ -556,6 +556,8 @@ try {
   await ready();
   assert.equal(await choose("AI tools").getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator(".example").count(), 4);
+  const canvas = page.locator(".op-net-viewport");
+  assert.ok(await canvas.evaluate((n) => n.clientWidth === n.scrollWidth));
   await page.goto(url + "native.html");
   await page.getByLabel("Add a sleeve").check();
   assert.equal(await page.locator("script").count(), 0);

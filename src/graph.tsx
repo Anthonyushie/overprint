@@ -5,7 +5,6 @@ import {
   createSignal,
   createUniqueId,
   onCleanup,
-  onMount,
 } from "solid-js";
 import { arrange, connector, tile, type GraphEdge } from "./graph-layout.js";
 export type { GraphEdge };
@@ -24,7 +23,7 @@ export function NetworkGraph(p: {
   onChange?: (id: string) => void;
   layout?: "flow" | "orbit";
 }) {
-  let root!: HTMLDivElement, viewport!: HTMLDivElement;
+  let viewport!: HTMLDivElement;
   const marker = createUniqueId();
   const [width, setWidth] = createSignal(720);
   const [zoom, setZoom] = createSignal<number>();
@@ -44,13 +43,14 @@ export function NetworkGraph(p: {
   const pos = (id: string) => graph().points!.get(id)!;
   const connected = (edge: GraphEdge) =>
     edge.from === focus() || edge.to === focus();
-  onMount(() => {
+  function observeViewport(element: HTMLDivElement) {
+    viewport = element;
     const observer = new ResizeObserver(([entry]) =>
       setWidth(entry.contentRect.width),
     );
-    observer.observe(root);
+    observer.observe(element);
     onCleanup(() => observer.disconnect());
-  });
+  }
   function select(id: string) {
     setChoice(id);
     p.onChange?.(id);
@@ -95,7 +95,7 @@ export function NetworkGraph(p: {
     };
   }
   return (
-    <div ref={root} class="op-network" role="group" aria-label={p.label}>
+    <div class="op-network" role="group" aria-label={p.label}>
       <Show
         when={!graph().error && p.nodes.length > 0}
         fallback={
@@ -148,7 +148,7 @@ export function NetworkGraph(p: {
             </button>
           </div>
         </div>
-        <div class="op-net-viewport" ref={viewport} onPointerDown={drag}>
+        <div class="op-net-viewport" ref={observeViewport} onPointerDown={drag}>
           <div
             class="op-net-size"
             style={{
