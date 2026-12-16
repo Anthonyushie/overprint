@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a manual screen reader walkthrough and migration notes for 0.1 consumers.
 - The preview derives its version from the package. The component lookup server version is checked against the same manifest.
 - Choose Solid, React or Vue under Source in the AI tools group. The guide includes both typed host examples and directions for offline use and alerts.
 - Added complete typed React and Vue examples with two linked views, a token budget, a score and a restart button.

@@ -4,6 +4,7 @@
 
 - **Native HTML.** Use the styles in `dist/library/overprint.css`. See [the working specimen](../site/native.html). No JavaScript is required for CSS, layout, native input or disclosure behavior.
 - **Solid.** Import from `@vincentkoc/overprint/solid` in a browser application. Supply Solid 1.9 or newer in the 1.x line. The library is already compiled for the DOM. Your bundler still compiles your own JSX. Server rendering and hydration are outside this version.
+- **React or Vue.** Import `@vincentkoc/overprint/css` once, then import from the `/react` or `/vue` entry. Use React and React DOM 19 or Vue 3.5, plus Solid 1.9 in either case. Each adapter includes native Surface and Button controls, plus NetworkGraph, TraceWaterfall, ContextMeter and EvalMatrix. The data views mount in the browser. Replace props and arrays when data changes. In Vue, use `@change` for selection. In React, pass `onChange`. The preview Guide has complete TypeScript examples.
 - **Local compiler.** Use the command below for an individual TSX module. Output is JavaScript with ESM imports. A bundler resolves them. Typecheck separately with TypeScript, JSX preserve and Solid as the JSX import source.
 
 ```sh
@@ -71,6 +72,28 @@ export default function Run() {
 
 Open Lab in the local preview to replay two fictional captioning runs. The AI tools group in Components has a live example of each data view. Choose Source, then Copy JSX. Each example exports a default Solid component with its own imports and state.
 
+## Feedback and offline use
+
+Mount `LiveRegion` with an empty message before the action. Update it with a short result and keep the same information visible. Use polite updates for ordinary work. Reserve `priority="assertive"` for urgent errors. Announce the end of an operation instead of every frame of a progress animation. A pending Button retains its name and disables repeat actions.
+
+Supply `NotificationList` with an array of items containing a numeric ID, label, human-readable time and read flag. `onRead` marks the list read and `onClear` clears it in the caller. The preview keeps 20 notifications in memory. The optional desktop alert uses a generic message. The browser can remember permission, but enabling delivery is a per-tab choice that resets on reload.
+
+The bell in the workspace opens **Notifications**. On localhost or HTTPS, choose **Keep available offline** to store the built preview and fonts. Open the same address after **Ready offline** appears. Only static assets are cached. Edits and notifications last until reload. If browser storage is evicted, go online and enable offline use again. Turn it off to remove the preview cache. Installing the component package does not register a service worker.
+
+Use `motion="reduce"` on a Surface to disable transitions and decorative animation in that region. System reduced motion always wins. The preview offers the same choice in Notifications and in command search. Playback in Lab starts only on request. Pause or scrub to inspect a single step.
+
+## Screen reader walkthrough
+
+Use a real screen reader with the browser and input method your team supports. Record the reader, browser and OS versions, spoken feedback and any focus problems. These are manual checks.
+
+1. From the top of Admin, activate **Skip to content**. Confirm the overview landmark is announced. Collapse the sidebar and check that the icon links retain names.
+2. Press ⌘K or Ctrl+K and type NetworkGraph. Listen for the instructions, result count and selected command. Press Escape and verify focus returns to the opener.
+3. Create a print job. Enter spaces in the title and leave the field. Confirm the error is associated with it. Save a valid title, then inspect the bell count and notification history.
+4. In Lab, select graph nodes and timeline rows with the keyboard. Check the selected step, the expanded connections list, timings and missing scores. Verify that replay does not announce each animation frame.
+5. In Components, find LiveRegion and save two revisions. Confirm each result is announced once without stealing focus. Repeat with reduced motion and enlarged text.
+
+Chromium accessibility tree assertions, contrast rules and keyboard tests complement this walkthrough. They cannot establish what a reader actually speaks or certify conformance.
+
 ## Design tools
 
 Build first. The local plugin in `dist/design/` has no network permission. Use Figma Desktop to create an empty local development plugin. Keep its assigned ID and point its manifest at the built `plugin.js` using the settings in `design/manifest.json`. Install Geist Regular and Geist Mono Regular for the design host. Run in a blank local file. Do not publish the library.
@@ -82,6 +105,8 @@ The plugin creates separate collections per palette, numeric scales, type styles
 The [skill](../skills/overprint/SKILL.md) is opt-in. Use the installed `overprint-mcp` executable as a stdio server, or run `node dist/library/mcp.js`. Call `overprint_lookup` with an empty object for the index and a name such as `{"name":"Drawer"}` for the JSX fragment and usage. The interactive catalogue adds signal declarations and imports. The server reads only its bundled catalogue.
 
 ## Migration
+
+From 0.1, remove overrides that depended on rounded controls. The radius scale is still available as a token. Busy buttons keep their visible label, so select them by name and check `aria-busy` for progress. Checkbox and Switch reflect the controlled value when changes are deferred or rejected. Update that value when accepting a change. Use the new adapters only for the six listed components.
 
 Existing Chart calls still accept `label`, `unit` and `points`. Values now appear in an expandable table. Replace selectors that depend on the old ordered list. The chart adds a keyboard stop for inspecting a sample with the arrow keys. If your app already binds ⌘K or Ctrl+K, connect that handler to one controlled CommandPalette. The component registers no global shortcut.
 

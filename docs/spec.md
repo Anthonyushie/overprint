@@ -1,4 +1,4 @@
-# Overprint 0.1 · design and implementation brief
+# Overprint 0.2 · design and implementation brief
 
 16 December 2026 · private · target branch main
 
@@ -34,8 +34,15 @@ Support scoped themes, compact and comfortable density, fluid layouts, keyboard 
 5. Deliver a local design-tool bridge with generated Figma variables, styles and sample components, a machine-readable component catalogue, an agent skill and a read-only stdio MCP tool for discovery. Never connect to a design account or install globally. Clearly separate host testing from local contract testing.
 6. Maintain a changelog, component contribution rules and a compatibility policy. Changes to names, role meaning, keyboard behavior or markup require migration notes.
 
+## Version 0.2
+
+- Keep the studio, kitchen sink and caption explorer synthetic. Square controls and flat panels apply throughout the interface and generated design samples. Preserve geometric illustrations and data marks.
+- Provide stable names, landmark focus, live results, invalid and busy states, keyboard operation, forced colours and reduced motion. Keep automated accessibility tree checks distinct from manual screen reader observations.
+- Exercise React and Vue adapters in real browser mounts. Keep the remaining catalogue available through Solid.
+- Offer local notifications, opt-in generic desktop alerts and removable offline preview storage. Store only named static assets. Keep application data in memory.
+
 ## Acceptance
 
 - Verify a clean locked install and reproducible build, typecheck, invalid inputs, installed package exports, native HTML, reactive compiled Solid, catalogue completeness, MCP round trip and design-tool generation.
 - Exercise all themes and mockups in a real browser at desktop and phone widths. Check overflow, theme persistence, keyboard and dialog focus, reduced motion, monochrome pixels, accessibility and visual snapshots. Target WCAG 2.2 AA. Keep manual assistive technology and design-host certification distinct from automated tests.
-- Verify GitHub privacy and exact main after delivery. No public deployment, release or changes to consumer applications.
+- Verify GitHub privacy and exact main after delivery. Only explicitly authorized private source releases are permitted. No public deployment, registry publication or changes to consumer applications.
