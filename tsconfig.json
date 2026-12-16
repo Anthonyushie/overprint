@@ -14,9 +14,8 @@
   "include": [
     "src/**/*.tsx",
     "site/**/*.tsx",
-    "site/**/*.d.ts",
+    "site/**/*.ts",
     "tests/**/*.tsx",
-    "src/*.ts",
-    "tests/hosts.ts"
+    "src/*.ts"
   ]
 }

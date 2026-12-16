@@ -5,19 +5,11 @@ import assert from "node:assert/strict";
 export async function checkHost(name, setup) {
   const bundle = await build({
     stdin: {
-      contents: `import {Surface,Button,NetworkGraph,TraceWaterfall,ContextMeter,EvalMatrix} from "@vincentkoc/overprint/${name}"
- const spans=[{id:'a',label:'Read',start:0,duration:12},{id:'b',label:'Write',start:12,duration:31}]
- const edges=[{from:'a',to:'b'}]
- const items=(h,value,onChange)=>[
- h(Button,{onClick:()=>onChange('a')},'Restart'),
- h(NetworkGraph,{label:'Flow',nodes:spans,edges,value,onChange}),
- h(TraceWaterfall,{label:'Time',spans,value,onChange}),
- h(ContextMeter,{limit:100,label:'Budget',sections:[{label:'Output',tokens:value==='a'?20:40}]}),
- h(EvalMatrix,{label:'Scores',columns:['Pass'],rows:[{id:'a',label:'Case',scores:[1]}]})
- ]
- ${setup}`,
+      contents: `import App from "./site/hosts/${name}.ts";${setup}`,
       resolveDir: process.cwd(),
     },
+    // The consumer loads the real package stylesheet with addStyleTag below.
+    loader: { ".css": "empty" },
     define: {
       "process.env.NODE_ENV": '"development"',
       __VUE_OPTIONS_API__: "true",

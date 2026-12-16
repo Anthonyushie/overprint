@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added complete typed React and Vue examples with two linked views, a token budget, a score and a restart button.
 - Pending buttons now retain their labels in all three frameworks. A dashed edge and activity mark indicate progress. Added explicit focus, invalid and forced colour states.
 - The notification drawer and command palette include a reduced motion preference. Switching it on stops the active page transition.
 - Surface accepts motion set to reduce across Solid, React and Vue. System reduced motion still takes precedence.
