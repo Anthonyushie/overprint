@@ -1,4 +1,5 @@
 body {
+  --page-inset: clamp(var(--op-space-4), 3vw, var(--op-space-9));
   margin: 0;
 }
 .op :is(h1, h2, p, pre) {
@@ -9,7 +10,7 @@ body {
 }
 .bound {
   margin-inline: auto;
-  width: min(90%, 1240px);
+  width: min(calc(100% - 2 * var(--page-inset)), var(--op-measure-0));
 }
 .skip {
   position: fixed;
@@ -571,9 +572,6 @@ nav,
   }
 }
 @media (max-width: 440px) {
-  .bound {
-    width: 92%;
-  }
   .op .head nav a,
   .op .example-bar nav a {
     font-size: 12px;

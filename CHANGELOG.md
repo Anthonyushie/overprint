@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The sticky toolbar follows the workspace on ultrawide displays. Titles and actions share a row below the metadata, with stacked controls on phones.
 - Added control and measure scales for the web and design samples. Older custom palettes inherit the new sizes.
 - Paper grain is lighter on dark surfaces. The three showcases now draw backgrounds, headings and shadows from the active Night palette.
 - Night now uses a deep plum ground, neutral type, orchid actions and separate teal and violet chart inks.

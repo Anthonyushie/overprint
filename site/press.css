@@ -49,7 +49,7 @@
   }
   .tools:has(.layout-choice) .band button,
   .tools:has(.layout-choice) .themes button {
-    padding-inline: 4px;
+    padding-inline: 2px;
   }
   .tools:has(.layout-choice) .launch {
     gap: 4px;

@@ -1,0 +1,86 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { preview } from "../tools/preview.js";
+
+function near(actual, expected, what) {
+  assert.ok(
+    Math.abs(actual - expected) <= 1,
+    what + " • " + actual + " vs " + expected,
+  );
+}
+
+test("shared alignment guides across themes, layouts and densities", async (t) => {
+  const { server, url } = await preview();
+  t.after(() => server.close());
+  const b = await chromium.launch({ channel: "chromium" });
+  t.after(() => b.close());
+  const p = await b.newPage({ reducedMotion: "reduce" });
+  for (const [layout, theme] of [
+    ["cards", "pop"],
+    ["cards", "mono"],
+    ["cards", "night"],
+    ["press", "night"],
+    ["press", "mono"],
+    ["press", "pop"],
+  ]) {
+    await p.goto(url + "?layout=" + layout + "&theme=" + theme + "#admin");
+    await p.locator(".metrics").waitFor();
+    await p.evaluate(() => document.fonts.ready);
+    for (const density of ["comfortable", "compact"]) {
+      const compact = density === "compact";
+      await p.getByRole("switch", { name: "Compact" }).setChecked(compact);
+      for (const width of [2560, 1440, 1024, 390, 320]) {
+        await p.setViewportSize({ width, height: 900 });
+        const label = [theme, layout, density, width].join(" ");
+        const g = await p.evaluate(() => {
+          function rect(e) {
+            const {
+              x,
+              y,
+              width: w,
+              height: h,
+              right: r,
+              bottom: b,
+            } = e.getBoundingClientRect();
+            return { x, y, w, h, r, b, cy: y + h / 2 };
+          }
+          const box = (s) => rect(document.querySelector(s));
+          const all = (s) => Array.from(document.querySelectorAll(s), rect);
+          return {
+            extent: document.documentElement.scrollWidth,
+            title: box("h1"),
+            tools: box(".crumb"),
+            right: box(".view-options"),
+            metrics: box(".metrics"),
+            items: all(".stat"),
+            values: all(".stat strong"),
+            sparks: all(".stat .op-spark"),
+            actions: box(".page-title .op-button"),
+            band: box(".period-select .band"),
+            toolbar: all(
+              ".tools .launch, .tools .layout-choice,.tools .themes,.tools .op-check",
+            ),
+            filters: all(".queue .filters > *"),
+            check: box(".queue th input"),
+            jobHeading: box(".queue h2"),
+            chart: box(".chart-panel"),
+            status: box(".breakdown"),
+            chartTitle: box(".chart-panel h2"),
+            statusTitle: box(".breakdown h2"),
+            plot: box(".op-graph"),
+            ticks: box(".op-ticks"),
+            readout: box(".op-reading"),
+            key: box(".chart-key"),
+          };
+        });
+        near(g.extent, width, label);
+        near(g.tools.x, g.metrics.x, label + " start");
+        near(g.right.r, g.metrics.r, label + " end");
+        near(g.title.x, g.metrics.x, label + " title");
+        if (width > 780)
+          near(g.title.cy, g.actions.cy, label + " title actions");
+      }
+    }
+  }
+});
