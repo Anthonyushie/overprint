@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added ContextMeter for token budgets with exact per-section values and a visible over-limit state.
 - Added TraceWaterfall for concurrent spans, partial playback, failure states and exact start and end times.
 - Added NetworkGraph with directed edges, automatic layers, orbit view, zoom, pan and a keyboard-accessible connection list.
 - The Solid build now bundles component modules behind one entry and checks the compiled exports against the kitchen sink.

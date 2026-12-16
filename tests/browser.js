@@ -292,6 +292,16 @@ try {
     /Lookup · 22 → 58 ms/,
   );
   assert.equal(await span.getAttribute("aria-pressed"), "true");
+  await page.getByLabel("Find a component").fill("ContextMeter");
+  assert.equal(
+    await page.locator(".op-budget-note").innerText(),
+    "512 tokens remaining",
+  );
+  await button("Include history").click();
+  assert.equal(
+    await page.locator(".op-budget-note").innerText(),
+    "256 tokens over limit",
+  );
   await page.getByLabel("Find a component").fill("NetworkGraph");
   const net = page.locator(".op-network");
   assert.equal(await net.locator(".op-node").count(), 4);

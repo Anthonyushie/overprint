@@ -208,5 +208,11 @@
     "group": "AI tools",
     "usage": "Compare overlapping spans on one clock in milliseconds. Tab to a row and press Enter for its interval. Empty traces show a message.",
     "example": "<TraceWaterfall label=\"Parallel calls\" value={choice()} onChange={setChoice} spans={[{id:\"a\",label:\"Encode\",start:0,duration:22},{id:\"b\",label:\"Retrieve\",start:22,duration:87},{id:\"c\",label:\"Lookup\",start:22,duration:36},{id:\"d\",label:\"Generate\",start:109,duration:141}]}/>"
+  },
+  {
+    "name": "ContextMeter",
+    "group": "AI tools",
+    "usage": "Break down a finite token budget. Use disjoint counts so cached tokens are counted once. Zero, spare capacity and overflow stay explicit.",
+    "example": "<Stack><ContextMeter label=\"Context window\" limit={4096} sections={[{label:\"Instructions\",tokens:512},{label:\"Documents\",tokens:2048},{label:\"History\",tokens:enabled()?768:0},{label:\"Output reserve\",tokens:1024}]}/><Button aria-pressed={enabled()} onClick={()=>setEnabled(!enabled())}>Include history</Button></Stack>"
   }
 ]

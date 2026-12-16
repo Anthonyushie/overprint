@@ -125,3 +125,77 @@ export function TraceWaterfall(p: {
     </figure>
   );
 }
+export type TokenSection = { label: string; tokens: number };
+const inks = ["blue", "lilac", "orange", "green", "yellow", "ink"];
+export function ContextMeter(p: {
+  label: string;
+  limit: number;
+  sections: readonly TokenSection[];
+}) {
+  const total = createMemo(() =>
+    p.sections.reduce((sum, s) => sum + s.tokens, 0),
+  );
+  const valid = createMemo(
+    () =>
+      Number.isSafeInteger(p.limit) &&
+      p.limit > 0 &&
+      p.sections.every((s) => Number.isSafeInteger(s.tokens) && s.tokens >= 0),
+  );
+  const remaining = () => p.limit - total();
+  return (
+    <figure class="op-context">
+      <figcaption>
+        <strong>{p.label}</strong>
+        <Show when={valid()}>
+          <span>
+            {number(total())} / {number(p.limit)}
+          </span>
+        </Show>
+      </figcaption>
+      <Show
+        when={valid()}
+        fallback={
+          <p role="status">Use whole token counts and a positive limit.</p>
+        }
+      >
+        <div class="op-budget" aria-hidden="true">
+          <For each={p.sections}>
+            {(s, i) => (
+              <i
+                style={{
+                  width: (100 * s.tokens) / Math.max(total(), p.limit) + "%",
+                  background: "var(--op-" + inks[i() % inks.length] + ")",
+                }}
+              />
+            )}
+          </For>
+        </div>
+        <dl>
+          <For each={p.sections}>
+            {(s, i) => (
+              <div>
+                <dt>
+                  <i
+                    style={{
+                      background: "var(--op-" + inks[i() % inks.length] + ")",
+                    }}
+                  />
+                  {s.label}
+                </dt>
+                <dd>{number(s.tokens)}</dd>
+              </div>
+            )}
+          </For>
+        </dl>
+        <div
+          class="op-budget-note"
+          data-status={remaining() < 0 ? "error" : undefined}
+          aria-live="polite"
+        >
+          {number(Math.abs(remaining()))} tokens{" "}
+          {remaining() < 0 ? "over limit" : "remaining"}
+        </div>
+      </Show>
+    </figure>
+  );
+}
