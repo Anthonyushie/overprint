@@ -1,0 +1,69 @@
+{
+  "name": "@vincentkoc/overprint",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Typography, controls and graphics for information-dense interfaces.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "files": [
+    "dist/library",
+    "src/compiler",
+    "src/tokens.json",
+    "skills",
+    "docs/guide.md",
+    "NOTICE.md"
+  ],
+  "exports": {
+    "./css": "./dist/library/overprint.css",
+    "./tokens": "./dist/library/tokens.json",
+    "./catalog": "./dist/library/catalog.json",
+    "./solid": {
+      "types": "./dist/library/solid.d.ts",
+      "import": "./dist/library/solid.js"
+    },
+    "./compiler": "./src/compiler/index.js"
+  },
+  "bin": {
+    "overprint": "./src/compiler/cli.js",
+    "overprint-mcp": "./dist/library/mcp.js"
+  },
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node --test tests/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "preview": "node tools/preview.js",
+    "browser": "node tests/browser.js",
+    "check": "npm run build && npm run typecheck && npm test && npm run browser",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9.0"
+  },
+  "peerDependenciesMeta": {
+    "solid-js": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@babel/core": "^7.28.0",
+    "@babel/preset-typescript": "^7.27.0",
+    "babel-preset-solid": "^1.9.16",
+    "@modelcontextprotocol/sdk": "^1.27.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "solid-js": "^1.9.20",
+    "esbuild": "^0.27.0",
+    "typescript": "^5.9.0",
+    "@fontsource-variable/geist": "^5.2.0",
+    "@fontsource-variable/geist-mono": "^5.2.0",
+    "playwright": "^1.57.0",
+    "axe-core": "^4.11.0",
+    "pngjs": "^7.0.0",
+    "@figma/plugin-typings": "^1.110.0",
+    "prettier": "^3.7.0"
+  }
+}
