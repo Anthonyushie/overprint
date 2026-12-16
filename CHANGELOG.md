@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.1 · 16 December 2026
+
 - Kept disabled control labels legible against their surface, with a dotted boundary and a distinct pending state.
 - Aligned example covers, navigation and footers with a shared text inset and a 52px hero action.
 - Lab uses the workspace gutters and four-column grid on wide screens. Graph tools follow the toolbar sizes.

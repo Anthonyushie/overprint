@@ -6,7 +6,7 @@ import { z } from "zod";
 const rows = JSON.parse(
   readFileSync(new URL("./catalog.json", import.meta.url), "utf8"),
 );
-const server = new McpServer({ name: "overprint", version: "0.2.0" });
+const server = new McpServer({ name: "overprint", version: "0.2.1" });
 server.registerTool(
   "overprint_lookup",
   {
