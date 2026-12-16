@@ -46,6 +46,11 @@ test("shared alignment guides across themes, layouts and densities", async (t) =
             return { x, y, w, h, r, b, cy: y + h / 2 };
           }
           const box = (s) => rect(document.querySelector(s));
+          function textRect(e) {
+            const range = document.createRange();
+            range.selectNodeContents(e);
+            return rect(range);
+          }
           function textEnd(e) {
             const range = document.createRange();
             range.selectNodeContents(e);
@@ -76,8 +81,8 @@ test("shared alignment guides across themes, layouts and densities", async (t) =
             sortEnd: box(".queue th.op-number button").r,
             chart: box(".chart-panel"),
             status: box(".breakdown"),
-            chartTitle: box(".chart-panel h2"),
-            statusTitle: box(".breakdown h2"),
+            chartTitle: textRect(document.querySelector(".chart-panel h2")),
+            statusTitle: textRect(document.querySelector(".breakdown h2")),
             plot: box(".op-graph"),
             ticks: box(".op-ticks"),
             readout: box(".op-reading"),
@@ -103,6 +108,18 @@ test("shared alignment guides across themes, layouts and densities", async (t) =
         assert.ok(g.numberEnds.length >= 2);
         for (const end of g.numberEnds)
           near(end, g.sortEnd, label + " numeric column");
+        if (width >= 1200)
+          near(g.status.x, g.items[3].x, label + " fourth column");
+        if (width >= 1110 || (width > 780 && layout === "cards"))
+          near(g.statusTitle.cy, g.chartTitle.cy, label + " chart headings");
+        for (const [i, v] of g.values.entries()) {
+          const spark = g.sparks[i];
+          if (width > 780) near(v.cy, g.values[0].cy, label + " number row");
+          if (width > 365) {
+            near(v.cy, spark.cy, label + " spark");
+            assert.ok(v.r <= spark.x, label + " number hits spark");
+          }
+        }
       }
     }
   }

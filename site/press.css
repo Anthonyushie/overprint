@@ -284,7 +284,8 @@
 .press .queue .queue-heading,
 .press .stock-note .bar,
 .press .breakdown h2 {
-  padding: 0 0 9px;
+  padding: 0 0 var(--op-space-2);
+  min-height: calc(var(--utility) + var(--op-space-2) + 1px);
   border-bottom: var(--ink-rule);
 }
 .press .chart-panel .op-plot {
@@ -427,11 +428,15 @@
 }
 @media (min-width: 1110px) {
   .press .desk main:has(.visuals) {
-    grid-template-columns: minmax(0, 1fr) clamp(246px, 21vw, 320px);
+    grid-template-columns: minmax(0, 1fr) max(230px, 25%);
     align-items: start;
   }
   .press main:has(.visuals) :is(.page-title, .metrics) {
     grid-column: 1/-1;
+  }
+  .press main:has(.visuals) :is(.chart-panel, .queue) {
+    /* Match the stationery panel's inset and hairline across each row. */
+    padding-top: calc(var(--op-space-4) + 1px);
   }
   .press .chart-panel {
     grid-column: 1;

@@ -384,7 +384,7 @@
   color: var(--series);
 }
 .visuals {
-  grid-template-columns: minmax(0, 2.1fr) minmax(265px, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
   align-items: stretch;
 }
 .chart-key {
@@ -418,7 +418,13 @@
 [data-density="compact"] .chart-panel .op-plot {
   --plot-height: 140px;
 }
+.breakdown h2 {
+  display: flex;
+  align-items: center;
+  min-height: var(--utility);
+}
 .breakdown {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--gap);
@@ -600,6 +606,19 @@
 }
 .desk .op-timeline {
   overflow-wrap: anywhere;
+}
+@media (min-width: 1200px) {
+  .visuals {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .visuals .chart-panel {
+    grid-column: span 3;
+  }
+}
+@container (max-width:240px) {
+  .breakdown .key-list {
+    grid-template-columns: 1fr;
+  }
 }
 @media (min-width: 961px) and (max-width: 1240px) {
   .desk {
