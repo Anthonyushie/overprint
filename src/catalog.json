@@ -128,8 +128,8 @@
   {
     "name": "Chart",
     "group": "Data",
-    "usage": "Plot a time series. Inspect samples with the pointer or arrow keys. Null leaves a gap. The data table includes zeroes and previous values.",
-    "example": "<><Row><Button aria-pressed={!enabled()} onClick={()=>setEnabled(false)}>Line</Button><Button aria-pressed={enabled()} onClick={()=>setEnabled(true)}>Bars</Button></Row><Chart mode={enabled()?\"bar\":\"line\"} label=\"Print run\" unit=\"sheets\" points={[{label:\"Mo\",value:3,previous:5},{label:\"Tu\",value:7,previous:3},{label:\"We\",value:null,previous:2},{label:\"Th\",value:0,previous:4},{label:\"Fr\",value:9,previous:6}]}/></>"
+    "usage": "Plot a time series. Pass a legend for a wrapping key next to the selected reading. Inspect samples with the pointer or arrow keys. Null leaves a gap. The data table includes zeroes and previous values.",
+    "example": "<><Row><Button aria-pressed={!enabled()} onClick={()=>setEnabled(false)}>Line</Button><Button aria-pressed={enabled()} onClick={()=>setEnabled(true)}>Bars</Button></Row><Chart legend={<span>Print run · current / previous</span>} mode={enabled()?\"bar\":\"line\"} label=\"Print run\" unit=\"sheets\" points={[{label:\"Mo\",value:3,previous:5},{label:\"Tu\",value:7,previous:3},{label:\"We\",value:null,previous:2},{label:\"Th\",value:0,previous:4},{label:\"Fr\",value:9,previous:6}]}/></>"
   },
   {
     "name": "Sparkline",

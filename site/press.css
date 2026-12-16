@@ -316,9 +316,6 @@
 .press .chart-panel .op-column[opacity="1"] {
   fill: var(--op-ink);
 }
-.press .chart-panel .chart-key {
-  margin-top: 12px;
-}
 .press .breakdown,
 .press .stock-note,
 .press .inventory .sheet {
@@ -453,16 +450,6 @@
   .press .stock-note {
     grid-column: 2;
     grid-row: 4;
-  }
-  .press .chart-panel {
-    container-type: inline-size;
-  }
-  @container (min-width:550px) {
-    .press .chart-panel .op-chart figcaption {
-      justify-content: flex-end;
-      margin-top: -21px;
-      margin-bottom: 16px;
-    }
   }
 }
 @media (max-width: 1230px) {

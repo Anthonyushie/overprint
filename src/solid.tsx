@@ -1,4 +1,5 @@
 import {
+  children,
   createEffect,
   createMemo,
   createSignal,
@@ -508,7 +509,10 @@ export function Sparkline(p: { values: number[]; label: string }) {
     </svg>
   );
 }
-export function Chart(p: Series & { mode?: "line" | "bar" }) {
+export function Chart(
+  p: Series & { mode?: "line" | "bar"; legend?: JSX.Element },
+) {
+  const legend = children(() => p.legend);
   const gradient = createUniqueId();
   const [cursor, setCursor] = createSignal<number>();
   const last = () => p.points.length - 1;
@@ -558,7 +562,10 @@ export function Chart(p: Series & { mode?: "line" | "bar" }) {
   return (
     <figure class="op-chart">
       <figcaption>
-        <strong>{p.label}</strong>
+        <strong classList={{ "op-sr-only": legend() != null }}>
+          {p.label}
+        </strong>
+        {legend()}
         <span class="op-reading">{summary()}</span>
       </figcaption>
       <Show

@@ -120,6 +120,12 @@ test("shared alignment guides across themes, layouts and densities", async (t) =
             assert.ok(v.r <= spark.x, label + " number hits spark");
           }
         }
+        near(g.plot.x, g.ticks.x, label + " axis");
+        near(g.plot.r, g.ticks.r, label + " ticks");
+        if (width >= 1200) {
+          near(g.readout.cy, g.key.cy, label + " chart legend");
+          assert.ok(g.key.r < g.readout.x, label + " legend hits reading");
+        }
       }
     }
   }

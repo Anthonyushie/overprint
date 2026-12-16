@@ -148,11 +148,13 @@ function Insights(p: { studio: Studio; press: boolean }) {
               select={setMode}
             />
           </div>
-          <div class="chart-key">
-            <span>Current</span>
-            <span>Previous {s.period()} days</span>
-          </div>
           <Chart
+            legend={
+              <span class="chart-key">
+                <span>Current</span>
+                <span>Previous {s.period()} days</span>
+              </span>
+            }
             mode={mode() === "Line" ? "line" : "bar"}
             label={plot().name}
             unit={metric() === 0 ? "sheets" : "jobs"}

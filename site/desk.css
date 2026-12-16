@@ -392,7 +392,7 @@
   color: var(--op-muted);
   font-size: 12px;
   flex-wrap: wrap;
-  margin: var(--gap) 0 4px;
+  line-height: var(--op-space-4);
 }
 .chart-key span::before {
   content: "";
@@ -402,11 +402,9 @@
 .chart-key span + span::before {
   border-top: 2px dashed var(--op-violet);
 }
-.chart-panel .op-chart figcaption strong {
-  display: none;
-}
 .chart-panel .op-chart figcaption {
-  margin-block: 8px;
+  margin-block: var(--gap);
+  gap: var(--op-space-2) var(--op-space-4);
 }
 .chart-panel .op-chart summary {
   width: fit-content;
@@ -843,9 +841,6 @@
 }
 .desk .chart-panel .bar {
   gap: 8px;
-}
-.desk .chart-key {
-  margin-top: 10px;
 }
 .desk .key-list button {
   white-space: nowrap;
