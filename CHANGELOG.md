@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Short landscape screens keep the command field and close button visible while scrolling results.
 - Saved prints and workshop schedules return focus to the button that opened them on touch devices.
 - WebKit returns focus to the tapped workspace control when a drawer or palette closes.
 - Choosing the current page in navigation or the command palette returns to the top and focuses the main content.

@@ -610,6 +610,20 @@ body.op[data-finish="paper"]::after {
   overflow: auto;
   overscroll-behavior: contain;
 }
+@media (max-height: 480px) {
+  .op .op-dialog:has(.op-commands) {
+    padding: 12px;
+  }
+  .op-dialog:has(.op-commands) > .op-stack {
+    max-height: calc(90dvh - 26px);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 8px;
+  }
+  .op-commands {
+    gap: 8px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+}
 .op-commands [role="option"] {
   display: flex;
   align-items: center;

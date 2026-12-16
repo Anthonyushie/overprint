@@ -271,3 +271,29 @@ mobile(
     assert.ok(await schedule.evaluate((e) => e === document.activeElement));
   },
 );
+
+mobile(
+  "command search and results share one scroll surface in landscape",
+  async ({ go, page, button }) => {
+    await page.setViewportSize({ width: 568, height: 320 });
+    await go("#admin");
+    await page.locator(".launch").tap();
+    const search = page.getByRole("combobox", { name: "Search commands" });
+    assert.ok(await search.evaluate((el) => el === document.activeElement));
+    const dialog = page.getByRole("dialog");
+    assert.ok(
+      await dialog.evaluate((el) => el.scrollHeight <= el.clientHeight + 1),
+    );
+    assert.ok(
+      await dialog
+        .getByRole("listbox")
+        .evaluate(
+          (el) => el.scrollHeight > el.clientHeight && el.clientHeight >= 80,
+        ),
+    );
+    await search.fill("Run explorer");
+    await page.getByRole("option", { name: /Run explorer/ }).tap();
+    await page.locator(".lab").waitFor();
+    assert.equal(await page.evaluate(() => scrollY), 0);
+  },
+);
