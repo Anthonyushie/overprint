@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- The README now points to the address printed by the local preview server.
+
 ## 0.1.0 · Private preview
 
 - Added Pop, Mono and Night with shared semantic colours, type, spacing and motion.

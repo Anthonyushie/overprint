@@ -14,7 +14,7 @@ npm run build
 npm run preview
 ```
 
-Open [the gallery](http://127.0.0.1:4173). Choose **Components** for live, editable state and the JSX behind each example. **Tokens** shows the active colours and scales. **Guide** includes a page that works with JavaScript disabled. Press ⌘K or Ctrl+K to jump between examples. The server listens on loopback. It serves the built files without a cloud service.
+Open the URL printed by `npm run preview` while the server is running. Choose **Components** to try all 30 components and inspect their JSX. **Tokens** shows the active colours and scales. **Guide** includes a page that works with JavaScript disabled. Press ⌘K or Ctrl+K to jump between examples. The preview runs only on your machine.
 
 | Example | Try this | Phone |
 | --- | --- | --- |
