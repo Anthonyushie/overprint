@@ -81,7 +81,7 @@ export function StackedChart(p: {
               <button
                 type="button"
                 aria-pressed={solo() === name}
-                aria-label={"Highlight " + name}
+                aria-label={name + " " + amount(i()) + " · Highlight series"}
                 onClick={() => highlight(solo() === name ? undefined : name)}
               >
                 <i aria-hidden="true" style={{ background: colour(i()) }} />
@@ -230,7 +230,9 @@ export function RankedBars(p: {
   items: readonly RankItem[];
 }) {
   const sorted = createMemo(() =>
-    p.items.slice().sort((a, b) => b.value - a.value),
+    p.items
+      .map((item, source) => ({ ...item, source }))
+      .sort((a, b) => b.value - a.value),
   );
   const peak = createMemo(() =>
     p.items.reduce((n, v) => Math.max(n, v.value, v.previous ?? 0), 0),
@@ -241,7 +243,7 @@ export function RankedBars(p: {
         (v) => Number.isFinite(v) && v >= 0,
       ),
     );
-  const span = (v: number) => (peak() ? (100 * v) / peak() : 0) + "%";
+  const span = (v: number) => (peak() ? (v / peak()) * 100 : 0) + "%";
   return (
     <figure class="op-chart op-ranks">
       <figcaption>
@@ -268,7 +270,10 @@ export function RankedBars(p: {
                 <strong>{read(item.value)}</strong>
                 <div aria-hidden="true" class="op-track">
                   <b
-                    style={{ width: span(item.value), background: colour(i()) }}
+                    style={{
+                      width: span(item.value),
+                      background: colour(item.source),
+                    }}
                   />
                   <Show when={item.previous !== undefined}>
                     <i style={{ left: span(item.previous!) }} />
@@ -335,7 +340,7 @@ export function RangePlot(p: {
       >
         <div class="op-reading">Low · Median · High</div>
         <For each={p.items}>
-          {(item) => (
+          {(item, i) => (
             <div class="op-interval">
               <span>{item.label}</span>
               <span>
@@ -345,6 +350,7 @@ export function RangePlot(p: {
               <div class="op-track" aria-hidden="true">
                 <b
                   style={{
+                    background: colour(i()),
                     "margin-left": position(item.low) + "%",
                     width: position(item.high) - position(item.low) + "%",
                   }}
