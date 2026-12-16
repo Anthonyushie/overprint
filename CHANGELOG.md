@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Switched controls, badges and overlays to square edges. The radius scale is still available for custom artwork.
 ## 0.1.0 · 16 December 2026
 
 - Set local editor, line ending, formatting and runtime defaults for contributors.
