@@ -323,3 +323,50 @@ mobile(
     }
   },
 );
+
+mobile(
+  "touch pans expose Lab nodes, scores and sortable columns without moving the page sideways",
+  async ({ go, page, button }) => {
+    async function reveal(view, control) {
+      await view.evaluate((e) =>
+        scrollBy(0, e.getBoundingClientRect().top - 130),
+      );
+      const { x, y, width } = await view.boundingBox();
+      const before = await control.boundingBox();
+      assert.ok(before.x + before.width > x + width);
+      await swipe(page, x + width - 12, y + 42, 48 - width, 0);
+      assert.ok(await view.evaluate((el) => el.scrollLeft > 0));
+      const after = await control.boundingBox();
+      if (after.x + after.width > x + width)
+        await swipe(page, x + width - 12, y + 42, 48 - width, 0);
+      const box = await control.boundingBox();
+      assert.ok(box.x >= x && box.x + box.width <= x + width);
+      assert.equal(await page.evaluate(() => scrollX), 0);
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    }
+    await go("#lab");
+    await reveal(
+      page.locator(".op-net-viewport"),
+      page.locator('.op-node[title="Contours"]'),
+    );
+    assert.equal(
+      await page.locator(".lab-inspector h2").innerText(),
+      "Contours",
+    );
+    await reveal(
+      page.locator(".op-score-wrap"),
+      page.locator(".op-score").nth(2),
+    );
+    assert.equal(await button("Baseline").getAttribute("aria-pressed"), "true");
+    await go("#jobs");
+    await reveal(
+      page.locator(".queue .op-scroll"),
+      page.locator("th button").last(),
+    );
+    assert.match(
+      await page.locator('th[aria-sort="descending"]').innerText(),
+      /^Sheets/,
+    );
+  },
+  { skip: engine !== chromium && "Touch swipes use Chromium's input protocol" },
+);
