@@ -718,6 +718,16 @@
     width: 100%;
     gap: 5px;
   }
+  .queue .op-table :is(th, td):first-child {
+    padding-inline: 6px;
+  }
+  .queue input[type="checkbox"] {
+    width: 28px;
+    height: 28px;
+  }
+  .queue th button {
+    min-height: 32px;
+  }
   .queue .filters input[type="search"] {
     flex: 1;
     min-width: 100px;

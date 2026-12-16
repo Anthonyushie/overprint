@@ -106,3 +106,21 @@ mobile(
     }
   },
 );
+
+mobile(
+  "queue checkboxes toggle from their edges without opening a job",
+  async ({ go, page }) => {
+    await go("#jobs");
+    const all = page.getByLabel("Select page"),
+      first = page.getByLabel(/^Select job /).first();
+    for (const box of [all, first]) await target(box, 28, 28);
+    await first.tap({ position: { x: 3, y: 4 } });
+    assert.ok(await first.isChecked());
+    assert.ok(await all.evaluate((el) => el.indeterminate));
+    await all.tap();
+    assert.ok(await all.isChecked());
+    await all.tap();
+    assert.equal(await first.isChecked(), false);
+    assert.equal(await page.locator("dialog[open]").count(), 0);
+  },
+);
