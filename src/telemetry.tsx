@@ -289,7 +289,7 @@ export function EvalMatrix(p: {
                           data-missing={score === null}
                           style={{
                             "--intensity":
-                              Math.round(8 + 26 * (score ?? 0)) + "%",
+                              Math.round(4 + 17 * (score ?? 0)) + "%",
                           }}
                           aria-pressed={
                             selected()?.row === row.id &&

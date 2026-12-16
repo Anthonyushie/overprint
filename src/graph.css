@@ -83,9 +83,7 @@
   border: 1px solid var(--op-edge);
   box-shadow: 3px 3px 0 var(--op-rule);
   animation: op-node-in var(--op-motion-1) ease-out backwards;
-  transition:
-    background var(--op-motion-0),
-    box-shadow var(--op-motion-0);
+  transition: box-shadow var(--op-motion-0);
 }
 .op-node span {
   grid-row: 1/3;
