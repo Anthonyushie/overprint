@@ -37,6 +37,7 @@ import { Desk, pages } from "./desk";
 import { createInbox, InboxDrawer, InboxButton } from "./inbox";
 import { createStudio } from "./studio";
 import { Dashboard } from "./dashboard";
+import { ProofRoom } from "./proof-room";
 import { Lab, CaptionStudy } from "./lab";
 const names = ["Showcase", "Lab", "Admin", "Components", "Tokens", "Guide"];
 function Themes() {
@@ -182,7 +183,10 @@ function App() {
     ...pages.slice(0, -1).map(({ slug, name }, i) => ({
       label: name,
       keywords: slug,
-      group: i < 5 ? "Workspace" : "Library",
+      group:
+        i < pages.findIndex((item) => item.slug === "components")
+          ? "Workspace"
+          : "Library",
       run: () => go(slug),
     })),
     ...demos.map((label, i) => ({
@@ -327,6 +331,9 @@ function App() {
           >
             <Match when={page() === "lab"}>
               <Lab />
+            </Match>
+            <Match when={page() === "proof"}>
+              <ProofRoom />
             </Match>
             <Match when={page() === "components"}>
               <Catalogue />

@@ -12,6 +12,7 @@ export const pages = [
   { slug: "stock", name: "Paper stock", icon: "layers" },
   { slug: "activity", name: "Activity", icon: "pulse" },
   { slug: "lab", name: "Run explorer", icon: "layers" },
+  { slug: "proof", name: "Proof room", icon: "pulse" },
   { slug: "components", name: "Components", icon: "blocks" },
   { slug: "tokens", name: "Tokens", icon: "swatches" },
   { slug: "guide", name: "Guide", icon: "book" },

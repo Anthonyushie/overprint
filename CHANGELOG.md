@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Opened Proof room from the workspace and command palette. Ask about a selected day, stop work, retry a stock check, or approve a draft tied to that day.
 - Added ToolCall and ApprovalPrompt with plain text input and output, retry, pending, approval and decline controls.
 - Added ChatTranscript and ChatComposer with suggestions, keyboard submission, multiline drafts and a cancellable pending state.
 - Added RangePlot for comparing intervals on a shared axis, including equal and negative readings.
