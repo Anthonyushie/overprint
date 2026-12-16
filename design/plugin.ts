@@ -33,12 +33,12 @@ async function install(){
      sample.name=family+key+'/'+name
      sample.x=index*260;sample.y=row*110
      sample.resize(216,row===2?90:44)
-     sample.fills=[paints[['ink','well','panel'][row]]]
+     sample.fills=[paints[['primary','well','panel'][row]]]
      sample.cornerRadius=row===2?0:4
      const text=figma.createText()
      text.fontName=row===1?mono:font;text.fontSize=row===1?12:14
      text.characters=['Browse prints','IN STOCK','Paper · 240 gsm'][row]
-     text.fills=[paints[row===0?'paper':'ink']]
+     text.fills=[paints[row===0?'on-primary':'ink']]
      sample.appendChild(text);text.x=14;text.y=12
      samples.push(sample)
    }

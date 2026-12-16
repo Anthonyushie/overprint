@@ -53,7 +53,19 @@ export function compileTokens(source = base) {
       !["light", "dark"].includes(theme?.scheme)
     )
       throw Error("Invalid theme " + name);
-    const c = theme.colors;
+    const input = theme.colors;
+    // Derive new roles for existing custom palettes without inheriting the host theme.
+    const c = {
+      primary: input?.ink,
+      "on-primary": input?.paper,
+      selected: input?.ink,
+      "on-selected": input?.paper,
+      rail: input?.panel,
+      highlight: input?.well,
+      cyan: input?.action,
+      violet: input?.lilac,
+      ...input,
+    };
     for (const key of roles) {
       const value = c?.[key];
       if (typeof value !== "string" || !/^#[\da-f]{6}$/i.test(value))
@@ -63,14 +75,15 @@ export function compileTokens(source = base) {
     }
     if (Object.keys(c).length !== roles.length)
       throw Error(name + " has unknown roles");
-    for (const surface of ["paper", "panel", "well"]) {
+    for (const surface of ["paper", "panel", "well", "rail", "highlight"]) {
       for (const key of ["ink", "muted", "danger", "good", "action", "edge"]) {
         if (contrast(c[key], c[surface]) < (key === "edge" ? 3 : 4.5))
           throw Error(name + " low contrast " + key + " on " + surface);
       }
     }
-    if (contrast(c["action"], c["on-action"]) < 4.5)
-      throw Error(name + " low contrast on-action");
+    for (const key of ["action", "primary", "selected"])
+      if (contrast(c[key], c["on-" + key]) < 4.5)
+        throw Error(name + " low contrast on-" + key);
     const selector =
       (name === "overprint-pop" ? ":root," : "") +
       '[data-theme="' +

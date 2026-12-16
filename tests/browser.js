@@ -151,6 +151,26 @@ try {
   await button("Play preview").click();
   await button("Stop preview").click();
   await page.goto(url + "#components");
+  const paper = page.getByRole("switch", { name: "Paper", exact: true });
+  const finish = () =>
+    page.evaluate(() =>
+      getComputedStyle(document.body, "::after").backgroundImage.startsWith(
+        "url(",
+      ),
+    );
+  assert.ok(await finish());
+  await paper.uncheck();
+  assert.equal(await finish(), false);
+  await paper.check();
+  await button("Night").click();
+  assert.equal(
+    await page
+      .locator('.op-button[data-tone="primary"]')
+      .first()
+      .evaluate((el) => getComputedStyle(el).backgroundColor),
+    "rgb(122, 162, 247)",
+  );
+
   await button("Add proof · 0").click();
   await button("Add proof · 1").waitFor();
   const density = page.getByRole("switch", { name: "Compact", exact: true });

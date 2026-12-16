@@ -13,10 +13,19 @@ type Status = "neutral" | "success" | "error" | "pending";
 type Option = { label: string; value: string };
 export type Theme = "overprint-pop" | "overprint-mono" | "overprint-night";
 export function Surface(
-  p: Children & { theme?: Theme; density?: "compact" | "comfortable" },
+  p: Children & {
+    theme?: Theme;
+    finish?: "paper" | "flat";
+    density?: "compact" | "comfortable";
+  },
 ) {
   return (
-    <div class="op" data-theme={p.theme} data-density={p.density}>
+    <div
+      class="op"
+      data-theme={p.theme}
+      data-finish={p.finish}
+      data-density={p.density}
+    >
       {p.children}
     </div>
   );

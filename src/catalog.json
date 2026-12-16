@@ -2,8 +2,8 @@
   {
     "name": "Surface",
     "group": "Layout",
-    "usage": "Group a theme and density. Keep text and background in the same scope.",
-    "example": "<Surface density=\"compact\"><Panel>Compact surface</Panel></Surface>"
+    "usage": "Set a scoped theme, density or tactile paper finish. Keep text and background together.",
+    "example": "<Surface finish=\"paper\"><Panel>Paper surface</Panel></Surface>"
   },
   {
     "name": "Grid",

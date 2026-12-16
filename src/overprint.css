@@ -128,9 +128,9 @@
     color var(--op-motion-0);
 }
 .op .op-button[data-tone="primary"] {
-  background: var(--op-ink);
-  color: var(--op-paper);
-  border-color: var(--op-ink);
+  background: var(--op-primary);
+  color: var(--op-on-primary);
+  border-color: var(--op-primary);
 }
 .op .op-button[data-tone="quiet"],
 .op .op-tab {
@@ -139,9 +139,9 @@
 }
 .op .op-button[aria-pressed="true"],
 .op .op-tab[aria-selected="true"] {
-  background: var(--op-ink);
-  border-color: var(--op-ink);
-  color: var(--op-paper);
+  background: var(--op-selected);
+  border-color: var(--op-selected);
+  color: var(--op-on-selected);
 }
 .op .op-tablist {
   display: flex;
@@ -208,11 +208,11 @@
   content: "";
 }
 .op-check input[role="switch"]:checked {
-  background: var(--op-ink);
+  background: var(--op-primary);
 }
 .op-check input[role="switch"]:checked:before {
   transform: translateX(18px);
-  background: var(--op-paper);
+  background: var(--op-on-primary);
 }
 .op .op-error,
 .op [data-status="error"] {
@@ -324,7 +324,7 @@
   padding: 24px;
   width: min(92vw, 30rem);
   max-height: 90dvh;
-  box-shadow: var(--op-depth-1) var(--op-depth-1) var(--op-ink);
+  box-shadow: 0 16px 56px var(--op-shadow);
 }
 .op-dialog::backdrop {
   background: rgb(0 0 0/0.55);
@@ -429,8 +429,8 @@
 .op-toast,
 .op-popover,
 .op-tip [role="tooltip"] {
-  background: var(--op-ink);
-  color: var(--op-paper);
+  background: var(--op-selected);
+  color: var(--op-on-selected);
   padding: var(--op-cell);
   border: 1px solid var(--op-edge);
   border-radius: var(--op-radius-1);
@@ -458,4 +458,80 @@
   cursor: pointer;
   padding-block: var(--op-space-2);
   font-weight: 550;
+}
+.op {
+  --op-shadow: rgb(0 0 0 / 0.14);
+}
+[data-theme="overprint-night"],
+.overprint-night {
+  --op-shadow: rgb(6 8 18 / 0.46);
+}
+.op[data-finish="paper"] {
+  position: relative;
+  isolation: isolate;
+}
+.op[data-finish="paper"]::after,
+.op[data-finish="paper"] dialog[open]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background-image: var(--op-grain);
+  opacity: 0.065;
+}
+body.op[data-finish="paper"]::after {
+  position: fixed;
+}
+.op dialog[open] {
+  animation: op-lift var(--op-motion-1) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.op dialog[open]::backdrop {
+  background: rgb(0 0 0 / 0.38);
+  backdrop-filter: blur(5px);
+}
+.op .op-drawer[open] {
+  animation-name: op-enter;
+}
+.op .op-button:not(:disabled):active {
+  transform: translateY(1px);
+}
+.op .op-meter > span {
+  transform-origin: left;
+  animation: op-grow 0.46s ease-out;
+  transition: width var(--op-motion-1);
+}
+.op-check input[role="switch"]::before {
+  transition: transform var(--op-motion-0) ease-out;
+}
+@keyframes op-lift {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(0.99);
+  }
+}
+@keyframes op-enter {
+  from {
+    opacity: 0.4;
+    transform: translateX(38px);
+  }
+}
+@keyframes op-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op dialog::backdrop {
+    backdrop-filter: none;
+  }
+  .op .op-button:not(:disabled):active {
+    transform: none;
+  }
+}
+@media (forced-colors: active), print {
+  .op[data-finish="paper"]::after,
+  .op[data-finish="paper"] dialog[open]::after {
+    display: none;
+  }
 }

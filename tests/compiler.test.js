@@ -28,3 +28,15 @@ test("Solid compiles reactive TSX to DOM instructions", () => {
   assert.match(js, /solid-js\/web/);
   assert.doesNotMatch(js, /p:\{|React\.createElement/);
 });
+
+test("Night has explicit selection and chart inks, with scoped defaults for custom themes", () => {
+  const doc = structuredClone(tokens);
+  const night = doc.themes["overprint-night"].colors;
+  assert.match(compileTokens(doc), /--op-cyan:#7dcfff/);
+  assert.notEqual(night.primary, night.ink);
+  assert.notEqual(night.selected, night.primary);
+  delete doc.themes["overprint-pop"].colors.primary;
+  assert.match(compileTokens(doc), /--op-primary:#1f1f1f/);
+  night.selected = night["on-selected"];
+  assert.throws(() => compileTokens(doc), /low contrast on-selected/);
+});

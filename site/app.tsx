@@ -58,6 +58,7 @@ function preference(key: string, fallback: boolean) {
   ] as const;
 }
 const [compact, setCompact] = preference("compact", false);
+const [paper, setPaper] = preference("paper", true);
 function App() {
   const [page, setPage] = createSignal(location.hash.slice(1) || "showcase");
   const [commands, setCommands] = createSignal(false);
@@ -97,6 +98,7 @@ function App() {
     } catch {}
   });
   createEffect(() => {
+    document.body.dataset.finish = paper() ? "paper" : "flat";
     document.body.dataset.density = compact() ? "compact" : "comfortable";
   });
   return (
@@ -244,7 +246,10 @@ function Catalogue() {
           type="search"
           onInput={(e) => setQuery(e.currentTarget.value)}
         />
-        <Switch label="Compact" checked={compact()} onChange={setCompact} />
+        <div class="op-row">
+          <Switch label="Paper" checked={paper()} onChange={setPaper} />
+          <Switch label="Compact" checked={compact()} onChange={setCompact} />
+        </div>
       </div>
       <p class="op-help">
         Live Solid examples. Open Source to see the JSX and its local state.

@@ -633,6 +633,57 @@ nav,
 [data-density="compact"] .print-card strong {
   font-size: 16px;
 }
-.op-check input[role="switch"]::before {
-  transition: transform var(--op-motion-0) ease-out;
+
+[data-theme="overprint-night"] .mast {
+  background: var(--op-rail);
+}
+[data-theme="overprint-night"] .logo svg,
+[data-theme="overprint-night"] .period {
+  color: var(--op-cyan);
+}
+[data-theme="overprint-night"] .head nav a[aria-current],
+[data-theme="overprint-night"] .example-bar a[aria-current] {
+  color: var(--op-violet);
+}
+[data-theme="overprint-night"] .op-meta,
+[data-theme="overprint-night"] .op code {
+  color: var(--op-cyan);
+}
+[data-theme="overprint-night"] .op code {
+  background: var(--op-rail);
+}
+[data-theme="overprint-night"] .hero-art {
+  background-color: #292e42;
+  background-image: radial-gradient(#565f89 1px, transparent 1px);
+}
+[data-theme="overprint-night"] .poster {
+  border-color: var(--op-violet);
+  box-shadow:
+    10px 12px 0 var(--op-rail),
+    0 0 72px #7aa2f736;
+}
+[data-theme="overprint-night"] .sleeve {
+  background: linear-gradient(125deg, #292e42, #3b3160);
+}
+[data-theme="overprint-night"] .studio {
+  background: linear-gradient(120deg, #24283b, #292e42 55%, #3d3562);
+}
+[data-theme="overprint-night"] .studio .print {
+  background: var(--op-rail);
+}
+[data-theme="overprint-night"] .wave i {
+  background: var(--op-cyan);
+}
+[data-theme="overprint-night"] .track[aria-pressed="true"],
+.themes button[aria-pressed="true"] {
+  background: var(--op-selected);
+  color: var(--op-on-selected);
+}
+.op .themes button {
+  transition:
+    color var(--op-motion-0),
+    background var(--op-motion-0);
+}
+.op [data-fade] {
+  animation: op-lift var(--op-motion-1) ease-out;
 }

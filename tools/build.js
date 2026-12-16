@@ -1,6 +1,7 @@
 import { mkdir, copyFile, readFile, writeFile, chmod } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { compileSolid, compileTokens } from "../src/compiler/index.js";
+import { paperTile } from "./grain.js";
 const dir = "dist/library/";
 await mkdir(dir, { recursive: true });
 const read = (p) => readFile(p, "utf8");
@@ -17,7 +18,11 @@ for (const name of ["tokens.json", "catalog.json", "mcp.js"])
 await chmod(dir + "mcp.js", 0o755);
 await writeFile(
   dir + "overprint.css",
-  compileTokens() + (await read("src/overprint.css")),
+  compileTokens() +
+    ":root{--op-grain:" +
+    paperTile() +
+    "}\n" +
+    (await read("src/overprint.css")),
 );
 await writeFile(
   dir + "solid.js",
