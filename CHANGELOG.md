@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed keyboard inspection after expanding a reporting period. Both charts now set the slider limit before its value.
 - Ranked bars retain the input series colours when the order changes. Legend controls expose both the visible name and reading to assistive technology.
 - Opened Proof room from the workspace and command palette. Ask about a selected day, stop work, retry a stock check, or approve a draft tied to that day.
 - Added ToolCall and ApprovalPrompt with plain text input and output, retry, pending, approval and decline controls.

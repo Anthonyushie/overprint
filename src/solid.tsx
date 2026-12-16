@@ -1,3 +1,4 @@
+import { bindRange } from "./chart-range.js";
 import {
   children,
   createEffect,
@@ -699,8 +700,7 @@ export function Chart(
               <input
                 type="range"
                 min="0"
-                max={last()}
-                value={selected()}
+                ref={(el) => bindRange(el, last, selected)}
                 aria-label={p.label + " sample"}
                 aria-valuetext={summary()}
                 onInput={(e) => setCursor(e.currentTarget.valueAsNumber)}

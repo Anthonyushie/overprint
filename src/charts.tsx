@@ -1,3 +1,4 @@
+import { bindRange } from "./chart-range.js";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { stacks, type StackSample } from "./composition.js";
 import { Table, Sparkline } from "./solid.js";
@@ -168,8 +169,7 @@ export function StackedChart(p: {
               <input
                 type="range"
                 min="0"
-                max={last()}
-                value={index()}
+                ref={(el) => bindRange(el, last, index)}
                 aria-label={p.label + " sample"}
                 aria-valuetext={description()}
                 onInput={(e) => pick(e.currentTarget.valueAsNumber)}

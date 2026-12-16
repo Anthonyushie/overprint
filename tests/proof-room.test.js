@@ -150,3 +150,22 @@ test("tool retry recovers and the seven component examples remain discoverable",
     );
   }
 });
+
+test("expanding a period restores the native slider to the announced last sample", async (t) => {
+  const { p, button } = await room(t, 390);
+  for (const [route, small, large, max] of [
+    ["proof", "14 days", "28 days", 27],
+    ["admin", "7D", "30D", 29],
+  ]) {
+    await p.goto(url + "#" + route);
+    const slider = p.getByRole("slider");
+    for (let round = 0; round < 2; round++) {
+      await button(small).tap();
+      await button(large).tap();
+      assert.equal(await slider.inputValue(), String(max), route);
+      await slider.press("ArrowLeft");
+      assert.equal(await slider.inputValue(), String(max - 1));
+      await slider.press("End");
+    }
+  }
+});
