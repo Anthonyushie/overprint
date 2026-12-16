@@ -2,8 +2,10 @@
 
 ## Unreleased
 
+- Increased tap areas for navigation, notifications, commands and theme choices in both workspace layouts.
 - Widened the Lab link in the mobile navigation without moving it to a separate row.
 - Fixed a WebKit resize loop when a graph opens or rotates on a phone.
+
 ## 0.2.0 · 16 December 2026
 
 - Added a manual screen reader walkthrough and migration notes for 0.1 consumers.

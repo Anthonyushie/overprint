@@ -833,6 +833,17 @@
 }
 @media (max-width: 780px) {
   .desk .crumb .op-button {
+    width: 36px;
+    min-height: 36px;
+    flex: none;
+  }
+  .desk .tools .launch {
+    min-width: 36px;
+    width: max-content;
+    min-height: 36px;
+  }
+  .desk .tools :is(.themes, .band) button {
+    min-width: 32px;
     min-height: 32px;
   }
   .desk .page-title {
@@ -963,7 +974,6 @@
     gap: 2px;
   }
   .desk .tools .crumb .op-button {
-    width: 26px;
     padding: 2px;
   }
 }

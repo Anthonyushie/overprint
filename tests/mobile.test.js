@@ -84,3 +84,25 @@ mobile(
     await page.locator(".lab").waitFor();
   },
 );
+
+mobile(
+  "workspace toolbar targets stay separated in compact and comparison views",
+  async ({ go, page, button }) => {
+    for (const route of ["#jobs", "?layout=press#jobs", "?layout=cards#jobs"]) {
+      await go(route);
+      for (const density of ["regular", "compact"]) {
+        const menu = button("Open navigation");
+        await target(menu, 36, 36);
+        await target(page.locator(".inbox-trigger"), 36, 36);
+        await target(button("Night"), 32, 32);
+        await target(page.locator(".launch"), 36, 36);
+        assert.ok(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= 320,
+          ),
+        );
+        await page.getByRole("switch", { name: "Compact" }).tap();
+      }
+    }
+  },
+);
