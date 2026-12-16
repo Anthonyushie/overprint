@@ -21,6 +21,7 @@ export function Desk(p: {
   studio: Studio;
   page: string;
   launch: () => void;
+  onReselect: () => void;
   themes: JSX.Element;
   comparison: JSX.Element;
   preferences: JSX.Element;
@@ -48,7 +49,20 @@ export function Desk(p: {
               aria-current={item.slug === p.page ? "page" : undefined}
               title={item.name}
               aria-label={collapsed() && !menu() ? item.name : undefined}
-              onClick={() => setMenu(false)}
+              onClick={(event) => {
+                setMenu(false);
+                // A link to the current hash won't dispatch hashchange.
+                if (
+                  item.slug === p.page &&
+                  !event.metaKey &&
+                  !event.ctrlKey &&
+                  !event.shiftKey &&
+                  !event.altKey
+                ) {
+                  event.preventDefault();
+                  p.onReselect();
+                }
+              }}
             >
               <Icon name={item.icon} />
               <span>{item.name}</span>

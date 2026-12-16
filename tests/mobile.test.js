@@ -202,3 +202,20 @@ mobile(
   },
   { skip: engine !== chromium && "Touch swipes use Chromium's input protocol" },
 );
+
+mobile(
+  "reselecting a workspace page returns to its start and focuses main",
+  async ({ go, page, button }) => {
+    await go("#jobs");
+    await page.evaluate(() => scrollTo(0, 380));
+    await button("Open navigation").tap();
+    await page.locator('dialog[open] a[href="#jobs"]').tap();
+    await page.locator("main:focus").waitFor();
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    await page.evaluate(() => scrollTo(0, 380));
+    await page.locator(".launch").tap();
+    await page.getByRole("option", { name: /Print jobs/ }).tap();
+    await page.locator("main:focus").waitFor();
+    assert.equal(await page.evaluate(() => scrollY), 0);
+  },
+);

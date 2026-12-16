@@ -129,7 +129,8 @@ function App() {
   });
   const go = (slug: string) => {
     setCommands(false);
-    location.hash = slug;
+    if (page() === slug) focusStart();
+    else location.hash = slug;
   };
   let entrance: Animation | undefined;
   const systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -142,6 +143,12 @@ function App() {
     document.body.dataset.motion = reduced() ? "reduce" : "system";
     cancelMotion();
   });
+  function focusStart() {
+    const main = document.querySelector("main");
+    main?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    return main;
+  }
   function navigate() {
     if (compare) setPress(layout() === "press");
     setCommands(false);
@@ -153,8 +160,7 @@ function App() {
       if (group() !== "All") setGroup("All");
     }
     setPage(location.hash.slice(1));
-    const main = document.querySelector("main");
-    main?.focus({ preventScroll: true });
+    const main = focusStart();
     entrance?.cancel();
     if (main && !reduced() && !systemMotion.matches) {
       entrance = main.animate(
@@ -170,7 +176,6 @@ function App() {
         },
       );
     }
-    window.scrollTo(0, 0);
   }
   const actions = (): Command[] => [
     ...pages.slice(0, -1).map(({ slug, name }, i) => ({
@@ -279,6 +284,7 @@ function App() {
           studio={studio}
           notifications={<InboxButton inbox={inbox} />}
           launch={() => setCommands(true)}
+          onReselect={focusStart}
           themes={<Themes />}
           comparison={
             <Show when={compare}>
