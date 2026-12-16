@@ -240,7 +240,8 @@
 .press .stat {
   padding: 14px 18px;
   border-right: var(--hairline);
-  gap: 1px;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, 27%);
+  gap: var(--op-space-1);
   box-shadow: none;
 }
 .press .stat:first-child {
@@ -266,11 +267,7 @@
   font-size: 13px;
   color: var(--op-ink);
 }
-.press .stat .op-spark {
-  width: 27%;
-  top: 34%;
-  right: 8%;
-}
+
 .press .stat small {
   font: 11px var(--op-mono);
 }
