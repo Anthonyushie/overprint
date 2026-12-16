@@ -350,6 +350,7 @@ function Queue(p: { studio: Studio; recent: boolean }) {
   const heading = (key: "id" | "sheets", label: string) => (
     <th
       scope="col"
+      class={key === "sheets" ? "op-number" : undefined}
       aria-sort={
         sort() === key ? (reverse() ? "descending" : "ascending") : "none"
       }
@@ -377,7 +378,7 @@ function Queue(p: { studio: Studio; recent: boolean }) {
           " selected."
         }
       />
-      <div class="bar">
+      <div class="bar queue-heading">
         <h2>
           {p.recent ? "Recent jobs" : "All jobs"} <sup>{filtered().length}</sup>
         </h2>
@@ -510,7 +511,7 @@ function Queue(p: { studio: Studio; recent: boolean }) {
                     </td>
                     <td>{j.paper}</td>
                     <td>{jobDate(j.age)}</td>
-                    <td>{fmt(j.sheets)}</td>
+                    <td class="op-number">{fmt(j.sheets)}</td>
                     <td>
                       <span
                         class="stage"

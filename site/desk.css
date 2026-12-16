@@ -518,6 +518,12 @@
   background: var(--op-paper);
   font-size: 12px;
 }
+.queue th.op-number button {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: var(--op-space-1);
+}
 .queue th button {
   min-height: 24px;
 }
@@ -732,9 +738,6 @@
   .filters {
     width: 100%;
     gap: 5px;
-  }
-  .queue .op-table :is(th, td):first-child {
-    padding-inline: 6px;
   }
   .queue input[type="checkbox"] {
     width: 28px;

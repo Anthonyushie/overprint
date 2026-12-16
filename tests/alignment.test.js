@@ -46,6 +46,11 @@ test("shared alignment guides across themes, layouts and densities", async (t) =
             return { x, y, w, h, r, b, cy: y + h / 2 };
           }
           const box = (s) => rect(document.querySelector(s));
+          function textEnd(e) {
+            const range = document.createRange();
+            range.selectNodeContents(e);
+            return range.getBoundingClientRect().right;
+          }
           const all = (s) => Array.from(document.querySelectorAll(s), rect);
           return {
             extent: document.documentElement.scrollWidth,
@@ -64,6 +69,11 @@ test("shared alignment guides across themes, layouts and densities", async (t) =
             filters: all(".queue .filters > *"),
             check: box(".queue th input"),
             jobHeading: box(".queue h2"),
+            numberEnds: Array.from(
+              document.querySelectorAll(".queue td.op-number"),
+              textEnd,
+            ),
+            sortEnd: box(".queue th.op-number button").r,
             chart: box(".chart-panel"),
             status: box(".breakdown"),
             chartTitle: box(".chart-panel h2"),
@@ -89,6 +99,10 @@ test("shared alignment guides across themes, layouts and densities", async (t) =
           label + " primary",
         );
         for (const item of g.filters) near(item.h, utility, label + " filters");
+        near(g.jobHeading.x, g.check.x, label + " selection column");
+        assert.ok(g.numberEnds.length >= 2);
+        for (const end of g.numberEnds)
+          near(end, g.sortEnd, label + " numeric column");
       }
     }
   }

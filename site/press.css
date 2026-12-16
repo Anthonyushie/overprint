@@ -284,7 +284,7 @@
   display: contents;
 }
 .press .chart-panel .bar,
-.press .queue > .bar:first-child,
+.press .queue .queue-heading,
 .press .stock-note .bar,
 .press .breakdown h2 {
   padding: 0 0 9px;

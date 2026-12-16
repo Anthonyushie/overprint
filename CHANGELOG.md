@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The queue heading aligns with the selection column. Sheet counts and their sort header align on the right in both layouts.
 - Segmented controls, switches, search fields, selects and buttons share row heights in Cards and Press.
 - The sticky toolbar follows the workspace on ultrawide displays. Titles and actions share a row below the metadata, with stacked controls on phones.
 - Added control and measure scales for the web and design samples. Older custom palettes inherit the new sizes.

@@ -254,6 +254,10 @@
   border-bottom: 1px solid var(--op-rule);
   text-align: start;
 }
+.op-table .op-number {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
 .op-table th {
   color: var(--op-muted);
   font-weight: 550;
