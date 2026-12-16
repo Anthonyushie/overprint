@@ -42,6 +42,12 @@ console.log("Built private library");
 
 import { build } from "esbuild";
 await build({
+  entryPoints: ["src/interop.ts"],
+  format: "esm",
+  platform: "browser",
+  outdir: dir,
+});
+await build({
   entryPoints: ["design/plugin.ts"],
   outfile: "dist/design/plugin.js",
   format: "iife",
