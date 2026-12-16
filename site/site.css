@@ -578,6 +578,10 @@ nav,
   .op .example-bar nav a {
     font-size: 12px;
   }
+  .head nav a {
+    min-width: 32px;
+    text-align: center;
+  }
   .head nav,
   .example-bar nav {
     gap: 4px;

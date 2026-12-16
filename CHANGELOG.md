@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Widened the Lab link in the mobile navigation without moving it to a separate row.
 - Fixed a WebKit resize loop when a graph opens or rotates on a phone.
 ## 0.2.0 · 16 December 2026
 

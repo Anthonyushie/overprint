@@ -73,3 +73,14 @@ mobile(
     }
   },
 );
+
+mobile(
+  "showcase navigation has room to tap Lab at 320px",
+  async ({ go, page }) => {
+    await go("#records");
+    const link = page.locator('.head a[href="#lab"]');
+    await target(link, 32, 36);
+    await link.tap({ position: { x: 3, y: 18 } });
+    await page.locator(".lab").waitFor();
+  },
+);
