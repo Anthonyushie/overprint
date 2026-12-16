@@ -57,3 +57,20 @@ test("bad endpoints and duplicate IDs are visible failures", () => {
   assert.match(arrange(["a", "a"], [], false, false).error, /unique/);
   assert.match(arrange(["a"], links, false, false).error, /endpoints/);
 });
+
+test("a one-step retry has space for the node and its loop", () => {
+  for (const vertical of [true, false]) {
+    const graph = arrange(
+      ["retry"],
+      [{ from: "retry", to: "retry" }],
+      false,
+      vertical,
+    );
+    assert.ok(graph.cyclic);
+    const step = graph.points.get("retry");
+    assert.ok(step);
+    inside(graph);
+    assert.ok(step.y > tile.h / 2 + 38 * 0.75);
+    assert.doesNotMatch(connector(step, step, true, vertical), /NaN|Infinity/);
+  }
+});

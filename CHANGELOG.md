@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed a missing node position when the entire graph is a single step with a retry loop.
 - Added shareable kitchen sink filters, an AI tools group, live counts and a direct link to the run explorer.
 - Added a run explorer with linked step selection, timeline playback and evaluation comparisons for two synthetic runs.
 - Kept graph nodes and timeline rows discoverable by their visible names and timings in voice control.

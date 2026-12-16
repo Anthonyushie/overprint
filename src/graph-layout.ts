@@ -35,6 +35,11 @@ export function arrange(
   const points = new Map<string, Point>();
   // Cyclic networks have no topological ordering. Keep all connections in a ring.
   const cyclic = visited !== ids.length;
+  if (cyclic && ids.length === 1) {
+    // A self-loop has no zero-indegree node, so it cannot enter a flow layer.
+    points.set(ids[0], { x: 90, y: 66 });
+    return { points, width: 180, height: 120, cyclic };
+  }
   if ((orbit || cyclic) && ids.length > 1) {
     const r = Math.max(1, 1 / (2 * Math.sin(Math.PI / ids.length)));
     const rx = r * 190,
