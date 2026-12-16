@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The studio now announces job counts and selections, explains blank titles and identifies stock measurements. Meter values stay within the announced range.
 - Each page now has a distinct document title and named main landmark. Sidebar controls expose expanded state and keyboard focus stays visible after a skip.
 - The palette describes its keys and announces filtered counts. Inputs keep caller descriptions alongside help and errors. Pagination announces the current page and total.
 - Added LiveRegion for polite screen reader updates and urgent alerts, with a matching visible revision counter.

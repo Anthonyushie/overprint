@@ -415,25 +415,37 @@ export function Table(p: {
 }
 export function Meter(p: { label: string; value: number; max: number }) {
   const ratio = () => Math.max(0, Math.min(1, p.value / p.max));
+  const valid = () =>
+    Number.isFinite(p.max) && p.max > 0 && Number.isFinite(p.value);
   return (
-    <div class="op-stack">
-      <div class="op-row">
-        {p.label}{" "}
-        <span class="op-meta">
-          {p.value} / {p.max}
-        </span>
+    <Show
+      when={valid()}
+      fallback={
+        <Notice>
+          Meter unavailable. Use a positive limit and a finite value.
+        </Notice>
+      }
+    >
+      <div class="op-stack">
+        <div class="op-row">
+          {p.label}{" "}
+          <span class="op-meta">
+            {p.value} / {p.max}
+          </span>
+        </div>
+        <div
+          class="op-meter"
+          role="meter"
+          aria-label={p.label}
+          aria-valuemin={0}
+          aria-valuemax={p.max}
+          aria-valuenow={Math.max(0, Math.min(p.max, p.value))}
+          aria-valuetext={p.value + " of " + p.max}
+        >
+          <span style={{ width: ratio() * 100 + "%" }} />
+        </div>
       </div>
-      <div
-        class="op-meter"
-        role="meter"
-        aria-label={p.label}
-        aria-valuemin={0}
-        aria-valuemax={p.max}
-        aria-valuenow={p.value}
-      >
-        <span style={{ width: ratio() * 100 + "%" }} />
-      </div>
-    </div>
+    </Show>
   );
 }
 

@@ -15,6 +15,7 @@ import {
   Icon,
   Input,
   Meter,
+  LiveRegion,
   Notice,
   Pagination,
   Row,
@@ -367,6 +368,14 @@ function Queue(p: { studio: Studio; recent: boolean }) {
   );
   return (
     <section class="sheet queue" id="queue" tabIndex={-1}>
+      <LiveRegion
+        message={
+          filtered().length +
+          " matching jobs. " +
+          selected().length +
+          " selected."
+        }
+      />
       <div class="bar">
         <h2>
           {p.recent ? "Recent jobs" : "All jobs"} <sup>{filtered().length}</sup>
@@ -530,6 +539,7 @@ function Queue(p: { studio: Studio; recent: boolean }) {
 }
 function Editor(p: { studio: Studio; job: Job }) {
   const [draft, set] = createSignal(p.job);
+  const [touched, setTouched] = createSignal(false);
   const s = p.studio;
   const fresh = () => p.job.id > s.jobs()[0].id;
   return (
@@ -554,6 +564,12 @@ function Editor(p: { studio: Studio; job: Job }) {
         </div>
         <Input
           label="Job title"
+          onBlur={() => setTouched(true)}
+          error={
+            touched() && !draft().title.trim()
+              ? "Enter a job title. Spaces alone are blank."
+              : undefined
+          }
           value={p.job.title}
           required
           maxLength={60}
@@ -561,6 +577,7 @@ function Editor(p: { studio: Studio; job: Job }) {
         />
         <Input
           label="Sheets"
+          help="Enter a whole number from 1 to 50,000."
           type="number"
           required
           min={1}
@@ -648,14 +665,19 @@ export function Dashboard(p: { studio: Studio; page: string; press: boolean }) {
           <div class="inventory">
             <For each={papers}>
               {(paper, i) => (
-                <section class="sheet">
+                <section class="sheet" aria-label={paper}>
                   <Stack>
                     <h2>{paper}</h2>
-                    <Meter label="Sheets" value={s.stock()[i()]} max={2500} />
+                    <Meter
+                      label={paper + " sheets"}
+                      value={s.stock()[i()]}
+                      max={2500}
+                    />
                     <Show when={s.stock()[i()] < 500}>
                       <Notice status="error">Less than one ream left.</Notice>
                     </Show>
                     <Button
+                      aria-description={paper}
                       disabled={s.stock()[i()] > 2000}
                       onClick={() => s.restock(i())}
                     >
