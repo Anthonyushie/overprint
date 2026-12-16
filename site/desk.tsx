@@ -20,6 +20,7 @@ export function Desk(p: {
   page: string;
   launch: () => void;
   themes: JSX.Element;
+  comparison: JSX.Element;
   preferences: JSX.Element;
   children: JSX.Element;
 }) {
@@ -112,6 +113,7 @@ export function Desk(p: {
             <Icon name="search" size={16} />
             <span>Search…</span> <kbd>⌘ K</kbd>
           </button>
+          {p.comparison}
           {p.themes}
           <div class="view-options">{p.preferences}</div>
         </header>

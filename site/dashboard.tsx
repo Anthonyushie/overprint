@@ -72,10 +72,11 @@ function Band(p: {
     </div>
   );
 }
-function Insights(p: { studio: Studio }) {
+function Insights(p: { studio: Studio; press: boolean }) {
   const s = p.studio;
   const [metric, setMetric] = createSignal(0);
-  const [mode, setMode] = createSignal("Line");
+  const [selectedMode, setMode] = createSignal<string>();
+  const mode = () => selectedMode() ?? (p.press ? "Bars" : "Line");
   const days = createMemo(() =>
     Array.from({ length: s.period() * 2 }, (_, i) =>
       s.jobs().filter((j) => j.age === i),
@@ -166,43 +167,72 @@ function Insights(p: { studio: Studio }) {
         </section>
         <section class="sheet breakdown">
           <h2>Job status</h2>
-          <div class="donut">
-            <svg aria-hidden="true" viewBox="0 0 120 120">
-              <For each={counts()}>
-                {(count, i) => {
-                  const size = () => (100 * count) / total();
-                  const offset = () =>
-                    (-100 *
-                      counts()
-                        .slice(0, i())
-                        .reduce((a, b) => a + b, 0)) /
-                    total();
-                  return (
-                    <circle
-                      cx="60"
-                      cy="60"
-                      r="50"
-                      pathLength="100"
-                      fill="none"
-                      stroke={ink(i())}
-                      stroke-width={hover() === i() ? 17 : 13}
-                      stroke-dasharray={Math.max(0, size() - 0.85) + " 100"}
-                      stroke-dashoffset={offset()}
-                      transform="rotate(-90 60 60)"
-                    />
-                  );
-                }}
+          <Show when={p.press}>
+            <div class="impressions" aria-hidden="true">
+              <For each={stages}>
+                {(stage, i) => (
+                  <For
+                    each={Array.from({ length: counts()[i()] }, (_, k) => k)}
+                  >
+                    {(k) => (
+                      <i
+                        data-dim={
+                          (hover() !== undefined && hover() !== i()) ||
+                          (hover() === undefined &&
+                            !!s.stage() &&
+                            s.stage() !== stage)
+                        }
+                        style={{
+                          background: ink(i()),
+                          "animation-delay": Math.min(250, k * 6) + "ms",
+                        }}
+                      />
+                    )}
+                  </For>
+                )}
               </For>
-            </svg>
-            <div>
-              <strong>
-                {hover() === undefined ? total() : counts()[hover()!]}
-              </strong>
-              <span>
-                {hover() === undefined ? "Total jobs" : stages[hover()!]}
-              </span>
             </div>
-          </div>
+            <p class="op-help">{total()} jobs · one mark per job</p>
+          </Show>
+          <Show when={!p.press}>
+            <div class="donut">
+              <svg aria-hidden="true" viewBox="0 0 120 120">
+                <For each={counts()}>
+                  {(count, i) => {
+                    const size = () => (100 * count) / total();
+                    const offset = () =>
+                      (-100 *
+                        counts()
+                          .slice(0, i())
+                          .reduce((a, b) => a + b, 0)) /
+                      total();
+                    return (
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="50"
+                        pathLength="100"
+                        fill="none"
+                        stroke={ink(i())}
+                        stroke-width={hover() === i() ? 17 : 13}
+                        stroke-dasharray={Math.max(0, size() - 0.85) + " 100"}
+                        stroke-dashoffset={offset()}
+                        transform="rotate(-90 60 60)"
+                      />
+                    );
+                  }}
+                </For>
+              </svg>
+              <div>
+                <strong>
+                  {hover() === undefined ? total() : counts()[hover()!]}
+                </strong>
+                <span>
+                  {hover() === undefined ? "Total jobs" : stages[hover()!]}
+                </span>
+              </div>
+            </div>
+          </Show>
           <div class="key-list">
             <For each={stages}>
               {(stage, i) => (
@@ -226,6 +256,26 @@ function Insights(p: { studio: Studio }) {
             </For>
           </div>
         </section>
+        <Show when={p.press}>
+          <section class="stock-note">
+            <div class="bar">
+              <h2>Paper on hand</h2>
+              <a href="#stock">Inventory ↗</a>
+            </div>
+            <For each={papers}>
+              {(name, i) => (
+                <div class="stock-level">
+                  <span>{name}</span>
+                  <span class="level">
+                    <i style={{ width: s.stock()[i()] / 25 + "%" }} />
+                  </span>
+                  <b>{fmt(s.stock()[i()])}</b>
+                </div>
+              )}
+            </For>
+            <p class="op-help">Sheets per stock · capacity 2,500</p>
+          </section>
+        </Show>
       </div>
     </>
   );
@@ -548,7 +598,7 @@ function Editor(p: { studio: Studio; job: Job }) {
     </Drawer>
   );
 }
-export function Dashboard(p: { studio: Studio; page: string }) {
+export function Dashboard(p: { studio: Studio; page: string; press: boolean }) {
   const s = p.studio;
   const overview = () => p.page === "admin";
   const jobs = () => overview() || p.page === "jobs";
@@ -590,7 +640,7 @@ export function Dashboard(p: { studio: Studio; page: string }) {
         </Show>
       </div>
       <Show when={overview()}>
-        <Insights studio={s} />
+        <Insights studio={s} press={p.press} />
       </Show>
       <Switch>
         <Match when={jobs()}>

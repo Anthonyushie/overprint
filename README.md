@@ -16,6 +16,8 @@ npm run preview
 
 Open the URL printed by `npm run preview` while the server is running. Choose **Admin** to open the sample print studio. Choose **Components** to try the components and inspect their JSX. **Tokens** shows the active colours and scales. **Guide** includes a page that works with JavaScript disabled. Press ⌘K or Ctrl+K to search for a component, switch pages, choose a theme or toggle Paper and Compact. The preview runs only on your machine.
 
+To compare two treatments of the same data, append `?layout=press&theme=pop#admin` to the local preview address. Choose **Press** for ruled sections, square controls and a job grid, or **Cards** for the existing dashboard. The switch keeps the selected period, queue and edits. The comparison leaves your saved preferences alone.
+
 | Example | Try this | Phone |
 | --- | --- | --- |
 | [Print studio](docs/previews/admin.png) | Select a metric, compare periods, create a job and update the queue. | [Night](docs/previews/mobile-admin.png) |

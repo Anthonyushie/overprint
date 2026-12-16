@@ -380,6 +380,68 @@ try {
   await page.keyboard.press("Escape");
   await page.getByRole("dialog").waitFor({ state: "hidden" });
 
+  const baseSettings = () =>
+    page.evaluate(() => [
+      localStorage.getItem("overprint"),
+      localStorage.getItem("overprint-compact"),
+      localStorage.getItem("overprint-paper"),
+    ]);
+  const initialSettings = await baseSettings();
+  await page.goto(url + "?layout=press&theme=pop#admin");
+  await ready();
+  await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+  const choose = (key) =>
+    page.getByRole("button", { name: new RegExp("^" + key + "$", "i") });
+  const comparison = page.getByRole("group", { name: "Compare layouts" });
+  const squares = page.locator(".impressions i");
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const theme of ["Pop", "Mono", "Night"]) {
+      await choose(theme).click();
+      await ready();
+      await audit("Press " + theme + " " + width);
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+      assert.equal(await squares.count(), await count(1));
+      if (theme === "Mono") await snapshot(null, true);
+    }
+  }
+  await choose("30D").click();
+  assert.equal(await squares.count(), await count(1));
+  await choose("Line").click();
+  await page.getByLabel("Search jobs").fill("Cotton");
+  const ids = await page.locator(".job-name").allTextContents();
+  assert.ok(ids.length);
+  await comparison.getByRole("button", { name: /cards/i }).click();
+  assert.equal(await squares.count(), 0);
+  await page.locator(".donut").waitFor();
+  assert.deepEqual(await page.locator(".job-name").allTextContents(), ids);
+  assert.equal(new URL(page.url()).searchParams.get("layout"), "cards");
+  await choose("Press").click();
+  assert.equal(await squares.count(), await count(1));
+  assert.equal(await page.getByLabel("Search jobs").inputValue(), "Cotton");
+  await page.locator(".key-list button").first().click();
+  assert.equal(await page.locator(".stage").first().innerText(), "Queued");
+  await page.keyboard.press("Meta+k");
+  await page
+    .getByRole("combobox", { name: "Search commands" })
+    .fill("components");
+  await page.keyboard.press("Enter");
+  await page.getByLabel("Find a component").waitFor();
+  await audit("Press library");
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+
+  await choose("Pop").click();
+  await page.getByRole("switch", { name: "Compact", exact: true }).check();
+  await page.getByRole("switch", { name: "Paper", exact: true }).uncheck();
+  assert.deepEqual(await baseSettings(), initialSettings);
   await page.goto(url + "native.html");
   await page.getByLabel("Add a sleeve").check();
   assert.equal(await page.locator("script").count(), 0);
@@ -387,7 +449,7 @@ try {
   await audit("native");
   assert.deepEqual([...errors], []);
   console.log(
-    "60 views, native page, snapshots, scope, navigation, audio, focus and state passed",
+    "60 default views, 6 Press views, layout comparison, native page, snapshots, scope, navigation, audio, focus and state passed",
   );
 } finally {
   await browser?.close();

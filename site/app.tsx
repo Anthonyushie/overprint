@@ -54,6 +54,9 @@ function Themes() {
 }
 const demos = ["Paper Studies", "Side B", "Open Studio"];
 const themes = Object.keys(tokens.themes) as Theme[];
+// The comparison is URL-only and never overwrites normal preview preferences.
+const layout = () => new URLSearchParams(location.search).get("layout");
+const compare = layout() === "press" || layout() === "cards";
 function storedTheme() {
   const requested = ("overprint-" +
     new URLSearchParams(location.search).get("theme")) as Theme;
@@ -67,7 +70,10 @@ function storedTheme() {
 const [theme, changeTheme] = createSignal<Theme>(storedTheme());
 function setTheme(t: Theme) {
   const url = new URL(location.href);
-  if (url.searchParams.has("theme")) {
+  if (compare) {
+    url.searchParams.set("theme", t.slice(10));
+    history.replaceState(null, "", url);
+  } else if (url.searchParams.has("theme")) {
     url.searchParams.delete("theme");
     history.replaceState(null, "", url);
   }
@@ -84,6 +90,7 @@ function preference(key: string, fallback: boolean) {
     get,
     (next: boolean) => {
       set(next);
+      if (compare) return;
       try {
         localStorage.setItem("overprint-" + key, String(next));
       } catch {}
@@ -95,6 +102,13 @@ const [paper, setPaper] = preference("paper", true);
 const [query, setQuery] = createSignal("");
 function App() {
   const studio = createStudio();
+  const [press, setPress] = createSignal(layout() === "press");
+  function changeLayout(next: boolean) {
+    setPress(next);
+    const url = new URL(location.href);
+    url.searchParams.set("layout", next ? "press" : "cards");
+    history.replaceState(null, "", url);
+  }
   const [page, setPage] = createSignal(location.hash.slice(1) || "showcase");
   const [commands, setCommands] = createSignal(false);
   const index = () =>
@@ -106,6 +120,7 @@ function App() {
     location.hash = slug;
   };
   function navigate() {
+    if (compare) setPress(layout() === "press");
     setCommands(false);
     studio.setEditing(undefined);
     if (location.hash !== "#components") setQuery("");
@@ -179,11 +194,13 @@ function App() {
   });
   createEffect(() => {
     document.documentElement.dataset.theme = theme();
+    if (compare) return;
     try {
       localStorage.setItem("overprint", theme());
     } catch {}
   });
   createEffect(() => {
+    document.body.classList.toggle("press", press() && !showcase());
     document.body.dataset.finish = paper() ? "paper" : "flat";
     document.body.dataset.density = compact() ? "compact" : "comfortable";
   });
@@ -205,6 +222,28 @@ function App() {
           studio={studio}
           launch={() => setCommands(true)}
           themes={<Themes />}
+          comparison={
+            <Show when={compare}>
+              <div
+                class="layout-choice band"
+                role="group"
+                aria-label="Compare layouts"
+              >
+                <button
+                  aria-pressed={press()}
+                  onClick={() => changeLayout(true)}
+                >
+                  Press
+                </button>
+                <button
+                  aria-pressed={!press()}
+                  onClick={() => changeLayout(false)}
+                >
+                  Cards
+                </button>
+              </div>
+            </Show>
+          }
           preferences={
             <div class="op-row">
               <Switch label="Paper" checked={paper()} onChange={setPaper} />
@@ -216,7 +255,11 @@ function App() {
             </div>
           }
         >
-          <Cases fallback={<Dashboard studio={studio} page={page()} />}>
+          <Cases
+            fallback={
+              <Dashboard studio={studio} page={page()} press={press()} />
+            }
+          >
             <Match when={page() === "components"}>
               <Catalogue />
             </Match>
