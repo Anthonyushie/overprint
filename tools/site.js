@@ -1,4 +1,5 @@
-import { readFile, copyFile } from "node:fs/promises";
+import { solidFiles } from "./solid.js";
+import { copyFile } from "node:fs/promises";
 import { build } from "esbuild";
 import { compileSolid } from "../src/compiler/index.js";
 import rows from "../src/catalog.json" with { type: "json" };
@@ -61,20 +62,11 @@ const plugin = {
       path: "examples.tsx",
       namespace: "generated",
     }));
-    b.onLoad({ filter: /\.tsx$/ }, async (args) => {
-      const code =
-        args.namespace === "generated"
-          ? examples
-          : await readFile(args.path, "utf8");
-      return {
-        contents: compileSolid(code, args.path),
-        loader: "js",
-        resolveDir:
-          args.namespace === "generated"
-            ? resolve("site")
-            : resolve(args.path, ".."),
-      };
-    });
+    b.onLoad({ filter: /\.tsx$/, namespace: "generated" }, (args) => ({
+      contents: compileSolid(examples, args.path),
+      loader: "js",
+      resolveDir: resolve("site"),
+    }));
   },
 };
 await build({
@@ -82,7 +74,7 @@ await build({
   bundle: true,
   platform: "browser",
   format: "esm",
-  plugins: [plugin],
+  plugins: [plugin, solidFiles],
   outfile: "dist/app.js",
   minify: true,
 });

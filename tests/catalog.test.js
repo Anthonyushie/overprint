@@ -1,15 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { bundleLibrary } from "../tools/solid.js";
 import rows from "../src/catalog.json" with { type: "json" };
 import { compileSolid } from "../src/compiler/index.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-test("every component has one compilable example", () => {
-  const source = readFileSync("src/solid.tsx", "utf8");
-  assert.deepEqual(
-    rows.map((r) => r.name).sort(),
-    [...source.matchAll(/export function (\w+)/g)].map((m) => m[1]).sort(),
+test("every public component has one compilable example", async () => {
+  const { metafile } = await bundleLibrary();
+  const [entry] = Object.values(metafile.outputs);
+  assert.deepEqual(rows.map((r) => r.name).sort(), entry.exports.sort());
+  assert.ok(
+    entry.imports.length &&
+      entry.imports.every((i) => i.external && /^solid-js(\/|$)/.test(i.path)),
   );
   for (const row of rows) {
     assert.ok(row.example.includes("<" + row.name));

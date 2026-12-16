@@ -1,6 +1,7 @@
 import { mkdir, copyFile, readFile, writeFile, chmod } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
-import { compileSolid, compileTokens } from "../src/compiler/index.js";
+import { bundleLibrary } from "./solid.js";
+import { compileTokens } from "../src/compiler/index.js";
 import { paperTile } from "./grain.js";
 const dir = "dist/library/";
 await mkdir(dir, { recursive: true });
@@ -26,7 +27,7 @@ await writeFile(
 );
 await writeFile(
   dir + "solid.js",
-  compileSolid(await read("src/solid.tsx"), "solid.tsx"),
+  (await bundleLibrary()).outputFiles[0].contents,
 );
 execFileSync(
   process.execPath,
