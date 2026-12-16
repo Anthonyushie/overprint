@@ -284,6 +284,23 @@ try {
   await page.locator("[role=tooltip]").waitFor({ state: "hidden" });
   await page.locator(".op-details summary").click();
   await page.locator(".op-details[open]").waitFor();
+  await page.getByLabel("Find a component").fill("NetworkGraph");
+  const net = page.locator(".op-network");
+  assert.equal(await net.locator(".op-node").count(), 4);
+  await net.locator(".op-node").first().focus();
+  await page.keyboard.press("ArrowRight");
+  assert.match(
+    await net.locator(".op-node[aria-pressed=true]").innerText(),
+    /Search/,
+  );
+  await net.locator("summary").click();
+  assert.match(await net.locator("ul").innerText(), /Search → Rank/);
+  await button("Orbit").click();
+  await button("Zoom in").click();
+  await button("Reset").click();
+  assert.equal(await net.locator(".op-link").count(), 4);
+  await button("Flow").click();
+  await page.getByLabel("Find a component").fill("");
   await page.keyboard.press("Control+k");
   await search.fill("component switch");
   await search.press("Enter");

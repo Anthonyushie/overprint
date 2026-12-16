@@ -196,5 +196,11 @@
     "group": "Layout",
     "usage": "Float a short summary above colour or graphics. Use a solid panel for long text. Reduced transparency and forced colours use a solid surface.",
     "example": "<div style={{padding:\"24px\",background:\"repeating-linear-gradient(120deg,var(--op-blue) 0 16px,var(--op-lilac) 16px 32px,var(--op-yellow) 32px 48px)\"}}><FrostPanel blur={enabled()?0:10}><Row><strong>Run complete</strong><Switch label=\"Clear glass\" checked={enabled()} onChange={setEnabled}/></Row></FrostPanel></div>"
+  },
+  {
+    "name": "NetworkGraph",
+    "group": "AI tools",
+    "usage": "Inspect directed dependencies. Select a node or use the arrows, then open Connections. Drag or scroll to pan. Cycles use Orbit. Empty networks explain what is missing.",
+    "example": "<NetworkGraph label=\"Retrieval path\" value={choice()} onChange={setChoice} nodes={[{id:\"a\",label:\"Query\",state:\"done\",detail:\"18 ms\"},{id:\"b\",label:\"Search\",state:\"done\",detail:\"41 ms\"},{id:\"c\",label:\"Cache\",state:\"done\",detail:\"6 ms\"},{id:\"d\",label:\"Rank\",state:\"done\",detail:\"9 ms\"}]} edges={[{from:\"a\",to:\"b\"},{from:\"a\",to:\"c\"},{from:\"b\",to:\"d\"},{from:\"c\",to:\"d\"}]}/>"
   }
 ]

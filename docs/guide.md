@@ -38,6 +38,10 @@ Write dates with a month name and year. Include a zone for times shared across r
 
 Use Button for actions and a link for navigation. Keep stable labels for toggles. Dialog and Drawer are controlled by the caller's open state. Update it in the close handler. Tabs support horizontal arrows, Home and End. Do not hide essential information inside a tooltip. Use the native date input for local dates.
 
+## Inspect a network
+
+Use `NetworkGraph` with a unique ID and a short label for each node. Edges use `from` and `to` IDs. Directed flows stack vertically in narrow views. A loop switches to Orbit. Select a node with the pointer or arrow keys and expand Connections for the names of its neighbours. Pair `value` with `onChange` to synchronise a graph with an inspector. Use small graphs with readable labels and group large datasets before rendering.
+
 ## Design tools
 
 Build first. The local plugin in `dist/design/` has no network permission. Use Figma Desktop to create an empty local development plugin. Keep its assigned ID and point its manifest at the built `plugin.js` using the settings in `design/manifest.json`. Install Geist Regular and Geist Mono Regular for the design host. Run in a blank local file. Do not publish the library.

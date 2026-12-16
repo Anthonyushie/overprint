@@ -23,7 +23,9 @@ await writeFile(
     ":root{--op-grain:" +
     paperTile() +
     "}\n" +
-    (await read("src/overprint.css")),
+    (await read("src/overprint.css")) +
+    "\n" +
+    (await read("src/graph.css")),
 );
 await writeFile(
   dir + "solid.js",
