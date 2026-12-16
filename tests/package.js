@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { build } from "esbuild";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import { display } from "../tools/examples.js";
 import manifest from "../package.json" with { type: "json" };
 
 assert.equal(manifest.private, true);
@@ -54,11 +55,25 @@ try {
   const source = [
     'import {render} from "solid-js/web";',
     'import {createSignal} from "solid-js";',
-    'import {Button, Surface} from "@vincentkoc/overprint/solid";',
+    'import {Button, Surface, NetworkGraph, TraceWaterfall, FrostPanel} from "@vincentkoc/overprint/solid";',
     "const [n,set] = createSignal<number>(0);",
-    'render(()=><Surface theme="overprint-night"><Button onClick={()=>set(n()+1)}>Copies {n()}</Button></Surface>,document.body);',
+    'const [step,select] = createSignal("read");',
+    'const spans=[{id:"read",label:"Read",start:0,duration:12},{id:"write",label:"Write",start:12,duration:87}];',
+    'render(()=><Surface theme="overprint-night">',
+    "<FrostPanel><Button onClick={()=>set(n()+1)}>Copies {n()}</Button></FrostPanel>",
+    '<NetworkGraph label="Caption" nodes={spans} edges={[{from:"read",to:"write"}]} value={step()} onChange={select}/>',
+    '<TraceWaterfall label="Timing" spans={spans} value={step()} onChange={select}/>',
+    "</Surface>,document.body);",
   ].join("\n");
   await writeFile(join(root, "app.tsx"), source);
+  // Typecheck exactly what Copy JSX gives the consumer against the installed declarations.
+  const modules = await Promise.all(
+    display.map(async (code, i) => {
+      const path = "example-" + i + ".tsx";
+      await writeFile(join(root, path), code);
+      return path;
+    }),
+  );
   await writeFile(
     join(root, "tsconfig.json"),
     JSON.stringify({
@@ -72,7 +87,7 @@ try {
         types: [],
         noEmit: true,
       },
-      files: ["app.tsx"],
+      files: ["app.tsx", ...modules],
     }),
   );
   run(process.execPath, [
@@ -106,7 +121,20 @@ try {
     await page
       .getByRole("button", { name: "Copies 0" })
       .click({ timeout: 4000 });
-    assert.equal(await page.locator("button").textContent(), "Copies 1");
+    assert.equal(
+      await page.locator(".op-frost button").textContent(),
+      "Copies 1",
+    );
+    const nodes = page.locator(".op-node"),
+      rows = page.locator(".op-span");
+    await nodes.nth(1).click({ timeout: 4000 });
+    assert.equal(await rows.nth(1).getAttribute("aria-pressed"), "true");
+    await rows.first().click({ timeout: 4000 });
+    assert.equal(await nodes.first().getAttribute("aria-pressed"), "true");
+    assert.equal(
+      await nodes.first().evaluate((n) => getComputedStyle(n).position),
+      "absolute",
+    );
     assert.equal(
       await page
         .locator(".op")
@@ -117,7 +145,9 @@ try {
     await browser.close();
   }
   console.log(
-    "Installed private tarball, checked declarations and rendered reactive Solid in Chromium:",
+    "Installed private tarball, checked",
+    display.length,
+    "examples and rendered linked Solid controls in Chromium",
     archive.files.length,
     "files",
   );
