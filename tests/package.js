@@ -1,0 +1,126 @@
+import { execFileSync } from "node:child_process";
+import { mkdtemp, readFile, writeFile, rm, realpath } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { build } from "esbuild";
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import manifest from "../package.json" with { type: "json" };
+
+assert.equal(manifest.private, true);
+const root = await mkdtemp(resolve("dist/pack-"));
+try {
+  const run = (program, args) =>
+    execFileSync(program, args, {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "inherit"],
+    });
+  const [archive] = JSON.parse(
+    execFileSync(
+      "npm",
+      ["pack", "--ignore-scripts", "--json", "--pack-destination", root],
+      { encoding: "utf8" },
+    ),
+  );
+  for (const { path } of archive.files) {
+    assert.match(
+      path,
+      /^(README.md|package.json|NOTICE.md|skills\/overprint\/SKILL.md|docs\/guide.md|src\/tokens.json|src\/compiler\/[\w.-]+|dist\/library\/[\w.-]+)$/,
+    );
+  }
+  const version = JSON.parse(
+    await readFile("node_modules/solid-js/package.json", "utf8"),
+  ).version;
+  await writeFile(
+    join(root, "package.json"),
+    JSON.stringify({
+      name: "paper-proof",
+      version: "0.0.0",
+      private: true,
+      type: "module",
+    }),
+  );
+  run("npm", [
+    "install",
+    "--no-audit",
+    "--no-fund",
+    "--ignore-scripts",
+    "--prefer-offline",
+    "./" + archive.filename,
+    "solid-js@" + version,
+  ]);
+  const base = join(root, "node_modules", manifest.name);
+  assert.ok((await realpath(base)).startsWith(root + "/"));
+  const source = [
+    'import {render} from "solid-js/web";',
+    'import {createSignal} from "solid-js";',
+    'import {Button, Surface} from "@vincentkoc/overprint/solid";',
+    "const [n,set] = createSignal<number>(0);",
+    'render(()=><Surface theme="overprint-night"><Button onClick={()=>set(n()+1)}>Copies {n()}</Button></Surface>,document.body);',
+  ].join("\n");
+  await writeFile(join(root, "app.tsx"), source);
+  await writeFile(
+    join(root, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: {
+        strict: true,
+        jsx: "preserve",
+        jsxImportSource: "solid-js",
+        target: "ES2022",
+        moduleResolution: "bundler",
+        module: "ESNext",
+        types: [],
+        noEmit: true,
+      },
+      files: ["app.tsx"],
+    }),
+  );
+  run(process.execPath, [
+    resolve("node_modules/typescript/bin/tsc"),
+    "-p",
+    ".",
+  ]);
+  run("node_modules/.bin/overprint", ["solid", "app.tsx", "app.js"]);
+  const result = await build({
+    entryPoints: [join(root, "app.js")],
+    bundle: true,
+    platform: "browser",
+    write: false,
+    metafile: true,
+  });
+  const imports = Object.keys(result.metafile.inputs).map((p) => resolve(p));
+  assert.ok(imports.includes(join(base, "dist/library/solid.js")));
+  assert.ok(
+    imports
+      .filter((x) => x.includes("node_modules"))
+      .every((x) => x.startsWith(root + "/")),
+  );
+  const browser = await chromium.launch({ channel: "chromium" });
+  try {
+    const page = await browser.newPage();
+    await page.setContent(
+      '<!doctype html><html lang="en"><title>Proof</title><body></body></html>',
+    );
+    await page.addStyleTag({ path: join(base, "dist/library/overprint.css") });
+    await page.addScriptTag({ content: result.outputFiles[0].text });
+    await page
+      .getByRole("button", { name: "Copies 0" })
+      .click({ timeout: 4000 });
+    assert.equal(await page.locator("button").textContent(), "Copies 1");
+    assert.equal(
+      await page
+        .locator(".op")
+        .evaluate((el) => getComputedStyle(el).backgroundColor),
+      "rgb(26, 27, 38)",
+    );
+  } finally {
+    await browser.close();
+  }
+  console.log(
+    "Installed private tarball, checked declarations and rendered reactive Solid in Chromium:",
+    archive.files.length,
+    "files",
+  );
+} finally {
+  await rm(root, { recursive: true, force: true });
+}

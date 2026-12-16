@@ -33,11 +33,12 @@
   "scripts": {
     "build": "node tools/build.js",
     "test": "node --test tests/*.test.js",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p design",
     "preview": "node tools/preview.js",
     "browser": "node tests/browser.js",
-    "check": "npm run build && npm run typecheck && npm test && npm run browser",
-    "prepack": "npm run build"
+    "check": "npm run build && npm run typecheck && npm test && npm run browser && npm run test:pack",
+    "prepack": "npm run build",
+    "test:pack": "node tests/package.js"
   },
   "peerDependencies": {
     "solid-js": "^1.9.0"
