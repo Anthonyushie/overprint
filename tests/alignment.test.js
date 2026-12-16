@@ -173,3 +173,59 @@ test("example covers, navigation and footers share the same page edges", async (
     }
   }
 });
+
+test("narrow reflow and pinch zoom keep the workspace keyboard operable", async (t) => {
+  const { server, url } = await preview();
+  t.after(() => server.close());
+  const browser = await chromium.launch({ channel: "chromium" });
+  t.after(() => browser.close());
+  const p = await browser.newPage({
+    reducedMotion: "reduce",
+    isMobile: true,
+    hasTouch: true,
+  });
+  p.setDefaultTimeout(5000);
+  const cdp = await p.context().newCDPSession(p);
+  for (const layout of ["cards", "press"]) {
+    // A 1280px layout at 200% and 400% has 640 and 320 CSS pixels available.
+    for (const width of [640, 320]) {
+      await p.setViewportSize({ width, height: 568 });
+      await p.goto(
+        url + "?theme=night&layout=" + layout + "&width=" + width + "#admin",
+      );
+      const create = p.getByRole("button", { name: "New job", exact: true });
+      await create.waitFor();
+      await p.evaluate(() => document.fonts.ready);
+      assert.equal(
+        await p.evaluate(() => document.documentElement.scrollWidth),
+        width,
+      );
+      await p.keyboard.press("Tab");
+      assert.equal(
+        await p.evaluate(() => document.activeElement.textContent.trim()),
+        "Skip to content",
+        layout + " " + width,
+      );
+      await p.keyboard.press("Enter");
+      assert.equal(await p.evaluate(() => document.activeElement.id), "main");
+      await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 2 });
+      await p.waitForFunction(() => visualViewport.scale === 2);
+      await p.keyboard.press("Control+k");
+      const dialog = p.locator("dialog[open]");
+      await dialog.waitFor();
+      assert.ok(
+        await dialog.evaluate((e) => e.contains(document.activeElement)),
+      );
+      await p.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 1 });
+      await create.tap();
+      await dialog.waitFor();
+      assert.ok(
+        await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+      );
+      await p.keyboard.press("Escape");
+      assert.ok(await create.evaluate((e) => e === document.activeElement));
+    }
+  }
+});
