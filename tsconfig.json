@@ -16,6 +16,7 @@
     "site/**/*.tsx",
     "site/**/*.d.ts",
     "tests/**/*.tsx",
-    "src/*.ts"
+    "src/*.ts",
+    "tests/hosts.ts"
   ]
 }

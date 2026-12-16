@@ -29,6 +29,13 @@ try {
       /^(README.md|package.json|NOTICE.md|skills\/overprint\/SKILL.md|docs\/guide.md|src\/tokens.json|src\/compiler\/[\w.-]+|dist\/library\/[\w.-]+)$/,
     );
   }
+  for (const path of ["./react", "./vue"]) {
+    for (const target of Object.values(manifest.exports[path]))
+      assert.ok(
+        archive.files.some((file) => file.path === target.slice(2)),
+        target,
+      );
+  }
   const version = JSON.parse(
     await readFile("node_modules/solid-js/package.json", "utf8"),
   ).version;

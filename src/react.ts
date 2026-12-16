@@ -3,13 +3,16 @@ import {
   useLayoutEffect,
   useRef,
   type ReactNode,
+  type ReactElement,
   type ButtonHTMLAttributes,
 } from "react";
 import type { Component } from "solid-js";
 import * as views from "./solid.js";
 import { mount, surfaceProps, type SurfaceProps } from "./interop.js";
 
-export function Surface(p: SurfaceProps & { children: ReactNode }) {
+export function Surface(
+  p: SurfaceProps & { children?: ReactNode },
+): ReactElement {
   return createElement(
     "div",
     { className: "op", ...surfaceProps(p) },
@@ -25,7 +28,7 @@ export function Button({
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
   tone?: "primary" | "quiet" | "outline";
   pending?: boolean;
-}) {
+}): ReactElement {
   return createElement(
     "button",
     {
@@ -40,7 +43,7 @@ export function Button({
   );
 }
 function adapt<P extends object>(view: Component<P>) {
-  return function OverprintView(props: P) {
+  return function OverprintView(props: P): ReactElement {
     const host = useRef<HTMLDivElement>(null);
     const client = useRef<ReturnType<typeof mount<P>> | null>(null);
     useLayoutEffect(() => {
