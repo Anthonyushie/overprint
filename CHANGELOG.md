@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Documented graph and timeline selection, score handling, token reserves and frosted surfaces in the guides.
 - Added an interactive caption study to the showcase. Selecting a step changes the text on the frosted print.
 - Added Copy JSX to every source panel with keyboard selection when the clipboard is unavailable.
 - Generated formatted standalone Solid examples with the stylesheet, imports, state and a scoped Surface for every component.

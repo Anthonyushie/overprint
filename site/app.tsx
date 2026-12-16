@@ -618,6 +618,18 @@ function Guide() {
         without losing the collection. Use the programme for selection, the
         player for a time-bound action and the catalogue for compact spacing.
       </p>
+      <h2>Inspect an AI run</h2>
+      <p>
+        In the <a href="#lab">run explorer</a>, choose a step on the graph or
+        timeline. Both views share the selected step ID. Scrub to see which
+        calls overlap, then choose a score to inspect the result for that run.
+      </p>
+      <p>
+        Open <a href="#components">Components</a> and choose{" "}
+        <strong>AI tools</strong> for the four examples. Expand Source and use
+        Copy JSX to take the whole Solid module, including imports and local
+        state.
+      </p>
       <h2>Keyboard</h2>
       <p>
         Use Tab to move, arrows to change tabs, Escape to dismiss a dialog, and

@@ -38,9 +38,38 @@ Write dates with a month name and year. Include a zone for times shared across r
 
 Use Button for actions and a link for navigation. Keep stable labels for toggles. Dialog and Drawer are controlled by the caller's open state. Update it in the close handler. Tabs support horizontal arrows, Home and End. Do not hide essential information inside a tooltip. Use the native date input for local dates.
 
-## Inspect a network
+## Inspect a run
 
 Use `NetworkGraph` with a unique ID and a short label for each node. Edges use `from` and `to` IDs. Directed flows stack vertically in narrow views. A loop switches to Orbit. Select a node with the pointer or arrow keys and expand Connections for the names of its neighbours. Pair `value` with `onChange` to synchronise a graph with an inspector. Use small graphs with readable labels and group large datasets before rendering.
+
+Give a `TraceWaterfall` the same IDs as the graph. Supply start offsets and durations in milliseconds from one origin. Parallel calls can overlap. Use `failed` for an unsuccessful call. The optional `elapsed` prop takes a playback position in milliseconds. Leave it out to show the complete trace.
+
+```tsx
+import "@vincentkoc/overprint/css"
+import { createSignal } from "solid-js"
+import { NetworkGraph, Surface, TraceWaterfall } from "@vincentkoc/overprint/solid"
+
+export default function Run() {
+  const [step, select] = createSignal("read")
+  const spans = [
+    { id: "read", label: "Read", start: 0, duration: 12 },
+    { id: "write", label: "Write", start: 12, duration: 87 },
+  ]
+  return (
+    <Surface theme="overprint-night">
+      <NetworkGraph label="Caption" nodes={spans} edges={[{ from: "read", to: "write" }]}
+        value={step()} onChange={select} />
+      <TraceWaterfall label="Timing" spans={spans} value={step()} onChange={select} />
+    </Surface>
+  )
+}
+```
+
+- Use `ContextMeter` for a positive token limit and whole, nonnegative section counts. Include reserved output as a separate section. The meter reports overages even when the bar is full.
+- Give `EvalMatrix` one score per column, from 0 to 1. A zero score appears as 0%. Use `null` for a skipped evaluation. Arrow keys move between cells. Selection returns a row ID and a zero-based column index.
+- Use `FrostPanel` where a short readout overlaps artwork. Blur takes a radius from 0 to 24 pixels and defaults to 10. The panel becomes opaque for reduced transparency, forced colours and print.
+
+Open Lab in the local preview to replay two fictional captioning runs. The AI tools group in Components has a live example of each data view. Choose Source, then Copy JSX. Each example exports a default Solid component with its own imports and state.
 
 ## Design tools
 
