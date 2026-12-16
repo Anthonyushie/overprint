@@ -44,7 +44,7 @@
 .desk .logo svg {
   width: 27px;
   flex-shrink: 0;
-  color: var(--op-cyan);
+  color: var(--op-action);
 }
 .desk nav[aria-label="Workspace"] {
   display: grid;

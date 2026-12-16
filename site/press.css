@@ -70,7 +70,7 @@
 }
 [data-theme="overprint-night"] .press {
   --tint: var(--op-rail);
-  --edge-print: #090c1b;
+  --edge-print: var(--op-shadow);
 }
 .press[data-density="compact"] {
   --space: 14px;

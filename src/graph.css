@@ -130,13 +130,13 @@
 }
 .op .op-node:hover {
   border-color: var(--op-action);
-  box-shadow: 3px 3px 0 var(--op-blue);
+  box-shadow: 3px 3px 0 var(--op-action);
 }
 .op .op-node[aria-pressed="true"] {
   background: var(--op-selected);
   color: var(--op-on-selected);
   border-color: var(--op-ink);
-  box-shadow: 4px 4px 0 var(--op-blue);
+  box-shadow: 4px 4px 0 var(--op-action);
 }
 .op-node[aria-pressed="true"] small {
   color: inherit;

@@ -464,9 +464,11 @@
 .op {
   --op-shadow: rgb(0 0 0 / 0.14);
 }
-[data-theme="overprint-night"],
-.overprint-night {
-  --op-shadow: rgb(6 8 18 / 0.46);
+.op[data-theme="overprint-night"],
+[data-theme="overprint-night"] > .op,
+.op.overprint-night {
+  --op-shadow: rgb(6 3 9 / 0.56);
+  --op-grain-opacity: 0.024;
 }
 .op[data-finish="paper"] {
   position: relative;
@@ -480,7 +482,7 @@
   pointer-events: none;
   z-index: 50;
   background-image: var(--op-grain);
-  opacity: 0.065;
+  opacity: var(--op-grain-opacity, 0.065);
 }
 body.op[data-finish="paper"]::after {
   position: fixed;
