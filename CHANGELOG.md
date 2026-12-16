@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added ToolCall and ApprovalPrompt with plain text input and output, retry, pending, approval and decline controls.
 - Added ChatTranscript and ChatComposer with suggestions, keyboard submission, multiline drafts and a cancellable pending state.
 - Added RangePlot for comparing intervals on a shared axis, including equal and negative readings.
 - Added RankedBars for ordered counts, previous markers and inline trends on a shared scale.

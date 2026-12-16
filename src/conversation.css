@@ -80,3 +80,65 @@
     min-height: var(--op-control-2);
   }
 }
+
+.op-tool,
+.op-approval {
+  border: 1px solid var(--op-edge);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.op-tool summary {
+  cursor: pointer;
+  padding: var(--op-space-3);
+  min-height: var(--op-hit);
+}
+.op-tool summary .op-meta {
+  color: var(--op-action);
+  margin-inline-start: var(--op-space-2);
+}
+.op-tool[data-state="done"] summary .op-meta {
+  color: var(--op-good);
+}
+.op-tool[data-state="error"] summary .op-meta {
+  color: var(--op-danger);
+}
+.op-tool dl {
+  margin: 0;
+  border-top: 1px solid var(--op-rule);
+  background: var(--op-well);
+  padding: var(--op-space-3);
+}
+.op-tool dt {
+  font-weight: 600;
+}
+.op-tool dd {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  font: var(--op-type-0)/1.6 var(--op-mono);
+}
+.op-tool dd + dt {
+  margin-top: var(--op-space-3);
+}
+.op-tool .op-button {
+  margin: 0 var(--op-space-3) var(--op-space-3);
+}
+.op-approval {
+  display: grid;
+  gap: var(--op-space-2);
+  padding: var(--op-flow);
+  background: var(--op-highlight);
+  border-left: 3px solid var(--op-action);
+}
+.op .op-approval p {
+  margin: 0;
+}
+.op-approval .op-meta {
+  color: var(--op-muted);
+}
+.op-approval .op-row {
+  justify-content: flex-end;
+  gap: var(--op-space-2);
+}
+.op-approval .op-button {
+  padding-inline: var(--op-space-2);
+}

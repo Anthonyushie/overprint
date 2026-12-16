@@ -262,5 +262,17 @@
     "group": "Conversation",
     "usage": "Pick a prompt or enter a draft. Enter sends and Shift + Enter inserts a line. Return false to keep an unsent draft. Keep Stop available during long runs.",
     "example": "<Stack><ChatComposer label=\"Message\" suggestions={[\"Compare proofs\",\"Review ink\"]} pending={enabled()} onSend={()=>{setCount(count()+1);setEnabled(true)}} onStop={()=>setEnabled(false)}/><span role=\"status\">{enabled()?\"Sample run \"+count()+\" started. Choose Stop to cancel.\":count()?\"Run stopped.\":\"Ready\"}</span></Stack>"
+  },
+  {
+    "name": "ToolCall",
+    "group": "Conversation",
+    "usage": "Disclose input and output as plain text. Show the current state beside the tool name. Retry a failed operation through a host callback.",
+    "example": "<ToolCall name=\"Check ink\" state={enabled()?\"done\":\"error\"} input=\"Edition 42\" output={enabled()?\"Four inks in stock.\":\"Inventory unavailable.\"} onRetry={()=>setEnabled(true)}/>"
+  },
+  {
+    "name": "ApprovalPrompt",
+    "group": "Conversation",
+    "usage": "Describe one proposed action and its scope. Approve once or decline. The host owns permission checks and records the decision.",
+    "example": "<Stack><ApprovalPrompt label=\"Save this proof?\" detail=\"Add one proof to the local draft.\" decision={count()===0?undefined:count()===1?\"approved\":\"declined\"} onDecide={result=>setCount(result===\"approved\"?1:2)}/><Button disabled={!count()} onClick={()=>setCount(0)}>Reset example</Button></Stack>"
   }
 ]
