@@ -250,5 +250,17 @@
     "group": "Charts",
     "usage": "Compare low, median and high readings on a shared axis. The marker stays centred when every value is identical. Reversed ranges produce a message.",
     "example": "<RangePlot label=\"Response time\" unit=\"ms\" items={[{label:\"Index\",low:25,median:46,high:161},{label:\"Match\",low:114,median:212,high:298},{label:\"Render\",low:238,median:349,high:600}]}/>"
+  },
+  {
+    "name": "ChatTranscript",
+    "group": "Conversation",
+    "usage": "Keep an ordered log of attributed messages. Append complete replies for polite announcements. Show a pending status while waiting.",
+    "example": "<ChatTranscript label=\"Studio chat\" messages={[{author:\"Sam\",role:\"user\",text:\"Which proof is ready?\",time:\"09:12\"},{author:\"Index\",role:\"agent\",text:\"The two-colour poster passed its paper check.\",time:\"09:13\"}]}/>"
+  },
+  {
+    "name": "ChatComposer",
+    "group": "Conversation",
+    "usage": "Pick a prompt or enter a draft. Enter sends and Shift + Enter inserts a line. Return false to keep an unsent draft. Keep Stop available during long runs.",
+    "example": "<Stack><ChatComposer label=\"Message\" suggestions={[\"Compare proofs\",\"Review ink\"]} pending={enabled()} onSend={()=>{setCount(count()+1);setEnabled(true)}} onStop={()=>setEnabled(false)}/><span role=\"status\">{enabled()?\"Sample run \"+count()+\" started. Choose Stop to cancel.\":count()?\"Run stopped.\":\"Ready\"}</span></Stack>"
   }
 ]

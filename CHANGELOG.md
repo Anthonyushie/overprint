@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added ChatTranscript and ChatComposer with suggestions, keyboard submission, multiline drafts and a cancellable pending state.
 - Added RangePlot for comparing intervals on a shared axis, including equal and negative readings.
 - Added RankedBars for ordered counts, previous markers and inline trends on a shared scale.
 - Added StackedChart with keyboard, pointer and touch inspection, a series highlighter, count and share scales, and an exact data table.
