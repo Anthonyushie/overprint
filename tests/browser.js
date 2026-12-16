@@ -284,6 +284,14 @@ try {
   await page.locator("[role=tooltip]").waitFor({ state: "hidden" });
   await page.locator(".op-details summary").click();
   await page.locator(".op-details[open]").waitFor();
+  await page.getByLabel("Find a component").fill("TraceWaterfall");
+  const span = page.locator(".op-span").nth(2);
+  await span.press("Enter");
+  assert.match(
+    await page.locator(".op-trace-note").innerText(),
+    /Lookup · 22 → 58 ms/,
+  );
+  assert.equal(await span.getAttribute("aria-pressed"), "true");
   await page.getByLabel("Find a component").fill("NetworkGraph");
   const net = page.locator(".op-network");
   assert.equal(await net.locator(".op-node").count(), 4);

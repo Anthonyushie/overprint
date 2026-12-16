@@ -202,5 +202,11 @@
     "group": "AI tools",
     "usage": "Inspect directed dependencies. Select a node or use the arrows, then open Connections. Drag or scroll to pan. Cycles use Orbit. Empty networks explain what is missing.",
     "example": "<NetworkGraph label=\"Retrieval path\" value={choice()} onChange={setChoice} nodes={[{id:\"a\",label:\"Query\",state:\"done\",detail:\"18 ms\"},{id:\"b\",label:\"Search\",state:\"done\",detail:\"41 ms\"},{id:\"c\",label:\"Cache\",state:\"done\",detail:\"6 ms\"},{id:\"d\",label:\"Rank\",state:\"done\",detail:\"9 ms\"}]} edges={[{from:\"a\",to:\"b\"},{from:\"a\",to:\"c\"},{from:\"b\",to:\"d\"},{from:\"c\",to:\"d\"}]}/>"
+  },
+  {
+    "name": "TraceWaterfall",
+    "group": "AI tools",
+    "usage": "Compare overlapping spans on one clock in milliseconds. Tab to a row and press Enter for its interval. Empty traces show a message.",
+    "example": "<TraceWaterfall label=\"Parallel calls\" value={choice()} onChange={setChoice} spans={[{id:\"a\",label:\"Encode\",start:0,duration:22},{id:\"b\",label:\"Retrieve\",start:22,duration:87},{id:\"c\",label:\"Lookup\",start:22,duration:36},{id:\"d\",label:\"Generate\",start:109,duration:141}]}/>"
   }
 ]

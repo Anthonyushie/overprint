@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added TraceWaterfall for concurrent spans, partial playback, failure states and exact start and end times.
 - Added NetworkGraph with directed edges, automatic layers, orbit view, zoom, pan and a keyboard-accessible connection list.
 - The Solid build now bundles component modules behind one entry and checks the compiled exports against the kitchen sink.
 - Route changes animate only the page, while live metric and chart updates keep their elements and focus.
