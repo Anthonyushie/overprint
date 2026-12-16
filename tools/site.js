@@ -6,7 +6,12 @@ import { compileSolid } from "../src/compiler/index.js";
 import rows from "../src/catalog.json" with { type: "json" };
 import { resolve } from "node:path";
 import { sources, display } from "./examples.js";
+const hosts = {
+  React: await readFile("site/hosts/react.ts", "utf8"),
+  Vue: await readFile("site/hosts/vue.ts", "utf8"),
+};
 const examples = [
+  "export const hostExamples=" + JSON.stringify(hosts) + ";",
   'import {createSignal} from "solid-js";',
   "import {" + rows.map((c) => c.name).join(",") + '} from "../src/solid";',
   ...sources.map((s) => s.body),

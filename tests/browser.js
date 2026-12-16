@@ -348,6 +348,14 @@ try {
   assert.equal(await net.locator(".op-node").count(), 4);
   const snippet = page.locator('[data-name="NetworkGraph"] .kit-code');
   await snippet.locator("summary").click();
+  for (const host of ["React", "Vue", "Solid"]) {
+    await snippet.getByRole("button", { name: host, exact: true }).click();
+    assert.ok(
+      (await snippet.locator("code").textContent()).includes(
+        "overprint/" + host.toLowerCase(),
+      ),
+    );
+  }
   const code = await snippet.locator("code").textContent();
   assert.match(code, /export default function NetworkGraphExample/);
   assert.match(code, /createSignal\("a"\)/);

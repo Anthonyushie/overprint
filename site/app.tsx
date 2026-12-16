@@ -9,7 +9,7 @@ import {
   onCleanup,
 } from "solid-js";
 import { render } from "solid-js/web";
-import { examples, exampleSources } from "virtual:examples";
+import { examples, exampleSources, hostExamples } from "virtual:examples";
 import catalog from "../src/catalog.json";
 import tokens from "../src/tokens.json";
 import {
@@ -523,7 +523,11 @@ function Catalogue() {
                 <Panel>
                   <Demo />
                 </Panel>
-                <Source name={c.name} code={exampleSources[c.i]} />
+                <Source
+                  name={c.name}
+                  code={exampleSources[c.i]}
+                  hosts={c.group === "AI tools"}
+                />
               </Stack>
             </article>
           );
@@ -533,7 +537,16 @@ function Catalogue() {
   );
 }
 
-function Source(p: { name: string; code: string }) {
+function Source(p: {
+  name: string;
+  code: string;
+  hosts?: boolean;
+  summary?: string;
+}) {
+  const [host, choose] = createSignal<"Solid" | "React" | "Vue">("Solid");
+  const code = () => ({ ...hostExamples, Solid: p.code })[host()];
+  const action = () =>
+    host() === "Solid" && !p.summary ? "Copy JSX" : "Copy TypeScript";
   let block!: HTMLPreElement;
   const [status, setStatus] = createSignal("");
   let timer: number | undefined;
@@ -541,7 +554,7 @@ function Source(p: { name: string; code: string }) {
   async function copy() {
     clearTimeout(timer);
     try {
-      await navigator.clipboard.writeText(p.code);
+      await navigator.clipboard.writeText(code());
       setStatus("Copied");
     } catch {
       block.focus();
@@ -553,15 +566,38 @@ function Source(p: { name: string; code: string }) {
   }
   return (
     <details class="kit-code">
-      <summary>Source</summary>
+      <summary>{p.summary ?? "Source"}</summary>
+      <Show when={p.hosts}>
+        <div role="group" aria-label="Example framework" class="op-row">
+          <For each={["Solid", "React", "Vue"] as const}>
+            {(name) => (
+              <Button
+                aria-pressed={host() === name}
+                onClick={() => {
+                  choose(name);
+                  setStatus("");
+                }}
+              >
+                {name}
+              </Button>
+            )}
+          </For>
+        </div>
+        <Show when={host() !== "Solid"}>
+          <p class="op-help">
+            Linked example for {host()} and Solid 1.9. It connects all four data
+            views.
+          </p>
+        </Show>
+      </Show>
       <div class="bar">
-        <Button onClick={copy} aria-label={"Copy JSX for " + p.name}>
-          <Icon name="copy" size={15} /> Copy JSX
+        <Button onClick={copy} aria-label={action() + " for " + p.name}>
+          <Icon name="copy" size={15} /> {action()}
         </Button>
         <span role="status">{status()}</span>
       </div>
       <pre ref={block} tabIndex={0}>
-        <code>{p.code}</code>
+        <code>{code()}</code>
       </pre>
     </details>
   );
@@ -639,6 +675,24 @@ function Guide() {
           <a href="#components">Try the components →</a>
         </Panel>
       </Grid>
+      <h2>React and Vue</h2>
+      <p>
+        Install Solid 1.9 and your host library. The two adapters expose
+        Surface, Button and the four data views. Both examples link a graph and
+        timeline to the same selected step.
+      </p>
+      <Source
+        name="React"
+        summary="React 19 example"
+        code={hostExamples.React}
+      />
+      <Source name="Vue" summary="Vue 3.5 example" code={hostExamples.Vue} />
+      <h2>Offline use and notifications</h2>
+      <p>
+        Open the bell or search for Notifications with ⌘K. Save the preview
+        while online, switch on reduced motion or opt in to desktop alerts.
+        Sample jobs and notifications reset on reload.
+      </p>
       <h2>House rules</h2>
       <p>
         Let type do the work. Give each view one clear action. Show units beside
