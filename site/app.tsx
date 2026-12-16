@@ -34,7 +34,7 @@ import { Workshop } from "./workshop";
 import { Desk, pages } from "./desk";
 import { createStudio } from "./studio";
 import { Dashboard } from "./dashboard";
-import { Lab } from "./lab";
+import { Lab, CaptionStudy } from "./lab";
 const names = ["Showcase", "Lab", "Admin", "Components", "Tokens", "Guide"];
 function Themes() {
   return (
@@ -348,7 +348,14 @@ function App() {
               </For>
             </nav>
           </div>
-          <Cases fallback={<Editions />}>
+          <Cases
+            fallback={
+              <>
+                <Editions />
+                <CaptionStudy />
+              </>
+            }
+          >
             <Match when={page() === "records"}>
               <Listening />
             </Match>

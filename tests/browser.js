@@ -147,6 +147,11 @@ try {
   );
   await button("Saved (1)").click();
   assert.equal(await page.locator(".print-card").count(), 1);
+  await page.locator(".study .op-node").nth(1).click();
+  assert.match(
+    await page.locator(".study-proof [role=status]").innerText(),
+    /Cobalt blue/,
+  );
   await page.keyboard.press("Control+k");
   await page.getByRole("dialog").getByText("Open Studio").click();
   await page.getByRole("button", { name: /Add Shape/ }).click();

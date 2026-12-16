@@ -3,6 +3,7 @@ import {
   Button,
   Icon,
   NetworkGraph,
+  FrostPanel,
   TraceWaterfall,
   ContextMeter,
   EvalMatrix,
@@ -112,6 +113,76 @@ function steps(run: (typeof runs)[number]): Step[] {
   ];
 }
 
+function captionGraph(
+  spans: () => Step[],
+  state: (s: Step) => GraphNode["state"],
+) {
+  const nodes = createMemo<GraphNode[]>(() =>
+    spans().map((s) => ({
+      id: s.id,
+      label: s.label,
+      get state() {
+        return state(s);
+      },
+      detail: s.duration + " ms",
+    })),
+  );
+  const edges = createMemo(() =>
+    spans().flatMap((s) => s.parents.map((from) => ({ from, to: s.id }))),
+  );
+
+  return { nodes, edges };
+}
+export function CaptionStudy() {
+  const trace = steps(runs[1]);
+  const { nodes, edges } = captionGraph(
+    () => trace,
+    () => "done",
+  );
+  const [current, select] = createSignal("caption");
+  const step = createMemo(() => trace.find((s) => s.id === current())!);
+  return (
+    <section class="study" aria-label="Caption study">
+      <div class="bar">
+        <h2>
+          Inside a caption<span class="period">.</span>
+        </h2>
+        <a class="op-button" data-tone="primary" href="#lab">
+          Open run explorer <Icon name="arrow" />
+        </a>
+      </div>
+      <div class="study-grid">
+        <div class="study-proof">
+          <Print index={0} />
+          <FrostPanel blur={14}>
+            <div class="op-meta">
+              {step().label}　/　{step().duration} ms
+            </div>
+            <div role="status">
+              <Show when={step()} keyed>
+                {(s) => <div data-fade>{s.output}</div>}
+              </Show>
+            </div>
+          </FrostPanel>
+        </div>
+        <div>
+          <NetworkGraph
+            label="Afterimage / Synthetic run 042"
+            nodes={nodes()}
+            edges={edges()}
+            value={current()}
+            onChange={select}
+          />
+          <p>
+            Choose a step to see its output on the print. Open the run explorer
+            to replay the sequence and compare captions.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Lab() {
   const [version, setVersion] = createSignal(1);
   const run = () => runs[version()];
@@ -156,19 +227,7 @@ export function Lab() {
       : time() < s.start
         ? "idle"
         : "running";
-  const nodes = createMemo<GraphNode[]>(() =>
-    spans().map((s) => ({
-      id: s.id,
-      label: s.label,
-      get state() {
-        return state(s);
-      },
-      detail: s.duration + " ms",
-    })),
-  );
-  const edges = createMemo(() =>
-    spans().flatMap((s) => s.parents.map((from) => ({ from, to: s.id }))),
-  );
+  const { nodes, edges } = captionGraph(spans, state);
   const meter = createMemo(() =>
     sections.map((label, i) => ({ label, tokens: run().tokens[i] })),
   );
