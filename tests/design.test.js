@@ -51,6 +51,7 @@ test("offline design harness builds all palette bindings, styles and instances o
   assert.match(await run(), /already exists/);
   assert.equal(styles.length, tokens.scale.type.length);
   assert.equal(nodes.length, 9);
+  assert.ok(nodes.every((n) => n.cornerRadius === 0));
   assert.equal(
     colors.length,
     Object.values(tokens.themes).flatMap((t) => Object.keys(t.colors)).length,

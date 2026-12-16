@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The design plugin now generates square samples for every palette.
 - Removed pill shapes and rounded panels from the showcase, dashboard and kitchen sink in both densities.
 - Switched controls, badges and overlays to square edges. The radius scale is still available for custom artwork.
 ## 0.1.0 · 16 December 2026

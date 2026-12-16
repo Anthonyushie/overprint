@@ -50,7 +50,7 @@ async function install() {
       sample.y = row * 110;
       sample.resize(216, row === 2 ? 90 : 44);
       sample.fills = [paints[["primary", "well", "panel"][row]]];
-      sample.cornerRadius = row === 2 ? 0 : 4;
+      sample.cornerRadius = 0;
       const text = figma.createText();
       text.fontName = row === 1 ? mono : font;
       text.fontSize = row === 1 ? 12 : 14;
