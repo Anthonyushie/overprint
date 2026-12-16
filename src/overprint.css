@@ -335,6 +335,17 @@
     opacity: 0.4;
   }
 }
+.op[data-motion="reduce"] *,
+.op[data-motion="reduce"] *::before,
+.op[data-motion="reduce"] *::after,
+.op[data-motion="reduce"] dialog::backdrop {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.op[data-motion="reduce"] .op-button:not(:disabled):active {
+  transform: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .op *,
   .op *:before,

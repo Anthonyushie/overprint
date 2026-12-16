@@ -12,7 +12,7 @@ export const Surface = defineComponent<SurfaceProps>(
   (props, { slots }) =>
     () =>
       h("div", { class: "op", ...surfaceProps(props) }, slots.default?.()),
-  { props: ["theme", "density", "finish"] },
+  { props: ["theme", "density", "finish", "motion"] },
 );
 export const Button = defineComponent({
   props: { tone: String, pending: Boolean, disabled: Boolean },

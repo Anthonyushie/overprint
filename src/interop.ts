@@ -7,6 +7,7 @@ export function surfaceProps(p: SurfaceProps) {
     "data-theme": p.theme,
     "data-density": p.density,
     "data-finish": p.finish,
+    "data-motion": p.motion,
   };
 }
 export function mount<P extends object>(

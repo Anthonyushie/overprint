@@ -17,6 +17,7 @@ export function Surface(
   p: Children & {
     theme?: Theme;
     finish?: "paper" | "flat";
+    motion?: "system" | "reduce";
     density?: "compact" | "comfortable";
   },
 ) {
@@ -25,6 +26,7 @@ export function Surface(
       class="op"
       data-theme={p.theme}
       data-finish={p.finish}
+      data-motion={p.motion}
       data-density={p.density}
     >
       {p.children}
