@@ -1,0 +1,497 @@
+import {
+  createEffect,
+  createUniqueId,
+  For,
+  Show,
+  onCleanup,
+  splitProps,
+  type JSX,
+} from "solid-js";
+type Children = { children: JSX.Element };
+type Status = "neutral" | "success" | "error" | "pending";
+type Option = { label: string; value: string };
+export type Theme = "overprint-pop" | "overprint-mono" | "overprint-night";
+export function Surface(
+  p: Children & { theme?: Theme; density?: "compact" | "comfortable" },
+) {
+  return (
+    <div class="op" data-theme={p.theme} data-density={p.density}>
+      {p.children}
+    </div>
+  );
+}
+export function Stack(p: Children) {
+  return <div class="op-stack">{p.children}</div>;
+}
+export function Row(p: Children) {
+  return <div class="op-row">{p.children}</div>;
+}
+export function Grid(p: Children) {
+  return <div class="op-grid">{p.children}</div>;
+}
+export function Panel(p: Children) {
+  return <div class="op-panel">{p.children}</div>;
+}
+const paths = {
+  arrow: "M4 12h16m-7-7 7 7-7 7",
+  up: "M5 19 19 5M6 5h13v13",
+  close: "M5 5l14 14M19 5 5 19",
+  plus: "M12 4v16M4 12h16",
+  minus: "M4 12h16",
+  search: "M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0Zm-2 5 6 6",
+  check: "m4 12 5 5L20 6",
+  heart: "M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z",
+  calendar: "M3 5h18v16H3zM7 3v4m10-4v4M3 10h18",
+  clock: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 3",
+  download: "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
+  menu: "M3 6h18M3 12h18M3 18h18",
+  play: "M6 3v18l15-9Z",
+  pause: "M8 4v16m8-16v16",
+  copy: "M8 8h13v13H8zM4 16H3V3h13v1",
+  back: "M20 12H4m7 7-7-7 7-7",
+};
+export function Icon(p: { name: keyof typeof paths; size?: number }) {
+  return (
+    <svg
+      class="op-icon"
+      aria-hidden="true"
+      width={p.size ?? 18}
+      height={p.size ?? 18}
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      fill="none"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    >
+      <path d={paths[p.name]} />
+    </svg>
+  );
+}
+export function Button(
+  props: JSX.ButtonHTMLAttributes<HTMLButtonElement> & {
+    tone?: "primary" | "quiet" | "outline";
+    pending?: boolean;
+  },
+) {
+  const [p, rest] = splitProps(props, [
+    "tone",
+    "pending",
+    "children",
+    "class",
+    "disabled",
+    "type",
+  ]);
+  return (
+    <button
+      {...rest}
+      type={p.type ?? "button"}
+      class={"op-button " + (p.class ?? "")}
+      disabled={p.disabled || p.pending}
+      aria-busy={p.pending}
+      data-tone={p.tone}
+    >
+      {p.pending ? "Working…" : p.children}
+    </button>
+  );
+}
+type Label = { label: string; help?: string; error?: string };
+function Field(
+  p: Label & { control: (id: string, help: string) => JSX.Element },
+) {
+  const id = createUniqueId();
+  return (
+    <div class="op-field">
+      <label for={id}>{p.label}</label>
+      {p.control(id, id + "-help")}
+      <span
+        id={id + "-help"}
+        class={p.error ? "op-error" : "op-help"}
+        aria-live="polite"
+      >
+        {p.error || p.help}
+      </span>
+    </div>
+  );
+}
+export function Input(
+  props: Label &
+    Omit<JSX.InputHTMLAttributes<HTMLInputElement>, "id" | "class">,
+) {
+  const [p, rest] = splitProps(props, ["label", "help", "error"]);
+  return (
+    <Field
+      {...p}
+      control={(id, desc) => (
+        <input
+          {...rest}
+          id={id}
+          class="op-input"
+          aria-invalid={!!p.error}
+          aria-describedby={desc}
+        />
+      )}
+    />
+  );
+}
+export function Select(
+  p: Label & {
+    value: string;
+    options: Option[];
+    onChange: (key: string) => void;
+    disabled?: boolean;
+  },
+) {
+  return (
+    <Field
+      {...p}
+      control={(id, desc) => (
+        <select
+          class="op-input"
+          id={id}
+          aria-invalid={!!p.error}
+          aria-describedby={desc}
+          disabled={p.disabled}
+          onChange={(e) => p.onChange(e.currentTarget.value)}
+        >
+          <For each={p.options}>
+            {(o) => (
+              <option value={o.value} selected={p.value === o.value}>
+                {o.label}
+              </option>
+            )}
+          </For>
+        </select>
+      )}
+    />
+  );
+}
+type Toggle = {
+  checked: boolean;
+  label: string;
+  onChange: (v: boolean) => void;
+  disabled?: boolean;
+};
+export function Checkbox(p: Toggle & { switch?: boolean }) {
+  return (
+    <label class="op-check">
+      <input
+        type="checkbox"
+        role={p.switch ? "switch" : undefined}
+        disabled={p.disabled}
+        checked={p.checked}
+        onChange={(e) => p.onChange(e.currentTarget.checked)}
+      />
+      {p.label}
+    </label>
+  );
+}
+export function Switch(p: Toggle) {
+  return <Checkbox {...p} switch />;
+}
+export function Badge(p: Children & { status?: Status }) {
+  return (
+    <span class="op-badge" data-status={p.status}>
+      {p.children}
+    </span>
+  );
+}
+export function Notice(p: Children & { status?: Status }) {
+  return (
+    <div
+      class="op-notice"
+      role={p.status === "error" ? "alert" : "status"}
+      data-status={p.status}
+    >
+      {p.children}
+    </div>
+  );
+}
+export function Skeleton(p: { label: string }) {
+  return (
+    <div role="status">
+      <span class="op-skeleton" aria-hidden="true" />
+      <span class="op-help">{p.label}</span>
+    </div>
+  );
+}
+export function Tabs(p: {
+  label: string;
+  items: (Option & { panel: () => JSX.Element })[];
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const id = createUniqueId();
+  const active = () =>
+    Math.max(
+      0,
+      p.items.findIndex((o) => o.value === p.value),
+    );
+  function key(e: KeyboardEvent, i: number) {
+    const n = p.items.length;
+    const next = (
+      {
+        ArrowLeft: (n + i - 1) % n,
+        ArrowRight: (i + 1) % n,
+        Home: 0,
+        End: n - 1,
+      } as Record<string, number>
+    )[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    p.onChange(p.items[next].value);
+    document.getElementById(id + "-tab-" + next)?.focus();
+  }
+  return (
+    <Stack>
+      <div class="op-tablist" role="tablist" aria-label={p.label}>
+        <For each={p.items}>
+          {(o, i) => (
+            <button
+              type="button"
+              class="op-tab"
+              role="tab"
+              id={id + "-tab-" + i()}
+              aria-controls={id + "-panel-" + i()}
+              aria-selected={active() === i()}
+              tabIndex={active() === i() ? 0 : -1}
+              onClick={() => p.onChange(o.value)}
+              onKeyDown={(e) => key(e, i())}
+            >
+              {o.label}
+            </button>
+          )}
+        </For>
+      </div>
+      <For each={p.items}>
+        {(o, i) => (
+          <div
+            hidden={active() !== i()}
+            role="tabpanel"
+            tabIndex={0}
+            id={id + "-panel-" + i()}
+            aria-labelledby={id + "-tab-" + i()}
+          >
+            <Show when={active() === i()}>{o.panel()}</Show>
+          </div>
+        )}
+      </For>
+    </Stack>
+  );
+}
+type Overlay = Children & { title: string; open: boolean; onClose: () => void };
+export function Dialog(p: Overlay & { drawer?: boolean }) {
+  let node!: HTMLDialogElement;
+  const id = createUniqueId();
+  createEffect(() => {
+    if (p.open && !node.open) node.showModal();
+    else if (!p.open && node.open) node.close();
+  });
+  onCleanup(() => node.close());
+  return (
+    <dialog
+      class={"op-dialog" + (p.drawer ? " op-drawer" : "")}
+      ref={node}
+      aria-labelledby={id}
+      onCancel={(e) => {
+        e.preventDefault();
+        p.onClose();
+      }}
+    >
+      <Stack>
+        <div class="op-row" style={{ "justify-content": "space-between" }}>
+          <h2 id={id}>{p.title}</h2>
+          <Button onClick={p.onClose} aria-label="Close">
+            <Icon name="close" />
+          </Button>
+        </div>
+        {p.children}
+      </Stack>
+    </dialog>
+  );
+}
+export function Drawer(p: Overlay) {
+  return <Dialog {...p} drawer />;
+}
+export function Pagination(p: {
+  page: number;
+  total: number;
+  onChange: (v: number) => void;
+}) {
+  return (
+    <nav class="op-row" aria-label="Pagination">
+      <Button disabled={p.page <= 1} onClick={() => p.onChange(p.page - 1)}>
+        Previous
+      </Button>
+      <span aria-live="polite">
+        {p.page} / {p.total}
+      </span>
+      <Button
+        disabled={p.page >= p.total}
+        onClick={() => p.onChange(p.page + 1)}
+      >
+        Next
+      </Button>
+    </nav>
+  );
+}
+export function Table(p: {
+  caption: string;
+  columns: string[];
+  rows: JSX.Element[][];
+  empty?: string;
+}) {
+  return (
+    <div class="op-scroll" role="region" tabIndex={0} aria-label={p.caption}>
+      <table class="op-table">
+        <caption>{p.caption}</caption>
+        <thead>
+          <tr>
+            <For each={p.columns}>{(c) => <th scope="col">{c}</th>}</For>
+          </tr>
+        </thead>
+        <tbody>
+          <For
+            each={p.rows}
+            fallback={
+              <tr>
+                <td colSpan={p.columns.length}>
+                  {p.empty ?? "No results. Change your filters."}
+                </td>
+              </tr>
+            }
+          >
+            {(row) => (
+              <tr>
+                <For each={row}>{(cell) => <td>{cell ?? "—"}</td>}</For>
+              </tr>
+            )}
+          </For>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+export function Meter(p: { label: string; value: number; max: number }) {
+  const ratio = () => Math.max(0, Math.min(1, p.value / p.max));
+  return (
+    <div class="op-stack">
+      <div class="op-row">
+        {p.label}{" "}
+        <span class="op-meta">
+          {p.value} / {p.max}
+        </span>
+      </div>
+      <div
+        class="op-meter"
+        role="meter"
+        aria-label={p.label}
+        aria-valuemin={0}
+        aria-valuemax={p.max}
+        aria-valuenow={p.value}
+      >
+        <span style={{ width: ratio() * 100 + "%" }} />
+      </div>
+    </div>
+  );
+}
+type Series = {
+  label: string;
+  unit: string;
+  points: { label: string; value: number | null }[];
+};
+export function Chart(p: Series) {
+  const bounds = () => {
+    const values = p.points.map((v) => v.value ?? 0);
+    return { low: Math.min(0, ...values), high: Math.max(0, ...values) };
+  };
+  const pos = (i: number, v: number) => {
+    const { low, high } = bounds();
+    return [
+      p.points.length === 1 ? 250 : 10 + (i * 480) / (p.points.length - 1),
+      132 - ((v - low) * 120) / (high - low || 1),
+    ];
+  };
+  const line = () =>
+    p.points
+      .map((a, i) =>
+        a.value === null
+          ? ""
+          : (p.points[i - 1]?.value == null ? "M" : "L") +
+            pos(i, a.value).join(" "),
+      )
+      .join(" ");
+  return (
+    <figure class="op-chart">
+      <figcaption>
+        <strong>{p.label}</strong>
+        <span class="op-meta">{p.unit}</span>
+      </figcaption>
+      <Show
+        when={p.points.some((v) => v.value !== null)}
+        fallback={<span>No readings available.</span>}
+      >
+        <svg viewBox="0 0 500 144" aria-hidden="true">
+          <path
+            d={"M8 " + pos(0, 0)[1] + "h484"}
+            stroke="var(--op-edge)"
+            stroke-dasharray="4 4"
+          />
+          <path d={line()} stroke="currentColor" stroke-width="3" fill="none" />
+          <For each={p.points}>
+            {(a, i) => (
+              <Show when={a.value !== null}>
+                <circle
+                  cx={pos(i(), a.value!)[0]}
+                  cy={pos(i(), a.value!)[1]}
+                  r="5"
+                  fill="currentColor"
+                >
+                  <title>{a.label + " · " + a.value + " " + p.unit}</title>
+                </circle>
+              </Show>
+            )}
+          </For>
+        </svg>
+      </Show>
+      <ol>
+        <For each={p.points}>
+          {(a) => (
+            <li>
+              {a.label} {a.value ?? "n/a"}
+            </li>
+          )}
+        </For>
+      </ol>
+    </figure>
+  );
+}
+export function Heatmap(p: Series) {
+  const high = () => Math.max(1, ...p.points.map((a) => a.value ?? 0));
+  return (
+    <figure class="op-chart">
+      <figcaption>
+        {p.label} · {p.unit}
+      </figcaption>
+      <div class="op-heat">
+        <For each={p.points}>
+          {(a) => (
+            <span
+              style={{
+                "border-color":
+                  a.value === null
+                    ? "transparent"
+                    : "color-mix(in srgb,var(--op-blue) " +
+                      (a.value / high()) * 100 +
+                      "%,var(--op-well))",
+              }}
+            >
+              {a.label}
+              <b>{a.value ?? "n/a"}</b>
+            </span>
+          )}
+        </For>
+      </div>
+    </figure>
+  );
+}
