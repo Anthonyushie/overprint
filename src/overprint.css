@@ -314,6 +314,13 @@
   max-height: 90dvh;
   box-shadow: 5px 5px 0 var(--op-shadow);
 }
+/* Only the open modal should consume a swipe, even at a scroll boundary. */
+:root:has(.op .op-dialog:modal) {
+  overflow: hidden;
+}
+.op .op-dialog:modal {
+  overscroll-behavior: contain;
+}
 .op .op-drawer {
   margin: 0 0 0 auto;
   height: 100dvh;

@@ -52,6 +52,35 @@ async function target(control, minWidth, minHeight) {
   );
 }
 
+async function swipe(page, x, y, dx, dy) {
+  const session = await page.context().newCDPSession(page);
+  try {
+    const touch = (type, i) =>
+      session.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints:
+          type === "touchEnd"
+            ? []
+            : [{ x: x + (dx * i) / 10, y: y + (dy * i) / 10 }],
+      });
+    await touch("touchStart", 0);
+    for (let i = 1; i <= 10; i++) {
+      await touch("touchMove", i);
+      await page.evaluate(() => new Promise((r) => requestAnimationFrame(r)));
+    }
+    await page.waitForTimeout(100);
+    await touch("touchEnd", 10);
+    await page.evaluate(
+      () =>
+        new Promise((r) =>
+          requestAnimationFrame(() => requestAnimationFrame(r)),
+        ),
+    );
+  } finally {
+    await session.detach();
+  }
+}
+
 mobile(
   "Lab settles after rotation without resize errors and keeps graph tools reachable",
   async ({ go, page, button }) => {
@@ -157,4 +186,19 @@ mobile(
       320,
     );
   },
+);
+
+mobile(
+  "a swipe outside navigation leaves the background in place",
+  async ({ go, page, button }) => {
+    await go("#jobs");
+    await page.evaluate(() => scrollTo(0, 380));
+    await button("Open navigation").tap();
+    await swipe(page, 6, 490, 0, -330);
+    assert.equal(await page.evaluate(() => scrollY), 380);
+    await button("Close").tap();
+    await swipe(page, 7, 490, 0, -230);
+    assert.ok(await page.evaluate(() => scrollY > 380));
+  },
+  { skip: engine !== chromium && "Touch swipes use Chromium's input protocol" },
 );
