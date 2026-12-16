@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added EvalMatrix to compare scores and select a case and criterion with the keyboard or pointer.
 - Added ContextMeter for token budgets with exact per-section values and a visible over-limit state.
 - Added TraceWaterfall for concurrent spans, partial playback, failure states and exact start and end times.
 - Added NetworkGraph with directed edges, automatic layers, orbit view, zoom, pan and a keyboard-accessible connection list.

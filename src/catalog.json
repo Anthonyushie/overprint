@@ -214,5 +214,11 @@
     "group": "AI tools",
     "usage": "Break down a finite token budget. Use disjoint counts so cached tokens are counted once. Zero, spare capacity and overflow stay explicit.",
     "example": "<Stack><ContextMeter label=\"Context window\" limit={4096} sections={[{label:\"Instructions\",tokens:512},{label:\"Documents\",tokens:2048},{label:\"History\",tokens:enabled()?768:0},{label:\"Output reserve\",tokens:1024}]}/><Button aria-pressed={enabled()} onClick={()=>setEnabled(!enabled())}>Include history</Button></Stack>"
+  },
+  {
+    "name": "EvalMatrix",
+    "group": "AI tools",
+    "usage": "Compare normalized scores across cases. Use arrows to navigate, Enter to select. Null is unscored. A zero is a result.",
+    "example": "<EvalMatrix label=\"Caption quality\" columns={[\"Accuracy\",\"Style\"]} rows={[{id:\"a\",label:\"Label\",scores:[.94,.82]},{id:\"b\",label:\"Proof\",scores:[null,0]}]}/>"
   }
 ]

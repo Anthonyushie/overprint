@@ -302,6 +302,14 @@ try {
     await page.locator(".op-budget-note").innerText(),
     "256 tokens over limit",
   );
+  await page.getByLabel("Find a component").fill("EvalMatrix");
+  const cells = page.locator(".op-score");
+  await cells.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  assert.equal(await cells.nth(1).getAttribute("aria-pressed"), "true");
+  assert.equal(await cells.nth(2).innerText(), "—");
+  assert.equal(await cells.nth(3).innerText(), "0%");
   await page.getByLabel("Find a component").fill("NetworkGraph");
   const net = page.locator(".op-network");
   assert.equal(await net.locator(".op-node").count(), 4);

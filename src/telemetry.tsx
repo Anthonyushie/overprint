@@ -199,3 +199,124 @@ export function ContextMeter(p: {
     </figure>
   );
 }
+
+export type EvalRow = {
+  id: string;
+  label: string;
+  scores: readonly (number | null)[];
+};
+export function EvalMatrix(p: {
+  label: string;
+  columns: readonly string[];
+  rows: readonly EvalRow[];
+  value?: { row: string; column: number };
+  onChange?: (id: string, column: number) => void;
+}) {
+  const [choice, setChoice] = createSignal<{ row: string; column: number }>();
+  const selected = () => p.value ?? choice();
+  const valid = createMemo(() =>
+    p.rows.every(
+      (row) =>
+        row.scores.length === p.columns.length &&
+        row.scores.every(
+          (s) => s === null || (Number.isFinite(s) && s >= 0 && s <= 1),
+        ),
+    ),
+  );
+  const read = (score: number | null) =>
+    score === null ? "—" : number(score * 100) + "%";
+  function select(row: string, column: number) {
+    setChoice({ row, column });
+    p.onChange?.(row, column);
+  }
+  function move(
+    e: KeyboardEvent & { currentTarget: HTMLButtonElement },
+    r: number,
+    c: number,
+  ) {
+    const step = (
+      {
+        ArrowLeft: [0, -1],
+        ArrowRight: [0, 1],
+        ArrowUp: [-1, 0],
+        ArrowDown: [1, 0],
+      } as Record<string, number[]>
+    )[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const y = r + step[0],
+      x = c + step[1];
+    if (x >= 0 && x < p.columns.length && p.rows[y]) {
+      e.currentTarget
+        .closest("table")
+        ?.rows[y + 1].cells[x + 1].querySelector("button")
+        ?.focus();
+    }
+  }
+  return (
+    <div class="op-score-wrap" role="region" aria-label={p.label} tabindex="0">
+      <Show
+        when={valid() && p.rows.length && p.columns.length}
+        fallback={
+          <p role="status">
+            {valid()
+              ? "No evaluations yet."
+              : "Provide one score from 0 to 1 or null per column."}
+          </p>
+        }
+      >
+        <table class="op-scores">
+          <caption>{p.label}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Case</th>
+              <For each={p.columns}>
+                {(name) => <th scope="col">{name}</th>}
+              </For>
+            </tr>
+          </thead>
+          <tbody>
+            <For each={p.rows}>
+              {(row, i) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  <For each={row.scores}>
+                    {(score, j) => (
+                      <td>
+                        <button
+                          type="button"
+                          class="op-score"
+                          data-missing={score === null}
+                          style={{
+                            "--intensity":
+                              Math.round(8 + 26 * (score ?? 0)) + "%",
+                          }}
+                          aria-pressed={
+                            selected()?.row === row.id &&
+                            selected()?.column === j()
+                          }
+                          aria-label={[
+                            row.label,
+                            p.columns[j()],
+                            score === null ? "Not scored" : read(score),
+                          ].join(" · ")}
+                          onKeyDown={(e) => move(e, i(), j())}
+                          onClick={() => select(row.id, j())}
+                        >
+                          {read(score)}
+                        </button>
+                      </td>
+                    )}
+                  </For>
+                </tr>
+              )}
+            </For>
+          </tbody>
+        </table>
+        <Show when={p.rows.some((row) => row.scores.includes(null))}>
+          <span class="op-help">— Not scored</span>
+        </Show>
+      </Show>
+    </div>
+  );
+}
