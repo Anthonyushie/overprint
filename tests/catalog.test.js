@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { display } from "../tools/examples.js";
 import { bundleLibrary } from "../tools/solid.js";
 import rows from "../src/catalog.json" with { type: "json" };
 import { compileSolid } from "../src/compiler/index.js";
@@ -13,9 +14,13 @@ test("every public component has one compilable example", async () => {
     entry.imports.length &&
       entry.imports.every((i) => i.external && /^solid-js(\/|$)/.test(i.path)),
   );
-  for (const row of rows) {
+  for (const [i, row] of rows.entries()) {
     assert.ok(row.example.includes("<" + row.name));
-    compileSolid("export const Example=()=>(" + row.example + ")");
+    assert.match(display[i], /import "@vincentkoc\/overprint\/css"/);
+    assert.ok(
+      display[i].includes("export default function " + row.name + "Example("),
+    );
+    compileSolid(display[i], row.name + ".tsx");
   }
 });
 test("lookup over stdio handles the index, known and unknown names", async () => {

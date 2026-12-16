@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Generated formatted standalone Solid examples with the stylesheet, imports, state and a scoped Surface for every component.
 - NetworkGraph now fits the inner viewport and avoids a narrow strip of horizontal scroll on phones.
 - Fixed a missing node position when the entire graph is a single step with a retry loop.
 - Added shareable kitchen sink filters, an AI tools group, live counts and a direct link to the run explorer.
