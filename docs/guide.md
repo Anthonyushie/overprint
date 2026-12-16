@@ -1,0 +1,51 @@
+# Working with Overprint
+
+## Choose your entry point
+
+- **Native HTML.** Use the styles in `dist/library/overprint.css`. See [the working specimen](../site/native.html). No JavaScript is required for CSS, layout, native input or disclosure behavior.
+- **Solid.** Import from `@vincentkoc/overprint/solid` in a browser application. Supply Solid 1.9 or newer in the 1.x line. The library is already compiled for the DOM. Your bundler still compiles your own JSX. Server rendering and hydration are outside this version.
+- **Local compiler.** Use the command below for an individual TSX module. Output is JavaScript with ESM imports. A bundler resolves them. Typecheck separately with TypeScript, JSX preserve and Solid as the JSX import source.
+
+```sh
+npx --no-install overprint solid Card.tsx Card.js
+npx --no-install overprint tokens studio.json studio.css
+```
+
+Choose new output paths. The CLI refuses to replace an existing file. The same operations are available as `compileSolid(source, filename)` and `compileTokens(document)` from the compiler export.
+
+## Theme a section
+
+Copy [the token document](../src/tokens.json). Retain the scales and clone a theme under a fresh key such as `overprint-lake`. Each role takes a six-digit hex value. Keep every scale ascending and preserve its length. Run the token compiler. Load the generated sheet after the core stylesheet and set `data-theme="overprint-lake"` on the section with class `op`. The bundled theme names also work as classes. Choose one theme per element.
+
+Body text and secondary text use ink and muted. Use edge for control boundaries, rule for decorative dividers and action for interactive emphasis. Use the five spot colours for graphics. Never assume a spot is a legible text colour. Mono has zero chroma. Night uses deep blue surfaces and light text. The compiler checks text, action pairs and essential boundaries. Check the final composition in the browser as well.
+
+Space, type, radius, layout and depth steps use pixels. Motion uses milliseconds. Reference the scale with `var(--op-space-4)` or `var(--op-motion-0)`. Choose compact density for repeated rows with `data-density="compact"`. Keep the more generous default for touch-heavy views. Use wrapping rows and the responsive grid. An overflowing table should scroll inside its labelled region.
+
+## Compose a workflow
+
+| Need | Start with | Content rule |
+| --- | --- | --- |
+| Check progress | Metric, Meter, Badge | Include the unit, limit and time window. A missing value gets words. Zero stays zero. |
+| Inspect activity | Timeline, Log, Drawer | Give entries a timestamp and outcome. Limit the log to a bounded recent slice. Provide full history separately. |
+| Compare quantities | Chart, Heatmap, Table | Plot equally spaced samples. Use a null for missing measurements. Give each point a short label and one shared unit. Heatmap counts are nonnegative. |
+| Browse a collection | Input, Grid, Pagination, Drawer | Label the search field. Preserve filters while inspecting details. Start at page one. |
+| Change settings | Field controls, Switch, Notice | State what will change. Use a switch for immediate effects and checkboxes for selections. Describe the recovery action after a failure. |
+| Show a command | Dialog, Input, Button | Offer a visible trigger alongside any shortcut. Restore focus on Escape. Reserve modal dialogs for decisions. |
+
+Write dates with a month name and year. Include a zone for times shared across regions. Keep units beside numbers. Avoid ambiguous abbreviations, clipped identifiers and colour-only warnings. Empty results should explain which filter to change. Pending actions must visibly finish, fail or return to an available state.
+
+Use Button for actions and a link for navigation. Keep stable labels for toggles. Dialog and Drawer are controlled by the caller's open state. Update it in the close handler. Tabs support horizontal arrows, Home and End. Do not hide essential information inside a tooltip. Use the native date input for local dates.
+
+## Design tools
+
+Build first. The local plugin in `dist/design/` has no network permission. Use Figma Desktop to create an empty local development plugin. Keep its assigned ID and point its manifest at the built `plugin.js` using the settings in `design/manifest.json`. Install Geist Regular and Geist Mono Regular for the design host. Run in a blank local file. Do not publish the library.
+
+The plugin creates separate collections per palette, numeric scales, type styles and nine variable-bound samples. A second run refuses to duplicate collections. The offline harness covers the plugin contract. Confirm font loading, variable binding and layout in the design host before design handoff.
+
+## Agent tools
+
+The [skill](../skills/overprint/SKILL.md) is opt-in. Use the installed `overprint-mcp` executable as a stdio server, or run `node dist/library/mcp.js`. Call `overprint_lookup` with an empty object for the index and a name such as `{"name":"Drawer"}` for the JSX fragment and usage. The interactive catalogue adds signal declarations and imports. The server reads only its bundled catalogue.
+
+## Migration
+
+For a new consumer, start with one representative page. Load the native stylesheet and scope it under one root. Map local text, surfaces and interactive states to roles. Replace controls one at a time, keeping their event handlers, labels and focus behavior. Compare each theme, keyboard flow and narrow view before removing obsolete CSS. Keep application data, names and integrations inside the consumer.

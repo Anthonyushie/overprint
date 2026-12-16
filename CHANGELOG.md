@@ -1,0 +1,10 @@
+# Changes
+
+## 0.1.0 · Private preview
+
+- Added Pop, Mono and Night with shared semantic colours, type, spacing and motion.
+- Added the CSS-only path, 30 Solid components, the theme compiler and a Solid TSX compiler.
+- Added a live catalogue and six desktop and mobile example images from three fictional collections.
+- Added the local Figma bridge, component lookup over stdio, an opt-in skill and a private package smoke test.
+
+This first version has no earlier package contract to migrate. See the [adoption guide](docs/guide.md#migration).

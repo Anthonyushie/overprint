@@ -1,0 +1,58 @@
+# Overprint
+
+A private design system for people who need to scan a lot of information and still enjoy looking at it. Geist carries the headlines. Geist Mono keeps labels and numbers aligned. One palette can change a whole page or just a single panel.
+
+[![Paper Studies, an original gallery of geometric prints](docs/previews/showcase.png)](docs/previews/showcase.png)
+
+## Try it locally
+
+Use Node 22.15 or newer and npm. These commands build the library, the design plugin and a local gallery.
+
+```sh
+npm ci
+npm run build
+npm run preview
+```
+
+Open [the gallery](http://127.0.0.1:4173). Choose **Components** for live, editable state and the JSX behind each example. **Tokens** shows the active colours and scales. **Guide** includes a page that works with JavaScript disabled. Press ⌘K or Ctrl+K to jump between examples. The server listens on loopback. It serves the built files without a cloud service.
+
+| Example | Try this | Phone |
+| --- | --- | --- |
+| [Paper Studies](docs/previews/showcase.png) | Inspect a print, save it and filter the collection. | [Pop](docs/previews/mobile-showcase.png) |
+| [Side B](docs/previews/records.png) | Pick a track and play a four-second synthesised preview. | [Mono](docs/previews/mobile-records.png) |
+| [Open Studio](docs/previews/workshops.png) | Filter workshops and add a session to your day. | [Night](docs/previews/mobile-workshops.png) |
+
+[![Side B, the monochrome listening room](docs/previews/records.png)](docs/previews/records.png)
+[![Open Studio, a workshop programme at night](docs/previews/workshops.png)](docs/previews/workshops.png)
+
+## Use it in another app
+
+For HTML, copy the CSS and both fonts with their licence files from `dist/library/`. Keep them together. Add `class="op overprint-pop"` to a container. Use `overprint-mono` for pure greys and `overprint-night` for the dark palette.
+
+For Solid, run `npm pack` here. Install that local archive and `solid-js@1` in the consumer. The package includes compiled browser components, declarations, token and TSX compilers, and a local component lookup tool.
+
+```tsx
+import "@vincentkoc/overprint/css"
+import { Surface, Meter } from "@vincentkoc/overprint/solid"
+
+export function Proofs() {
+  return (
+    <Surface theme="overprint-night">
+      <Meter label="Proofs approved" value={17} max={24} />
+    </Surface>
+  )
+}
+```
+
+[Integration guide](docs/guide.md) · [Design brief](docs/spec.md) · [Component catalogue](src/catalog.json) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
+
+## Verify a change
+
+```sh
+npx playwright install chromium
+npm run check
+```
+
+The browser suite uses bundled Chromium. The reference captures were made on macOS. Font rasterisation varies by platform. Inspect differences before updating images. The package smoke test installs the private tarball locally. It never publishes it.
+
+All examples are original and fictional. Keep this project private. See [credits](NOTICE.md) for the font licences and palette inspiration.
