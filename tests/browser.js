@@ -147,6 +147,14 @@ try {
   );
   await button("Saved (1)").click();
   assert.equal(await page.locator(".print-card").count(), 1);
+  const glass = () =>
+    page
+      .locator(".study .op-frost")
+      .evaluate((el) => getComputedStyle(el).backdropFilter);
+  assert.match(await glass(), /blur\(14px\)/);
+  await page.emulateMedia({ forcedColors: "active" });
+  assert.equal(await glass(), "none");
+  await page.emulateMedia({ forcedColors: "none" });
   await page.locator(".study .op-node").nth(1).click();
   assert.match(
     await page.locator(".study-proof [role=status]").innerText(),
@@ -518,6 +526,17 @@ try {
   const playhead = page.getByRole("slider", { name: "Run playhead" });
   await playhead.press("Home");
   assert.equal(await graphNodes.nth(4).getAttribute("data-state"), "idle");
+  // Park inside the parallel steps to check motion without racing playback.
+  await playhead.press("PageUp");
+  const transfer = () =>
+    page
+      .locator(".lab .op-link[data-running=true]")
+      .first()
+      .evaluate((el) => getComputedStyle(el).animationName);
+  assert.equal(await transfer(), "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert.equal(await transfer(), "op-transfer");
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await playhead.press("End");
   assert.equal(await graphNodes.nth(4).getAttribute("data-state"), "done");
   await page.locator(".lab .op-score").first().click();
