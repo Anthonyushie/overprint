@@ -34,6 +34,7 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     // Display preferences in the query string all use the same static document.
     url.search = "";
+    url.hash = "";
     if (url.href === scope) url.pathname += "index.html";
   }
   if (!files.has(url.href)) return;

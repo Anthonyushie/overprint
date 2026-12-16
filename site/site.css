@@ -718,3 +718,15 @@ nav,
     gap: 3px;
   }
 }
+
+.connection:not(:empty) {
+  position: fixed;
+  inset: auto 12px 12px auto;
+  max-width: calc(100% - 24px);
+  z-index: 6;
+  background: var(--op-selected);
+  color: var(--op-on-selected);
+  padding: 8px 12px;
+  font: 12px var(--op-mono);
+  pointer-events: none;
+}

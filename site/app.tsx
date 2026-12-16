@@ -190,7 +190,7 @@ function App() {
     {
       label: "Open notifications",
       group: "Workspace",
-      keywords: "inbox preferences",
+      keywords: "inbox preferences offline desktop",
       run: () => inbox.setOpen(true),
     },
     ...themes.map((t) => ({

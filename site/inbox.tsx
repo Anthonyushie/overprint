@@ -1,3 +1,4 @@
+import { ConnectionNotice, OfflineSetting } from "./offline";
 import { createSignal, createMemo, Show } from "solid-js";
 import {
   Button,
@@ -117,6 +118,7 @@ export function InboxDrawer(p: { inbox: Inbox }) {
   const box = p.inbox;
   return (
     <>
+      <ConnectionNotice />
       <LiveRegion message={box.message()} />
       <Drawer
         title="Notifications"
@@ -137,6 +139,7 @@ export function InboxDrawer(p: { inbox: Inbox }) {
                 : box.desktop.status()}
             </p>
           </div>
+          <OfflineSetting />
           <NotificationList
             items={box.items()}
             onRead={box.markRead}
