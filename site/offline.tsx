@@ -18,6 +18,22 @@ async function registration() {
     throw new Error("Another offline app owns this address.");
   return registration;
 }
+function copyReady(worker: ServiceWorker, action: "verify" | "restore") {
+  return new Promise<boolean>((resolve) => {
+    const { port1, port2 } = new MessageChannel();
+    function finish(result: boolean) {
+      clearTimeout(timer);
+      port1.close();
+      resolve(result);
+    }
+    const timer = setTimeout(
+      () => finish(false),
+      action === "verify" ? 5000 : 30000,
+    );
+    port1.onmessage = (e) => finish(e.data === true);
+    worker.postMessage(action, [port2]);
+  });
+}
 async function save() {
   const registered = await navigator.serviceWorker.register(script, { scope });
   const worker =
@@ -33,6 +49,11 @@ async function save() {
     worker.addEventListener("statechange", check);
     check();
   });
+  if (
+    !(await copyReady(worker, "verify")) &&
+    !(await copyReady(worker, "restore"))
+  )
+    throw new Error("Offline copy is incomplete.");
 }
 async function remove(current?: ServiceWorkerRegistration) {
   await current?.unregister();
@@ -56,11 +77,14 @@ export function OfflineSetting() {
     try {
       const current = await registration();
       const saved =
-        !!current?.active &&
-        (await caches.keys()).some((k) => k.startsWith(prefix));
+        !!current?.active && (await copyReady(current.active, "verify"));
       setEnabled(saved);
       setNote(
-        saved ? ready : "Save the examples, guide and fonts for offline use.",
+        saved
+          ? ready
+          : current?.active
+            ? "Saved files are incomplete. Turn on offline mode to download them again."
+            : "Save the examples, guide and fonts for offline use.",
       );
     } catch {
       setNote(

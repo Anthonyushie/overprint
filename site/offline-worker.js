@@ -3,14 +3,31 @@ const scope = self.registration.scope;
 const prefix = "overprint-preview:" + scope + ":";
 const cacheName = prefix + REVISION;
 const files = new Set(ASSETS.map((path) => new URL(path, scope).href));
+async function fill() {
+  const cache = await caches.open(cacheName);
+  await cache.addAll(
+    [...files].map((url) => new Request(url, { cache: "reload" })),
+  );
+}
 self.addEventListener("install", (event) => {
+  event.waitUntil(fill().then(() => self.skipWaiting()));
+});
+// The active worker knows its precise revision, even during a site update.
+self.addEventListener("message", (event) => {
+  if (event.data !== "verify" && event.data !== "restore") return;
+  const port = event.ports[0];
+  if (!port) return;
   event.waitUntil(
     (async () => {
-      const cache = await caches.open(cacheName);
-      await cache.addAll(
-        [...files].map((url) => new Request(url, { cache: "reload" })),
-      );
-      await self.skipWaiting();
+      try {
+        if (event.data === "restore") await fill();
+        const entries = await Promise.all(
+          [...files].map((url) => caches.match(url, { cacheName })),
+        );
+        port.postMessage(entries.every(Boolean));
+      } catch {
+        port.postMessage(false);
+      }
     })(),
   );
 });

@@ -36,6 +36,19 @@ test("offline preview is opt-in, reopens without a network and clears only its o
   });
   assert.ok(paths.includes("/library/geist.woff2"));
   assert.ok(!paths.some((p) => p.includes("mcp") || p.endsWith(".json")));
+  // Storage can be partially evicted while a worker is still registered.
+  await page.evaluate(async () => {
+    const name = (await caches.keys()).find((k) =>
+      k.startsWith("overprint-preview:"),
+    );
+    await (await caches.open(name)).delete("/native.html");
+  });
+  await page.reload();
+  await bell.click();
+  await page.getByText(/Saved files are incomplete/).waitFor();
+  assert.equal(await toggle.isChecked(), false);
+  await toggle.click();
+  await page.getByText(/Ready offline/).waitFor();
   await context.setOffline(true);
   await page.reload();
   await page.locator(".lab .op-node").first().waitFor();
