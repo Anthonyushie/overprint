@@ -129,6 +129,7 @@ function Field(
         id={id + "-help"}
         class={p.error ? "op-error" : "op-help"}
         aria-live="polite"
+        aria-atomic="true"
       >
         {p.error || p.help}
       </span>
@@ -149,7 +150,9 @@ export function Input(
           id={id}
           class="op-input"
           aria-invalid={!!p.error}
-          aria-describedby={desc}
+          aria-describedby={[desc, rest["aria-describedby"]]
+            .filter(Boolean)
+            .join(" ")}
         />
       )}
     />
@@ -360,8 +363,9 @@ export function Pagination(p: {
       <Button disabled={p.page <= 1} onClick={() => p.onChange(p.page - 1)}>
         Previous
       </Button>
-      <span aria-live="polite">
-        {p.page} / {p.total}
+      <span role="status" aria-atomic="true">
+        <span class="op-sr-only">Page </span>
+        {p.page} of {p.total}
       </span>
       <Button
         disabled={p.page >= p.total}
@@ -946,6 +950,7 @@ export function CommandPalette(p: {
             autocomplete="off"
             spellcheck={false}
             aria-controls={id}
+            aria-describedby={id + "-keys"}
             aria-expanded={p.open}
             aria-autocomplete="list"
             aria-activedescendant={
@@ -977,7 +982,23 @@ export function CommandPalette(p: {
         <Show when={!matches().length}>
           <p role="status">No matches. Try a shorter search.</p>
         </Show>
-        <div class="op-help">↑ ↓ Move　 ↵ Run　 Esc Close</div>
+        <LiveRegion
+          message={
+            query() && matches().length
+              ? matches().length +
+                (matches().length === 1
+                  ? " matching command"
+                  : " matching commands")
+              : ""
+          }
+        />
+        <div class="op-help" aria-hidden="true">
+          ↑ ↓ Move　 ↵ Run　 Esc Close
+        </div>
+        <span class="op-sr-only" id={id + "-keys"}>
+          Use the up and down arrow keys to choose a command, Enter to run it
+          and Escape to close.
+        </span>
       </div>
     </Dialog>
   );
