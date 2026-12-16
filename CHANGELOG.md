@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.1.0 · 16 December 2026
+
+- Set local editor, line ending, formatting and runtime defaults for contributors.
+- Added Pop, Mono and Night, the CSS entry point, 37 Solid components and the theme and Solid TSX compilers.
+- Added the local Figma bridge, component lookup over stdio, an opt-in skill and a private package smoke test.
 - Documented graph and timeline selection, score handling, token reserves and frosted surfaces in the guides.
 - Added an interactive caption study to the showcase. Selecting a step changes the text on the frosted print.
 - Added Copy JSX to every source panel with keyboard selection when the clipboard is unavailable.
@@ -26,12 +31,5 @@
 - Added a paper finish with deterministic grain, reduced-motion transitions and Tokyo Night treatments for surfaces, selections and actions.
 - Compact now reduces panel padding, grid gaps, input height, table rows and catalogue spacing. It remembers your choice and preserves example state.
 - The README now points to the address printed by the local preview server.
-
-## 0.1.0 · Private preview
-
-- Added Pop, Mono and Night with shared semantic colours, type, spacing and motion.
-- Added the CSS-only path, 30 Solid components, the theme compiler and a Solid TSX compiler.
-- Added a live catalogue and six desktop and mobile example images from three fictional collections.
-- Added the local Figma bridge, component lookup over stdio, an opt-in skill and a private package smoke test.
 
 This first version has no earlier package contract to migrate. See the [adoption guide](docs/guide.md#migration).
