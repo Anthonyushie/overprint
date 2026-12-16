@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added LiveRegion for polite screen reader updates and urgent alerts, with a matching visible revision counter.
 - Added the Vue entry point with native slots for Surface and Button plus the four data visualizations. Install Vue 3.5 and Solid 1.9 to use it.
 - Added the React entry point with Surface, Button and four data visualizations. Install React 19 and Solid 1.9 to use it.
 - The design plugin now generates square samples for every palette.

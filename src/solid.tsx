@@ -217,6 +217,22 @@ export function Badge(p: Children & { status?: Status }) {
     </span>
   );
 }
+export function LiveRegion(p: {
+  message: string;
+  priority?: "polite" | "assertive";
+}) {
+  // Leave the region mounted before text changes so assistive technology can subscribe.
+  return (
+    <div
+      class="op-sr-only"
+      role={p.priority === "assertive" ? "alert" : "status"}
+      aria-atomic="true"
+    >
+      {p.message}
+    </div>
+  );
+}
+
 export function Notice(p: Children & { status?: Status }) {
   return (
     <div

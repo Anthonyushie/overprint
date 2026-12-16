@@ -220,5 +220,11 @@
     "group": "AI tools",
     "usage": "Compare normalized scores across cases. Use arrows to navigate, Enter to select. Null is unscored. A zero is a result.",
     "example": "<EvalMatrix label=\"Caption quality\" columns={[\"Accuracy\",\"Style\"]} rows={[{id:\"a\",label:\"Label\",scores:[.94,.82]},{id:\"b\",label:\"Proof\",scores:[null,0]}]}/>"
+  },
+  {
+    "name": "LiveRegion",
+    "group": "Feedback",
+    "usage": "Mount before an action, then update the message. Keep routine changes polite. Reserve assertive alerts for urgent failures. Pair announcements with visible feedback.",
+    "example": "<Row><Button onClick={()=>setCount(count()+1)}>Save revision</Button><span>Revision {count()}</span><LiveRegion message={count()?\"Saved revision \"+count():\"\"}/></Row>"
   }
 ]
