@@ -1,3 +1,4 @@
+import { dialogTrigger } from "./dialog-trigger";
 import { createSignal, For, Show } from "solid-js";
 import { Button, Icon, Row, Chart, Dialog, Stack, Notice } from "../src/solid";
 import { Print } from "./art";
@@ -26,7 +27,7 @@ export function Workshop() {
             A day of hands-on workshops at Paper Hall. Build a programme for the
             day.
           </p>
-          <Button tone="primary" onClick={() => setOpen(true)}>
+          <Button tone="primary" {...dialogTrigger(() => setOpen(true))}>
             <Icon name="calendar" /> My day ({saved().length})
           </Button>
         </div>

@@ -1,3 +1,4 @@
+import { dialogTrigger } from "./dialog-trigger";
 import { createSignal, For, Show } from "solid-js";
 import { Print } from "./art";
 import { Button, Icon, Drawer, Row, Stack } from "../src/solid";
@@ -41,12 +42,12 @@ export function Editions() {
             between two inks.
           </p>
           <Row>
-            <Button tone="primary" onClick={() => inspect(0)}>
+            <Button tone="primary" {...dialogTrigger(() => inspect(0))}>
               View featured print <Icon name="arrow" />
             </Button>
           </Row>
         </div>
-        <button class="hero-art" onClick={() => inspect(0)}>
+        <button class="hero-art" {...dialogTrigger(() => inspect(0))}>
           <span class="poster">
             <span class="op-meta poster-label">
               <b>PS—01</b>
@@ -87,7 +88,10 @@ export function Editions() {
             }
           >
             {(item) => (
-              <button class="print-card" onClick={() => inspect(item.i)}>
+              <button
+                class="print-card"
+                {...dialogTrigger(() => inspect(item.i))}
+              >
                 <Print index={item.i} />
                 <span class="bar">
                   <strong>{item.name}</strong>

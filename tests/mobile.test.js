@@ -240,3 +240,34 @@ mobile(
     }
   },
 );
+
+mobile(
+  "the three showcases retain selections and return focus after taps",
+  async ({ go, page, button }) => {
+    await go("#showcase");
+    const featured = button("View featured print");
+    await featured.tap();
+    await button("Save print").tap();
+    await button("Close").tap();
+    assert.ok(await featured.evaluate((e) => e === document.activeElement));
+    await button("Saved (1)").tap();
+    assert.equal(await page.locator(".print-card").count(), 1);
+    await page.getByRole("link", { name: "Side B", exact: true }).tap();
+    const track = page.locator(".track").nth(1);
+    await track.tap();
+    assert.equal(await track.getAttribute("aria-pressed"), "true");
+    await button("Play preview").tap();
+    await button("Stop preview").tap();
+    await page.getByRole("link", { name: "Open Studio", exact: true }).tap();
+    await button("Print").tap();
+    await button("Add A second impression").tap();
+    const schedule = button("My day (1)");
+    await schedule.tap();
+    await page
+      .getByRole("dialog")
+      .getByText(/A second impression/)
+      .waitFor();
+    await button("Close").tap();
+    assert.ok(await schedule.evaluate((e) => e === document.activeElement));
+  },
+);
