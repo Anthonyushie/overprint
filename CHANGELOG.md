@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed a WebKit resize loop when a graph opens or rotates on a phone.
 ## 0.2.0 · 16 December 2026
 
 - Added a manual screen reader walkthrough and migration notes for 0.1 consumers.

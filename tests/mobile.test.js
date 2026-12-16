@@ -1,0 +1,75 @@
+import test, { before, after } from "node:test";
+import assert from "node:assert/strict";
+import { chromium, webkit } from "playwright";
+import { preview } from "../tools/preview.js";
+
+// The gallery's desktop snapshots resize the viewport without enabling touch.
+const engine = process.env.WEBKIT_PATH ? webkit : chromium;
+let server, url, browser;
+before(async () => {
+  ({ server, url } = await preview());
+  browser = await engine.launch(
+    engine === chromium
+      ? { channel: "chromium", args: ["--mute-audio"] }
+      : { executablePath: process.env.WEBKIT_PATH },
+  );
+});
+after(async () => {
+  server?.close();
+  await browser?.close();
+});
+const mobile = (name, run, options = {}) =>
+  test(name, options, async (t) => {
+    const page = await browser.newPage({
+      viewport: { width: 320, height: 568 },
+      isMobile: true,
+      hasTouch: true,
+      reducedMotion: "reduce",
+    });
+    t.after(() => page.close());
+    page.setDefaultTimeout(6000);
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    const button = (name) => page.getByRole("button", { name, exact: true });
+    const go = async (route) => {
+      await page.goto(url + route);
+      await page.locator("h1").waitFor();
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+      });
+    };
+    await run({ page, go, button });
+    assert.deepEqual(errors, []);
+  });
+async function target(control, minWidth, minHeight) {
+  const box = await control.boundingBox();
+  assert.ok(
+    box && box.width >= minWidth && box.height >= minHeight,
+    JSON.stringify(box),
+  );
+}
+
+mobile(
+  "Lab settles after rotation without resize errors and keeps graph tools reachable",
+  async ({ go, page, button }) => {
+    await go("#lab");
+    for (const [width, height] of [
+      [568, 320],
+      [320, 568],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await button("Orbit").tap();
+      await button("Flow").tap();
+      await button("Zoom in").tap();
+      await button("Reset").tap();
+      await button("Baseline").tap();
+      await button("Revised").tap();
+      await page.waitForFunction(
+        () => document.querySelector(".op-net-viewport").clientWidth > 0,
+      );
+    }
+  },
+);

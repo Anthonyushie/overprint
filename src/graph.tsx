@@ -45,11 +45,19 @@ export function NetworkGraph(p: {
     edge.from === focus() || edge.to === focus();
   function observeViewport(element: HTMLDivElement) {
     viewport = element;
-    const observer = new ResizeObserver(([entry]) =>
-      setWidth(entry.contentRect.width),
-    );
+    let frame = 0;
+    const observer = new ResizeObserver(([entry]) => {
+      // Changing orientation can resize this same viewport vertically.
+      // Commit the new layout outside the observer delivery cycle.
+      cancelAnimationFrame(frame);
+      const next = entry.contentRect.width;
+      if (next !== width()) frame = requestAnimationFrame(() => setWidth(next));
+    });
     observer.observe(element);
-    onCleanup(() => observer.disconnect());
+    onCleanup(() => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    });
   }
   function select(id: string) {
     setChoice(id);
