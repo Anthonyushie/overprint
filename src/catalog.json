@@ -1,0 +1,134 @@
+[
+  {
+    "name": "Surface",
+    "group": "Layout",
+    "usage": "Group a theme and density. Keep text and background in the same scope.",
+    "example": "<Surface density=\"compact\"><Panel>Compact surface</Panel></Surface>"
+  },
+  {
+    "name": "Grid",
+    "group": "Layout",
+    "usage": "Use for equal peers. Order cells by reading order.",
+    "example": "<Grid><Panel>Set 01</Panel><Panel>Set 02</Panel></Grid>"
+  },
+  {
+    "name": "Stack",
+    "group": "Layout",
+    "usage": "Separate vertical steps without relying on blank paragraphs.",
+    "example": "<Stack><strong>Proof copy</strong><span>Ready to review</span></Stack>"
+  },
+  {
+    "name": "Row",
+    "group": "Layout",
+    "usage": "Group related actions. Allow wrapping at larger text sizes.",
+    "example": "<Row><Button>Proof</Button><Button tone=\"quiet\">Cancel</Button></Row>"
+  },
+  {
+    "name": "Panel",
+    "group": "Layout",
+    "usage": "Frame one subject. Give important sections headings.",
+    "example": "<Panel>Edition of 60 · 24 × 32 cm</Panel>"
+  },
+  {
+    "name": "Icon",
+    "group": "Foundations",
+    "usage": "Use a visible label or name the parent button. Symbols are decorative.",
+    "example": "<Row><Icon name=\"heart\"/><Icon name=\"clock\"/><Icon name=\"download\"/><Icon name=\"search\"/><Icon name=\"calendar\"/><Icon name=\"copy\"/><Icon name=\"arrow\"/></Row>"
+  },
+  {
+    "name": "Button",
+    "group": "Controls",
+    "usage": "Lead with a verb. A pending action disables repeat presses.",
+    "example": "<Row><Button tone=\"primary\" onClick={()=>setCount(count()+1)}>Add proof · {count()}</Button><Button disabled>Sold out</Button><Button pending>Save</Button></Row>"
+  },
+  {
+    "name": "Input",
+    "group": "Controls",
+    "usage": "Keep the label visible. Connect help and errors to the field.",
+    "example": "<Stack><Input label=\"Find a print\" type=\"search\" placeholder=\"Title or artist\"/><Input label=\"Opening date\" type=\"date\"/><Input label=\"Copies\" type=\"number\" value={0} error=\"Choose at least one copy.\"/></Stack>"
+  },
+  {
+    "name": "Select",
+    "group": "Controls",
+    "usage": "Offer a short list of mutually exclusive choices.",
+    "example": "<Select label=\"Stock\" value={choice()} onChange={setChoice} options={[{label:\"Linen\",value:\"a\"},{label:\"Vellum\",value:\"b\"}]}/>"
+  },
+  {
+    "name": "Checkbox",
+    "group": "Controls",
+    "usage": "Use for an independent selection. Space toggles the current option.",
+    "example": "<Checkbox label=\"Include a sleeve\" checked={enabled()} onChange={setEnabled}/>"
+  },
+  {
+    "name": "Switch",
+    "group": "Controls",
+    "usage": "Apply changes immediately. Keep the label stable.",
+    "example": "<Switch label=\"Show sold editions\" checked={enabled()} onChange={setEnabled}/>"
+  },
+  {
+    "name": "Badge",
+    "group": "Feedback",
+    "usage": "Put status in words. Colour reinforces the text.",
+    "example": "<Row><Badge status=\"success\">Printed</Badge><Badge>Queued</Badge><Badge status=\"error\">Paper jam</Badge></Row>"
+  },
+  {
+    "name": "Skeleton",
+    "group": "Feedback",
+    "usage": "Reserve space for loading. Announce the activity once.",
+    "example": "<Skeleton label=\"Loading edition sizes…\"/>"
+  },
+  {
+    "name": "Notice",
+    "group": "Feedback",
+    "usage": "Report an outcome and the next action. Reserve alerts for immediate problems.",
+    "example": "<Notice status=\"error\">No stock selected. Choose a paper to continue.</Notice>"
+  },
+  {
+    "name": "Tabs",
+    "group": "Navigation",
+    "usage": "Switch related panels with arrows, Home and End. Keep focused tabs visible.",
+    "example": "<Tabs label=\"Paper\" value={choice()} onChange={setChoice} items={[{label:\"Size\",value:\"a\",panel:()=> <p>A3 · 297 × 420 mm</p>},{label:\"Weight\",value:\"b\",panel:()=> <p>240 g/m²</p>}]}/>"
+  },
+  {
+    "name": "Pagination",
+    "group": "Navigation",
+    "usage": "Use one-based pages and disable boundaries. Announce the new count.",
+    "example": "<Pagination page={page()} total={5} onChange={setPage}/>"
+  },
+  {
+    "name": "Dialog",
+    "group": "Overlays",
+    "usage": "Ask one bounded question. Escape or Close restores focus to the trigger.",
+    "example": "<><Button onClick={()=>setOpen(true)}>Open dialog</Button><Dialog title=\"Keep this proof?\" open={open()} onClose={()=>setOpen(false)}><Button onClick={()=>setOpen(false)}>Keep proof</Button></Dialog></>"
+  },
+  {
+    "name": "Drawer",
+    "group": "Overlays",
+    "usage": "Inspect details without losing the current place. Support Escape.",
+    "example": "<><Button onClick={()=>setOpen(true)}>Inspect</Button><Drawer title=\"Print details\" open={open()} onClose={()=>setOpen(false)}>Three inks on cotton stock.</Drawer></>"
+  },
+  {
+    "name": "Table",
+    "group": "Data",
+    "usage": "Provide a caption, explicit headers and a useful empty state. Allow horizontal scrolling.",
+    "example": "<Table caption=\"Paper supply\" columns={[\"Paper\",\"Sheets\"]} rows={[[\"Cotton\",30],[\"Linen\",0],[\"Vellum\",\"Unknown\"]]}/>"
+  },
+  {
+    "name": "Meter",
+    "group": "Data",
+    "usage": "Use bounded amounts. Provide a positive maximum and a visible count.",
+    "example": "<Meter label=\"Proofs approved\" value={17} max={24}/>"
+  },
+  {
+    "name": "Chart",
+    "group": "Data",
+    "usage": "Plot a time series. Label the unit. Leave a break at every missing value.",
+    "example": "<Chart label=\"Print run\" unit=\"sheets\" points={[{label:\"Mo\",value:3},{label:\"Tu\",value:7},{label:\"We\",value:null},{label:\"Th\",value:0},{label:\"Fr\",value:9}]}/>"
+  },
+  {
+    "name": "Heatmap",
+    "group": "Data",
+    "usage": "Compare nonnegative counts. Pair every intensity with the actual reading.",
+    "example": "<Heatmap label=\"Activity\" unit=\"proofs\" points={[{label:\"A\",value:1},{label:\"B\",value:5},{label:\"C\",value:0},{label:\"D\",value:null}]}/>"
+  }
+]
