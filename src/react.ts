@@ -39,7 +39,7 @@ export function Button({
       disabled: props.disabled || pending,
       "aria-busy": pending,
     },
-    pending ? "Working…" : children,
+    children,
   );
 }
 function adapt<P extends object>(view: Component<P>) {

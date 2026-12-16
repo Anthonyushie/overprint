@@ -115,7 +115,7 @@ export function Button(
       aria-busy={p.pending}
       data-tone={p.tone}
     >
-      {p.pending ? "Working…" : p.children}
+      {p.children}
     </button>
   );
 }

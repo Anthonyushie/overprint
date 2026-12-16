@@ -27,7 +27,7 @@ export const Button = defineComponent({
           disabled: props.disabled || props.pending,
           "aria-busy": props.pending,
         },
-        props.pending ? "Working…" : slots.default?.(),
+        slots.default?.(),
       );
   },
 });

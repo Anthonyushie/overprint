@@ -38,8 +38,8 @@
   {
     "name": "Button",
     "group": "Controls",
-    "usage": "Lead with a verb. A pending action disables repeat presses.",
-    "example": "<Row><Button tone=\"primary\" onClick={()=>setCount(count()+1)}>Add proof · {count()}</Button><Button disabled>Sold out</Button><Button pending>Save</Button></Row>"
+    "usage": "Lead with a verb. Save proof starts the pending state and prevents another press. Switch Saving off to finish the example.",
+    "example": "<Row><Button tone=\"primary\" onClick={()=>setCount(count()+1)}>Add proof · {count()}</Button><Button disabled>Sold out</Button><Button pending={enabled()} onClick={()=>setEnabled(true)}>Save proof</Button><Switch label=\"Saving\" checked={enabled()} onChange={setEnabled}/></Row>"
   },
   {
     "name": "Input",

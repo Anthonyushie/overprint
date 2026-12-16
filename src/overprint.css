@@ -769,3 +769,48 @@ body.op[data-finish="paper"]::after {
   gap: var(--op-flow);
   min-width: 0;
 }
+
+.op .op-button[aria-busy="true"] {
+  cursor: progress;
+  opacity: 1;
+  border-style: dashed;
+}
+.op .op-button[aria-busy="true"]::before {
+  content: "";
+  display: block;
+  width: 0.75em;
+  height: 0.75em;
+  background: currentColor;
+  animation: op-pulse 0.65s ease-in-out infinite alternate;
+}
+.op
+  :is(
+    .op-button,
+    .op-tab,
+    .op-node,
+    .op-score,
+    .op-net-bar button,
+    .op-span
+  ):focus-visible {
+  outline: 3px solid var(--op-action);
+  outline-offset: 2px;
+}
+.op .op-input:enabled:hover {
+  border-color: var(--op-action);
+}
+.op .op-input[aria-invalid="true"] {
+  box-shadow: inset 3px 0 0 var(--op-danger);
+}
+@media (forced-colors: active) {
+  .op .op-button[aria-busy="true"]::before {
+    background: ButtonText;
+  }
+  .op [aria-pressed="true"],
+  .op [aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  .op .op-input[aria-invalid="true"] {
+    border: 2px dashed CanvasText;
+  }
+}

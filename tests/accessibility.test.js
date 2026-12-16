@@ -36,6 +36,17 @@ test("Chromium exposes navigation, shortcuts and live updates in its accessibili
   await page.getByRole("link", { name: "Components", exact: true }).click();
   await page.getByRole("main", { name: "Components" }).waitFor();
   assert.equal(await page.title(), "Components · Overprint");
+  await page.getByLabel("Find a component").fill("Button");
+  const save = button("Save proof");
+  await save.click();
+  assert.ok(await save.isDisabled());
+  assert.equal(await save.getAttribute("aria-busy"), "true");
+  assert.equal(
+    await save.evaluate((n) => getComputedStyle(n).borderRadius),
+    "0px",
+  );
+  await page.getByRole("switch", { name: "Saving" }).uncheck();
+  assert.ok(await save.isEnabled());
   await page.getByLabel("Find a component").fill("LiveRegion");
   await button("Save revision").click();
   const nodes = await tree();
