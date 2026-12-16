@@ -1,6 +1,6 @@
 {
   "name": "@vincentkoc/overprint",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Typography, controls and graphics for information-dense interfaces.",
   "type": "module",

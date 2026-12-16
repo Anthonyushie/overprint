@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { display } from "../tools/examples.js";
 import { bundleLibrary } from "../tools/solid.js";
+import manifest from "../package.json" with { type: "json" };
 import rows from "../src/catalog.json" with { type: "json" };
 import { compileSolid } from "../src/compiler/index.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -32,6 +33,7 @@ test("lookup over stdio handles the index, known and unknown names", async () =>
         args: ["src/mcp.js"],
       }),
     );
+    assert.equal(client.getServerVersion().version, manifest.version);
     for (const [args, pattern] of [
       [{}, /Button/],
       [{ name: "chart" }, /time series/],

@@ -1,3 +1,4 @@
+import { version } from "../package.json";
 import {
   createMemo,
   createSignal,
@@ -398,7 +399,9 @@ function App() {
           </Cases>
         </main>
         <footer class="bound bar">
-          <span class="op-meta">Overprint / 0.1</span>
+          <span class="op-meta">
+            Overprint / {version.slice(0, version.lastIndexOf("."))}
+          </span>
           <Button tone="quiet" onClick={() => setCommands(true)}>
             Jump to…　⌘ / Ctrl K
           </Button>

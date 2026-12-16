@@ -1,3 +1,4 @@
+import { version } from "../package.json";
 import { createEffect, createSignal, For, Show, type JSX } from "solid-js";
 import { Button, Drawer, Icon } from "../src/solid";
 import { Stamp } from "./art";
@@ -78,7 +79,9 @@ export function Desk(p: {
               )}
             </For>
           </div>
-          <span class="op-meta">Overprint / 0.1</span>
+          <span class="op-meta">
+            Overprint / {version.slice(0, version.lastIndexOf("."))}
+          </span>
         </div>
       </aside>
       <Drawer open={menu()} onClose={() => setMenu(false)} title="Overprint">
