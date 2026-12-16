@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Compact now reduces panel padding, grid gaps, input height, table rows and catalogue spacing. It remembers your choice and preserves example state.
 - The README now points to the address printed by the local preview server.
 
 ## 0.1.0 · Private preview

@@ -40,7 +40,24 @@ function storedTheme() {
   return themes[0];
 }
 const [theme, setTheme] = createSignal<Theme>(storedTheme());
-const [compact, setCompact] = createSignal(false);
+function preference(key: string, fallback: boolean) {
+  let value = fallback;
+  try {
+    const raw = localStorage.getItem("overprint-" + key);
+    if (raw !== null) value = raw === "true";
+  } catch {}
+  const [get, set] = createSignal(value);
+  return [
+    get,
+    (next: boolean) => {
+      set(next);
+      try {
+        localStorage.setItem("overprint-" + key, String(next));
+      } catch {}
+    },
+  ] as const;
+}
+const [compact, setCompact] = preference("compact", false);
 function App() {
   const [page, setPage] = createSignal(location.hash.slice(1) || "showcase");
   const [commands, setCommands] = createSignal(false);

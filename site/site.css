@@ -606,3 +606,33 @@ nav,
     gap: 0;
   }
 }
+
+[data-density="compact"] .manual {
+  padding-top: 22px;
+  gap: 12px;
+}
+[data-density="compact"] .manual h1 {
+  font-size: clamp(32px, 4vw, 52px);
+}
+[data-density="compact"] .example {
+  padding-block: 10px;
+  gap: 12px;
+  font-size: 14px;
+}
+[data-density="compact"] .example h2 {
+  font-size: 21px;
+  margin-block: 2px 4px;
+}
+[data-density="compact"] .example .op-panel {
+  padding: var(--op-gutter);
+}
+[data-density="compact"] .event,
+[data-density="compact"] .track {
+  padding-block: 8px;
+}
+[data-density="compact"] .print-card strong {
+  font-size: 16px;
+}
+.op-check input[role="switch"]::before {
+  transition: transform var(--op-motion-0) ease-out;
+}

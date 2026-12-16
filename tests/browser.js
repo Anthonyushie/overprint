@@ -153,6 +153,34 @@ try {
   await page.goto(url + "#components");
   await button("Add proof · 0").click();
   await button("Add proof · 1").waitFor();
+  const density = page.getByRole("switch", { name: "Compact", exact: true });
+  const metrics = () =>
+    page.evaluate(() => [
+      document.body.scrollHeight,
+      ...[".example", ".op-panel", ".op-input", ".op-table td"].map(
+        (s) => document.querySelector(s).getBoundingClientRect().height,
+      ),
+      parseFloat(getComputedStyle(document.querySelector(".op-stack")).gap),
+    ]);
+  for (const width of [1200, 390]) {
+    await page.setViewportSize({ width, height: 840 });
+    const roomy = await metrics();
+    await density.check();
+    const compact = await metrics();
+    assert.ok(
+      compact.every((n, i) => n < roomy[i]) && compact[0] < roomy[0] * 0.82,
+      JSON.stringify({ roomy, compact }),
+    );
+    await density.uncheck();
+    assert.deepEqual(await metrics(), roomy);
+    await button("Add proof · 1").waitFor();
+  }
+  await density.check();
+  await page.reload();
+  await ready();
+  assert.ok(await density.isChecked());
+  await density.uncheck();
+  await page.setViewportSize({ width: 1200, height: 840 });
   await page.getByRole("tab", { name: "Size" }).focus();
   await page.keyboard.press("ArrowRight");
   assert.equal(
