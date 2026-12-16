@@ -117,6 +117,12 @@ function App() {
     Math.max(0, ["showcase", "records", "workshops"].indexOf(page()));
   const showcase = () =>
     !pages.some((n) => n.slug === page() && n.slug !== "showcase");
+  createEffect(() => {
+    const title = showcase()
+      ? demos[index()]
+      : pages.find((p) => p.slug === page())?.name;
+    document.title = title + " · Overprint";
+  });
   const go = (slug: string) => {
     setCommands(false);
     location.hash = slug;
@@ -329,7 +335,7 @@ function App() {
             <Themes />
           </div>
         </header>
-        <main id="main" tabIndex={-1} class="bound">
+        <main id="main" aria-label={demos[index()]} tabIndex={-1} class="bound">
           <div class="example-bar">
             <button class="jump" onClick={() => setCommands(true)}>
               <Icon name="menu" size={16} />{" "}

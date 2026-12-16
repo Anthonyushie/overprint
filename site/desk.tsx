@@ -45,6 +45,7 @@ export function Desk(p: {
               href={"#" + item.slug}
               aria-current={item.slug === p.page ? "page" : undefined}
               title={item.name}
+              aria-label={collapsed() && !menu() ? item.name : undefined}
               onClick={() => setMenu(false)}
             >
               <Icon name={item.icon} />
@@ -88,6 +89,7 @@ export function Desk(p: {
             <Button
               tone="quiet"
               class="fold"
+              aria-expanded={!collapsed()}
               aria-label={collapsed() ? "Expand sidebar" : "Collapse sidebar"}
               onClick={() => setCollapsed(!collapsed())}
             >
@@ -96,6 +98,8 @@ export function Desk(p: {
             <Button
               tone="quiet"
               class="menu"
+              aria-haspopup="dialog"
+              aria-expanded={menu()}
               aria-label="Open navigation"
               onClick={() => setMenu(true)}
             >
@@ -107,6 +111,7 @@ export function Desk(p: {
           </div>
           <button
             class="launch"
+            aria-haspopup="dialog"
             aria-label="Search… ⌘ K · Open command palette"
             aria-keyshortcuts="Meta+k Control+k"
             onClick={p.launch}
@@ -118,7 +123,7 @@ export function Desk(p: {
           {p.themes}
           <div class="view-options">{p.preferences}</div>
         </header>
-        <main id="main" tabIndex={-1}>
+        <main aria-label={current()} id="main" tabIndex={-1}>
           {p.children}
         </main>
       </div>

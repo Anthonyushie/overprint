@@ -21,8 +21,8 @@ body {
 .skip:focus {
   top: 10px;
 }
-.op main:focus {
-  outline: 0;
+.op main:focus-visible {
+  outline-offset: -3px;
   box-shadow: none;
 }
 .mast {

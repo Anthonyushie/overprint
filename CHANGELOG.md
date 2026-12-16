@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Each page now has a distinct document title and named main landmark. Sidebar controls expose expanded state and keyboard focus stays visible after a skip.
 - The palette describes its keys and announces filtered counts. Inputs keep caller descriptions alongside help and errors. Pagination announces the current page and total.
 - Added LiveRegion for polite screen reader updates and urgent alerts, with a matching visible revision counter.
 - Added the Vue entry point with native slots for Surface and Button plus the four data visualizations. Install Vue 3.5 and Solid 1.9 to use it.
