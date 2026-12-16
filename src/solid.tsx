@@ -1,5 +1,6 @@
 import {
   createEffect,
+  createSignal,
   createUniqueId,
   For,
   Show,
@@ -493,5 +494,134 @@ export function Heatmap(p: Series) {
         </For>
       </div>
     </figure>
+  );
+}
+export function Metric(p: {
+  label: string;
+  value: number | null;
+  unit: string;
+  note?: string;
+}) {
+  return (
+    <dl class="op-metric">
+      <dt>{p.label}</dt>
+      <dd>
+        {p.value === null ? (
+          "No reading"
+        ) : (
+          <>
+            {p.value} <small>{p.unit}</small>
+          </>
+        )}
+      </dd>
+      <Show when={p.note}>
+        <dd class="op-help">{p.note}</dd>
+      </Show>
+    </dl>
+  );
+}
+export function Timeline(p: {
+  label: string;
+  events: { time: string; label: string }[];
+}) {
+  return (
+    <ol class="op-timeline" aria-label={p.label}>
+      <For each={p.events}>
+        {(e) => (
+          <li>
+            <span class="op-meta">{e.time}</span> {e.label}
+          </li>
+        )}
+      </For>
+    </ol>
+  );
+}
+export function Log(p: { label: string; lines: string[] }) {
+  return (
+    <div class="op-stack">
+      <strong>{p.label}</strong>
+      <pre class="op-log" role="log" aria-label={p.label} tabIndex={0}>
+        {p.lines.join("\n")}
+      </pre>
+    </div>
+  );
+}
+export function Breadcrumbs(p: {
+  ancestors: { href: string; label: string }[];
+  current: string;
+}) {
+  return (
+    <nav class="op-row" aria-label="Breadcrumb">
+      <For each={p.ancestors}>
+        {(a) => (
+          <>
+            <a href={a.href}>{a.label}</a>
+            <span aria-hidden="true">/</span>
+          </>
+        )}
+      </For>
+      <span aria-current="page">{p.current}</span>
+    </nav>
+  );
+}
+export function Toast(p: Children & { open: boolean; onDismiss: () => void }) {
+  return (
+    <div role="status" aria-live="polite">
+      <Show when={p.open}>
+        <div class="op-toast op-row">
+          {p.children}
+          <Button onClick={p.onDismiss}>Dismiss</Button>
+        </div>
+      </Show>
+    </div>
+  );
+}
+export function Popover(p: Children & { label: string }) {
+  const id = createUniqueId();
+  return (
+    <>
+      <button class="op-button" type="button" popovertarget={id}>
+        {p.label}
+      </button>
+      <div id={id} class="op-popover" popover="auto">
+        {p.children}
+      </div>
+    </>
+  );
+}
+export function Tooltip(p: { label: string; hint: string }) {
+  const id = createUniqueId();
+  const [visible, setVisible] = createSignal(false);
+  return (
+    <span
+      class="op-tip"
+      onMouseEnter={() => setVisible(true)}
+      onMouseLeave={() => setVisible(false)}
+      onFocusIn={() => setVisible(true)}
+      onFocusOut={() => setVisible(false)}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setVisible(false);
+      }}
+    >
+      <button
+        type="button"
+        aria-describedby={id}
+        class="op-button"
+        onClick={() => setVisible(true)}
+      >
+        {p.label}
+      </button>
+      <span role="tooltip" id={id} hidden={!visible()}>
+        {p.hint}
+      </span>
+    </span>
+  );
+}
+export function Disclosure(p: Children & { label: string }) {
+  return (
+    <details class="op-details">
+      <summary>{p.label}</summary>
+      {p.children}
+    </details>
   );
 }

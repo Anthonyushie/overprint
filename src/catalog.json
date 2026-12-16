@@ -130,5 +130,53 @@
     "group": "Data",
     "usage": "Compare nonnegative counts. Pair every intensity with the actual reading.",
     "example": "<Heatmap label=\"Activity\" unit=\"proofs\" points={[{label:\"A\",value:1},{label:\"B\",value:5},{label:\"C\",value:0},{label:\"D\",value:null}]}/>"
+  },
+  {
+    "name": "Metric",
+    "group": "Data",
+    "usage": "Give every value a unit and a reporting window. Preserve zero.",
+    "example": "<Metric label=\"Sheets used\" value={0} unit=\"sheets\" note=\"Since the last print run\"/>"
+  },
+  {
+    "name": "Timeline",
+    "group": "Data",
+    "usage": "Keep events in a consistent order. Pair times with clear outcomes.",
+    "example": "<Timeline label=\"Press activity\" events={[{time:\"10:00\",label:\"Paper loaded\"},{time:\"10:12\",label:\"Proof ready\"}]}/>"
+  },
+  {
+    "name": "Log",
+    "group": "Data",
+    "usage": "Limit history and provide a plain text record of each action.",
+    "example": "<Log label=\"Print queue\" lines={[\"10:12   Accepted 3 pieces\",\"10:15   Printed 3 of 3\"]}/>"
+  },
+  {
+    "name": "Breadcrumbs",
+    "group": "Navigation",
+    "usage": "Use descriptive parent links. The final item names the current view.",
+    "example": "<Breadcrumbs ancestors={[{label:\"Showcase\",href:\"#showcase\"}]} current=\"Components\"/>"
+  },
+  {
+    "name": "Toast",
+    "group": "Feedback",
+    "usage": "Confirm a reversible action. Let people dismiss the message at their pace.",
+    "example": "<Stack><Button onClick={()=>setOpen(true)}>Mark ready</Button><Toast open={open()} onDismiss={()=>setOpen(false)}>Marked ready.</Toast></Stack>"
+  },
+  {
+    "name": "Popover",
+    "group": "Overlays",
+    "usage": "Keep supplementary details short. Click outside or press Escape to close.",
+    "example": "<Popover label=\"Paper notes\">Cotton sheets need a longer drying time.</Popover>"
+  },
+  {
+    "name": "Tooltip",
+    "group": "Overlays",
+    "usage": "Give extra context on focus or hover. Keep required information visible.",
+    "example": "<Tooltip label=\"What is gsm?\" hint=\"Paper weight in grams per square metre.\"/>"
+  },
+  {
+    "name": "Disclosure",
+    "group": "Controls",
+    "usage": "Reveal supporting context without covering the task.",
+    "example": "<Disclosure label=\"Care instructions\">Store flat and away from direct sunlight.</Disclosure>"
   }
 ]

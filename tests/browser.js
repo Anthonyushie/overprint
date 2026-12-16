@@ -161,6 +161,18 @@ try {
       .getAttribute("aria-selected"),
     "true",
   );
+  await button("Mark ready").click();
+  await button("Dismiss").click();
+  await button("Paper notes").click();
+  await page.locator(".op-popover:popover-open").waitFor();
+  await page.keyboard.press("Escape");
+  await page.locator(".op-popover").waitFor({ state: "hidden" });
+  await button("What is gsm?").focus();
+  await page.getByRole("tooltip").waitFor();
+  await page.keyboard.press("Escape");
+  await page.locator("[role=tooltip]").waitFor({ state: "hidden" });
+  await page.locator(".op-details summary").click();
+  await page.locator(".op-details[open]").waitFor();
   await page.getByLabel("Find a component").fill("switch");
   assert.equal(await page.locator("article").count(), 1);
   await page.getByLabel("Show sold editions").check();
