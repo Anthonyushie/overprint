@@ -41,3 +41,14 @@ test("Night has explicit selection and chart inks, with scoped defaults for cust
   night.selected = night["on-selected"];
   assert.throws(() => compileTokens(doc), /low contrast on-selected/);
 });
+
+test("control and measure scales compile from custom values or legacy palettes", () => {
+  const legacy = structuredClone(tokens);
+  delete legacy.scale.control;
+  delete legacy.scale.measure;
+  assert.equal(compileTokens(legacy), compileTokens());
+  legacy.scale.control = [30, 34, 38, 42, 50];
+  assert.match(compileTokens(legacy), /--op-control-3:42px/);
+  legacy.scale.measure = [100, 100];
+  assert.throws(() => compileTokens(legacy), /Invalid scale measure/);
+});

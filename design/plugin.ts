@@ -48,7 +48,7 @@ async function install() {
       sample.name = family + key + "/" + name;
       sample.x = index * 260;
       sample.y = row * 110;
-      sample.resize(216, row === 2 ? 90 : 44);
+      sample.resize(216, row === 2 ? 90 : tokens.scale.control[3]);
       sample.fills = [paints[["primary", "well", "panel"][row]]];
       sample.cornerRadius = 0;
       const text = figma.createText();
@@ -57,8 +57,9 @@ async function install() {
       text.characters = ["Browse prints", "IN STOCK", "Paper · 240 gsm"][row];
       text.fills = [paints[row === 0 ? "on-primary" : "ink"]];
       sample.appendChild(text);
-      text.x = 14;
-      text.y = 12;
+      text.x = tokens.scale.space[4];
+      text.y =
+        row === 2 ? tokens.scale.space[4] : (sample.height - text.height) / 2;
       samples.push(sample);
     }
   }

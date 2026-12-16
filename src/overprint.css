@@ -16,10 +16,10 @@
   --op-gutter: var(--op-space-5);
   --op-flow: var(--op-space-4);
   --op-grid-gap: var(--op-space-6);
-  --op-field-pad: 9px;
+  --op-field-pad: var(--op-space-2);
   --op-inset: 8px 15px;
   --op-cell: var(--op-space-3);
-  --op-hit: 44px;
+  --op-hit: var(--op-control-3);
 }
 .op {
   --op-sans: Overprint, system-ui, sans-serif;
@@ -33,7 +33,7 @@
 }
 .op [data-density="compact"],
 .op[data-density="compact"] {
-  --op-hit: 32px;
+  --op-hit: var(--op-control-0);
   --op-cell: var(--op-space-1);
   --op-gutter: var(--op-space-2);
   --op-flow: var(--op-space-2);
@@ -116,7 +116,7 @@
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  line-height: 1.2;
+  line-height: var(--op-space-5);
   font-weight: 550;
   font-size: var(--op-type-1);
   padding: var(--op-inset);
@@ -165,12 +165,14 @@
   width: 100%;
   background: var(--op-panel);
   border: 1px solid var(--op-edge);
-  padding: var(--op-field-pad) 12px;
+  padding: var(--op-field-pad) var(--op-space-3);
+  line-height: var(--op-space-5);
+  font-size: var(--op-type-1);
   font-weight: 400;
 }
 @media (pointer: coarse) {
   .op .op-input {
-    font-size: max(1em, 16px);
+    font-size: max(1em, var(--op-type-2));
   }
 }
 .op .op-input::placeholder {

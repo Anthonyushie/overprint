@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added control and measure scales for the web and design samples. Older custom palettes inherit the new sizes.
 - Paper grain is lighter on dark surfaces. The three showcases now draw backgrounds, headings and shadows from the active Night palette.
 - Night now uses a deep plum ground, neutral type, orchid actions and separate teal and violet chart inks.
 - The offline notice leaves the showcase footer and its command button visible at the end of the page.

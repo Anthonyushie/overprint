@@ -30,7 +30,9 @@ export function compileTokens(source = base) {
   const { themes, scale } = source;
   const rules = [];
   for (const [name, steps] of Object.entries(base.scale)) {
-    const values = scale?.[name];
+    // Palettes saved before these two scales use the shipped dimensions.
+    const added = name === "control" || name === "measure";
+    const values = added && scale?.[name] === undefined ? steps : scale?.[name];
     if (
       !Array.isArray(values) ||
       values.length !== steps.length ||
