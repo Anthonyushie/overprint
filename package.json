@@ -24,7 +24,11 @@
       "types": "./dist/library/solid.d.ts",
       "import": "./dist/library/solid.js"
     },
-    "./compiler": "./src/compiler/index.js"
+    "./compiler": "./src/compiler/index.js",
+    "./react": {
+      "types": "./dist/library/react.d.ts",
+      "import": "./dist/library/react.js"
+    }
   },
   "bin": {
     "overprint": "./src/compiler/cli.js",

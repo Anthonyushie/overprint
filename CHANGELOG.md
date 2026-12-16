@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added the React entry point with Surface, Button and four data visualizations. Install React 19 and Solid 1.9 to use it.
 - The design plugin now generates square samples for every palette.
 - Removed pill shapes and rounded panels from the showcase, dashboard and kitchen sink in both densities.
 - Switched controls, badges and overlays to square edges. The radius scale is still available for custom artwork.

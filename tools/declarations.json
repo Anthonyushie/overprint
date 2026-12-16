@@ -6,5 +6,5 @@
     "rootDir": "../src",
     "outDir": "../dist/library"
   },
-  "include": ["../src/solid.tsx", "../src/interop.ts"]
+  "include": ["../src/solid.tsx", "../src/interop.ts", "../src/react.ts"]
 }

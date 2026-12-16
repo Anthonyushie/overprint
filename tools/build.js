@@ -42,7 +42,7 @@ console.log("Built private library");
 
 import { build } from "esbuild";
 await build({
-  entryPoints: ["src/interop.ts"],
+  entryPoints: ["src/interop.ts", "src/react.ts"],
   format: "esm",
   platform: "browser",
   outdir: dir,
