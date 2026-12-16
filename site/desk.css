@@ -4,7 +4,6 @@
   --gap: var(--op-flow);
   --rail-width: 212px;
   --top: 72px;
-  --panel-radius: 10px;
   display: grid;
   grid-template-columns: var(--rail-width) minmax(0, 1fr);
   min-height: 100dvh;
@@ -19,7 +18,6 @@
   --top: 52px;
   --pad: 12px;
   --gap: 9px;
-  --panel-radius: 6px;
 }
 .rail {
   background: var(--op-rail);
@@ -66,7 +64,6 @@
   text-decoration: none;
   font-weight: 500;
   color: var(--op-muted);
-  border-radius: 6px;
   padding: 6px 11px;
   white-space: nowrap;
 }
@@ -84,7 +81,6 @@
   padding: 2px 5px;
   background: var(--op-well);
   margin-left: auto;
-  border-radius: 4px;
 }
 .registration {
   margin-top: auto;
@@ -161,7 +157,6 @@
 }
 .desk .launch kbd {
   border: 1px solid var(--op-rule);
-  border-radius: 4px;
   padding: 0 4px;
   background: var(--op-well);
 }
@@ -228,9 +223,7 @@
 .desk .manual .op-field:has([type="search"]) {
   width: min(100%, 440px);
 }
-.desk .manual .op-panel {
-  border-radius: var(--panel-radius);
-}
+
 .desk .manual .example {
   gap: var(--op-grid-gap);
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
@@ -246,7 +239,6 @@
 }
 .desk .op-button,
 .desk .op-input {
-  border-radius: 6px;
 }
 .desk .op-button[data-tone="primary"] {
   font-weight: 600;
@@ -276,7 +268,6 @@
   padding: 3px;
   gap: 2px;
   border: 1px solid var(--op-rule);
-  border-radius: 7px;
   background: var(--op-well);
 }
 .band button,
@@ -290,7 +281,6 @@
 .band button {
   min-height: 26px;
   padding: 2px 10px;
-  border-radius: 4px;
   color: var(--op-muted);
   font: 500 12px var(--op-mono);
 }
@@ -300,7 +290,6 @@
 .band button[aria-pressed="true"] {
   background: var(--op-panel);
   color: var(--op-ink);
-  box-shadow: 0 1px 3px var(--op-shadow);
 }
 [data-theme="overprint-night"] .band button[aria-pressed="true"] {
   background: var(--op-selected);
@@ -318,7 +307,6 @@
   border: 1px solid var(--op-rule);
   background: var(--op-panel);
   padding: var(--pad);
-  border-radius: var(--panel-radius);
 }
 .op .stat {
   position: relative;
@@ -455,7 +443,6 @@
   min-height: 31px;
   text-align: left;
   padding: 4px;
-  border-radius: 4px;
   gap: 6px;
 }
 .key-list i,
@@ -464,7 +451,6 @@
   display: block;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
   flex: none;
   background: var(--dot);
 }
@@ -542,7 +528,6 @@
 .job-name .print {
   flex: none;
   width: 36px;
-  border-radius: 4px;
 }
 [data-density="compact"] .job-name .print {
   width: 28px;
@@ -565,7 +550,6 @@
   width: fit-content;
   background: color-mix(in srgb, var(--dot) 12%, var(--op-panel));
   padding: 4px 9px;
-  border-radius: 24px;
   font-weight: 500;
   font-size: 12px;
 }

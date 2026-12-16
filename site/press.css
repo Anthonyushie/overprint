@@ -77,7 +77,6 @@
 }
 .press .desk {
   --top: 56px;
-  --panel-radius: 0;
   --field-size: 34px;
 }
 .press[data-density="compact"] .desk {
@@ -113,7 +112,6 @@
   max-width: 360px;
   padding-inline: 0;
   border-bottom: var(--hairline);
-  border-radius: 0;
 }
 .press .desk .launch:hover {
   border-color: var(--op-ink);
@@ -121,7 +119,6 @@
 .press .desk .launch kbd {
   background: transparent;
   border-color: var(--op-edge);
-  border-radius: 2px;
 }
 .press .desk .rail nav {
   padding-inline: 12px;
@@ -133,7 +130,6 @@
 }
 .press .desk nav[aria-label="Workspace"] a {
   min-height: var(--field-size);
-  border-radius: 0;
   font-weight: 450;
   font-size: 14px;
   color: var(--op-ink);
@@ -145,7 +141,6 @@
 .press .desk nav small {
   background: none;
   font-size: 11px;
-  border-radius: 0;
   padding: 0;
 }
 .press .registration {
@@ -155,7 +150,6 @@
 .press .desk .band {
   padding: 0;
   gap: 0;
-  border-radius: 0;
   background: none;
   border: 1px solid var(--op-edge);
 }
@@ -168,7 +162,6 @@
   font: 500 11px var(--op-mono);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  border-radius: 0;
 }
 .press .desk :is(.band, .themes) button {
   min-height: calc(var(--field-size) - 2px);
@@ -190,7 +183,6 @@
 .press .desk .op-button,
 .press .desk .op-input,
 .press .op-commands :is(.op-command-input, [role="option"]) {
-  border-radius: 0;
   min-height: var(--field-size);
 }
 .press .desk .op-button {
@@ -238,7 +230,6 @@
 }
 .press .sheet {
   border: 0;
-  border-radius: 0;
   background: none;
   padding: 0;
 }
@@ -250,7 +241,6 @@
 .press .stat {
   padding: 14px 18px;
   border-right: var(--hairline);
-  border-radius: 0;
   gap: 1px;
   box-shadow: none;
 }
@@ -368,7 +358,6 @@
   gap: 0;
 }
 .press .key-list button {
-  border-radius: 0;
   padding-inline: 0;
   border-top: var(--hairline);
   min-height: var(--field-size);
@@ -378,7 +367,6 @@
 }
 .press .key-list i,
 .press .stage:before {
-  border-radius: 0;
   width: 10px;
   height: 10px;
 }
@@ -431,7 +419,6 @@
 }
 .press .queue .job-name .print {
   width: 29px;
-  border-radius: 0;
 }
 .press .queue .foot {
   padding-inline: 0;

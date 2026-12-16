@@ -84,7 +84,6 @@ nav,
 .themes {
   padding: 3px;
   border: 1px solid var(--op-rule);
-  border-radius: 30px;
   background: var(--op-well);
 }
 .themes button,
@@ -102,7 +101,6 @@ nav,
   font-weight: 500;
   font-size: 13px;
   padding: 8px 12px;
-  border-radius: 20px;
 }
 .themes button[aria-pressed="true"] {
   color: var(--op-paper);
@@ -113,7 +111,6 @@ nav,
   display: inline-block;
   width: 12px;
   height: 12px;
-  border-radius: 50%;
   background: var(--op-lilac);
   border: 1px solid currentColor;
 }
@@ -195,7 +192,6 @@ nav,
   min-height: 50px;
   padding-inline: 22px;
   gap: 22px;
-  border-radius: 30px;
 }
 .op .hero-art {
   display: grid;
@@ -319,11 +315,11 @@ nav,
   box-shadow: 0 12px 26px rgb(0 0 0/0.25);
 }
 .vinyl {
+  border-radius: 50%;
   position: absolute;
   width: 66%;
   right: 5%;
   aspect-ratio: 1;
-  border-radius: 50%;
   background: repeating-radial-gradient(
     #171717,
     #171717 3px,
@@ -692,7 +688,6 @@ nav,
   min-height: var(--op-hit);
   padding: 6px 10px;
   border: 1px solid var(--op-rule);
-  border-radius: 6px;
   background: var(--op-panel);
   color: var(--op-muted);
   font-size: 14px;
