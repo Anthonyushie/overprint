@@ -171,6 +171,40 @@ try {
     "rgb(122, 162, 247)",
   );
 
+  const search = page.getByRole("combobox", { name: "Search commands" });
+  await button("Open command palette").click();
+  await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+  await audit("Command palette");
+  assert.ok(await search.evaluate((n) => n === document.activeElement));
+  await search.fill("xxxyyyzzz");
+  await page.getByText(/No matches/).waitFor();
+  await page.keyboard.press("Escape");
+  assert.ok(
+    await button("Open command palette").evaluate(
+      (n) => n === document.activeElement,
+    ),
+  );
+  await page.keyboard.press("Meta+k");
+  assert.equal(await search.inputValue(), "");
+  await search.fill("theme");
+  await search.press("ArrowDown");
+  assert.equal(
+    await page
+      .getByRole("listbox", { name: "Commands" })
+      .getByRole("option", { selected: true })
+      .innerText()
+      .then((t) => t.split(/\s+/).slice(0, 2).join(" ")),
+    "Use Mono",
+  );
+  await search.press("Enter");
+  assert.equal(
+    await page.locator("html").getAttribute("data-theme"),
+    "overprint-mono",
+  );
+  await button("Night").click();
+  await button("Try palette · 0").click();
+  await search.press("Enter");
+  await button("Try palette · 1").waitFor();
   await button("Add proof · 0").click();
   await button("Add proof · 1").waitFor();
   const density = page.getByRole("switch", { name: "Compact", exact: true });
@@ -221,7 +255,13 @@ try {
   await page.locator("[role=tooltip]").waitFor({ state: "hidden" });
   await page.locator(".op-details summary").click();
   await page.locator(".op-details[open]").waitFor();
-  await page.getByLabel("Find a component").fill("switch");
+  await page.keyboard.press("Control+k");
+  await search.fill("component switch");
+  await search.press("Enter");
+  assert.equal(
+    await page.getByLabel("Find a component").inputValue(),
+    "Switch",
+  );
   assert.equal(await page.locator("article").count(), 1);
   await page.getByLabel("Show sold editions").check();
   assert.equal(

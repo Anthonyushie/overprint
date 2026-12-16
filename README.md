@@ -14,7 +14,7 @@ npm run build
 npm run preview
 ```
 
-Open the URL printed by `npm run preview` while the server is running. Choose **Components** to try all 30 components and inspect their JSX. **Tokens** shows the active colours and scales. **Guide** includes a page that works with JavaScript disabled. Press ⌘K or Ctrl+K to jump between examples. The preview runs only on your machine.
+Open the URL printed by `npm run preview` while the server is running. Choose **Components** to try the components and inspect their JSX. **Tokens** shows the active colours and scales. **Guide** includes a page that works with JavaScript disabled. Press ⌘K or Ctrl+K to search for a component, switch pages, choose a theme or toggle Paper and Compact. The preview runs only on your machine.
 
 | Example | Try this | Phone |
 | --- | --- | --- |

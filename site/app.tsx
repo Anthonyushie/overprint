@@ -22,7 +22,8 @@ import {
   Table,
   Notice,
   Switch,
-  Dialog,
+  CommandPalette,
+  type Command,
   type Theme,
 } from "../src/solid";
 import { Stamp } from "./art";
@@ -59,6 +60,7 @@ function preference(key: string, fallback: boolean) {
 }
 const [compact, setCompact] = preference("compact", false);
 const [paper, setPaper] = preference("paper", true);
+const [query, setQuery] = createSignal("");
 function App() {
   const [page, setPage] = createSignal(location.hash.slice(1) || "showcase");
   const [commands, setCommands] = createSignal(false);
@@ -71,12 +73,58 @@ function App() {
     location.hash = slug;
   };
   function navigate() {
+    setCommands(false);
+    if (location.hash !== "#components") setQuery("");
     setPage(location.hash.slice(1));
     document.querySelector("main")?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
+  const actions = (): Command[] => [
+    ...[...demos, ...names.slice(1)].map((label, i) => ({
+      label,
+      group: i < 3 ? "Examples" : "Library",
+      run: () =>
+        go(
+          ["showcase", "records", "workshops", "components", "tokens", "guide"][
+            i
+          ],
+        ),
+    })),
+    {
+      label: "Toggle compact spacing",
+      group: "View",
+      keywords: "density",
+      run: () => setCompact(!compact()),
+    },
+    {
+      label: "Toggle paper finish",
+      group: "View",
+      keywords: "grain texture",
+      run: () => setPaper(!paper()),
+    },
+    ...themes.map((t) => ({
+      label: "Use " + t.slice(10).replace(/^./, (c) => c.toUpperCase()),
+      group: "Theme",
+      keywords: t === "overprint-night" ? "Tokyo dark" : "",
+      run: () => setTheme(t),
+    })),
+    ...catalog.map((c) => ({
+      label: c.name,
+      group: "Component",
+      keywords: c.group,
+      run: () => {
+        setQuery(c.name);
+        if (page() === "components") document.querySelector("main")?.focus();
+        else go("components");
+        window.scrollTo(0, 0);
+      },
+    })),
+  ];
   function shortcuts(e: KeyboardEvent) {
     if (
+      !e.isComposing &&
+      !e.altKey &&
+      !e.repeat &&
       (e.ctrlKey || e.metaKey) &&
       e.key.toLowerCase() === "k" &&
       !document.querySelector("dialog[open]")
@@ -174,7 +222,7 @@ function App() {
         </Show>
         <Cases fallback={<Editions />}>
           <Match when={page() === "components"}>
-            <Catalogue />
+            <Catalogue launch={() => setCommands(true)} />
           </Match>
           <Match when={page() === "tokens"}>
             <Tokens />
@@ -196,39 +244,15 @@ function App() {
           Jump to…　⌘ / Ctrl K
         </Button>
       </footer>
-      <Dialog
-        title="Jump to"
+      <CommandPalette
         open={commands()}
+        commands={actions()}
         onClose={() => setCommands(false)}
-      >
-        <Stack>
-          <For each={[...demos, ...names.slice(1)]}>
-            {(n, i) => (
-              <Button
-                onClick={() =>
-                  go(
-                    [
-                      "showcase",
-                      "records",
-                      "workshops",
-                      "components",
-                      "tokens",
-                      "guide",
-                    ][i()],
-                  )
-                }
-              >
-                {n}
-              </Button>
-            )}
-          </For>
-        </Stack>
-      </Dialog>
+      />
     </>
   );
 }
-function Catalogue() {
-  const [query, setQuery] = createSignal("");
+function Catalogue(p: { launch: () => void }) {
   const visible = () =>
     catalog
       .map((c, i) => ({ ...c, i }))
@@ -237,12 +261,23 @@ function Catalogue() {
       );
   return (
     <section class="manual">
-      <h1>
-        Components<span class="period">.</span>
-      </h1>
+      <div class="bar">
+        <h1>
+          Components<span class="period">.</span>
+        </h1>
+        <button
+          class="launch"
+          aria-label="Open command palette"
+          aria-keyshortcuts="Meta+k Control+k"
+          onClick={p.launch}
+        >
+          <Icon name="search" /> <kbd>⌘ K</kbd>
+        </button>
+      </div>
       <div class="bar">
         <Input
           label="Find a component"
+          value={query()}
           type="search"
           onInput={(e) => setQuery(e.currentTarget.value)}
         />
@@ -376,7 +411,8 @@ function Guide() {
       <h2>Keyboard</h2>
       <p>
         Use Tab to move, arrows to change tabs, Escape to dismiss a dialog, and
-        Command or Control with K to jump between pages.
+        ⌘K or Ctrl+K to find a component, jump to a page or change the view. Use
+        ↑ and ↓ to choose a command and Enter to run it.
       </p>
     </section>
   );

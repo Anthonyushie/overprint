@@ -32,7 +32,7 @@ Space, type, radius, layout and depth steps use pixels. Motion uses milliseconds
 | Compare quantities | Chart, Heatmap, Table | Plot equally spaced samples. Use a null for missing measurements. Give each point a short label and one shared unit. Heatmap counts are nonnegative. |
 | Browse a collection | Input, Grid, Pagination, Drawer | Label the search field. Preserve filters while inspecting details. Start at page one. |
 | Change settings | Field controls, Switch, Notice | State what will change. Use a switch for immediate effects and checkboxes for selections. Describe the recovery action after a failure. |
-| Show a command | Dialog, Input, Button | Offer a visible trigger alongside any shortcut. Restore focus on Escape. Reserve modal dialogs for decisions. |
+| Show a command | CommandPalette, Dialog, Button | Offer a visible trigger alongside any shortcut. Restore focus on Escape. Reserve modal dialogs for decisions. |
 
 Write dates with a month name and year. Include a zone for times shared across regions. Keep units beside numbers. Avoid ambiguous abbreviations, clipped identifiers and colour-only warnings. Empty results should explain which filter to change. Pending actions must visibly finish, fail or return to an available state.
 

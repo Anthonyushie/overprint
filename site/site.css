@@ -687,3 +687,25 @@ nav,
 .op [data-fade] {
   animation: op-lift var(--op-motion-1) ease-out;
 }
+
+.op .launch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: var(--op-hit);
+  padding: 6px 10px;
+  border: 1px solid var(--op-rule);
+  border-radius: 6px;
+  background: var(--op-panel);
+  color: var(--op-muted);
+  font-size: 14px;
+}
+.op .launch:hover {
+  border-color: var(--op-action);
+  color: var(--op-action);
+}
+.launch kbd {
+  font: 500 12px var(--op-mono);
+  white-space: nowrap;
+}

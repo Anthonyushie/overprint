@@ -535,3 +535,76 @@ body.op[data-finish="paper"]::after {
     display: none;
   }
 }
+
+.op .op-dialog:has(.op-commands) {
+  width: min(94vw, 36rem);
+  padding: var(--op-gutter);
+}
+.op-commands {
+  display: grid;
+  gap: var(--op-cell);
+}
+.op-command-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  background: var(--op-rail);
+  border: 1px solid var(--op-edge);
+  border-radius: var(--op-radius-1);
+}
+.op-command-input:focus-within {
+  border-color: var(--op-action);
+  box-shadow: 0 0 0 1px var(--op-action);
+}
+.op .op-command-input input {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  background: none;
+}
+.op-command-input input::placeholder {
+  color: var(--op-muted);
+}
+.op-commands [role="listbox"] {
+  max-height: min(44dvh, 24rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.op-commands [role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: var(--op-hit);
+  padding: var(--op-inset);
+  font-size: 14px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  border-radius: var(--op-radius-1);
+}
+.op-commands small {
+  font: 12px var(--op-mono);
+  color: var(--op-muted);
+}
+.op-commands [aria-selected="true"] {
+  background: var(--op-selected);
+  color: var(--op-on-selected);
+}
+.op-commands [aria-selected="true"] small {
+  color: inherit;
+}
+.op-commands .op-help {
+  padding-top: var(--op-cell);
+  border-top: 1px solid var(--op-rule);
+  font: 12px var(--op-mono);
+}
+@media (forced-colors: active) {
+  .op-commands [aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

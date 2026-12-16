@@ -1,5 +1,6 @@
 import {
   createEffect,
+  createMemo,
   createSignal,
   createUniqueId,
   For,
@@ -632,5 +633,110 @@ export function Disclosure(p: Children & { label: string }) {
       <summary>{p.label}</summary>
       {p.children}
     </details>
+  );
+}
+
+export type Command = {
+  label: string;
+  group: string;
+  keywords?: string;
+  run: () => void;
+};
+export function CommandPalette(p: {
+  open: boolean;
+  commands: Command[];
+  onClose: () => void;
+}) {
+  const id = createUniqueId();
+  let input!: HTMLInputElement, list!: HTMLDivElement;
+  const [query, setQuery] = createSignal("");
+  const [index, setIndex] = createSignal(0);
+  const matches = createMemo(() => {
+    const terms = query().toLowerCase().trim().split(/\s+/);
+    return p.commands.filter((item) => {
+      const text = [item.label, item.group, item.keywords]
+        .join(" ")
+        .toLowerCase();
+      return terms.every((term) => text.includes(term));
+    });
+  });
+  const active = () => Math.min(index(), matches().length - 1);
+  function reset(value: string) {
+    setIndex(0);
+    setQuery(value);
+    list.scrollTop = 0;
+  }
+  createEffect(() => {
+    if (p.open) {
+      reset("");
+      // Let the native dialog finish moving focus to its first control.
+      queueMicrotask(() => {
+        if (p.open) input.focus();
+      });
+    }
+  });
+  function run(command: Command) {
+    p.onClose();
+    command.run();
+  }
+  function key(e: KeyboardEvent) {
+    if (e.isComposing || !matches().length) return;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      run(matches()[active()]);
+      return;
+    }
+    if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+    e.preventDefault();
+    const n = matches().length;
+    setIndex((active() + (e.key === "ArrowDown" ? 1 : -1) + n) % n);
+    list.children[active()]?.scrollIntoView({ block: "nearest" });
+  }
+  return (
+    <Dialog title="Command palette" open={p.open} onClose={p.onClose}>
+      <div class="op-commands">
+        <div class="op-command-input">
+          <Icon name="search" />
+          <input
+            ref={input}
+            role="combobox"
+            aria-label="Search commands"
+            autocomplete="off"
+            spellcheck={false}
+            aria-controls={id}
+            aria-expanded={p.open}
+            aria-autocomplete="list"
+            aria-activedescendant={
+              active() >= 0 ? id + "-" + active() : undefined
+            }
+            placeholder="Search commands…"
+            value={query()}
+            onInput={(e) => reset(e.currentTarget.value)}
+            onKeyDown={key}
+          />
+        </div>
+        <div ref={list} id={id} role="listbox" aria-label="Commands">
+          <For each={matches()}>
+            {(item, i) => (
+              <div
+                id={id + "-" + i()}
+                role="option"
+                aria-selected={active() === i()}
+                onPointerMove={() => setIndex(i())}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => run(item)}
+              >
+                <span>{item.label}</span>
+                <small>{item.group}</small>
+              </div>
+            )}
+          </For>
+        </div>
+        <Show when={!matches().length}>
+          <p role="status">No matches. Try a shorter search.</p>
+        </Show>
+        <div class="op-help">↑ ↓ Move　 ↵ Run　 Esc Close</div>
+      </div>
+    </Dialog>
   );
 }
