@@ -244,5 +244,11 @@
     "group": "Charts",
     "usage": "Rank counts against a common baseline. A vertical mark compares each value with its previous count. Supply a short history for an inline trend.",
     "example": "<RankedBars label=\"Print orders\" unit=\"jobs\" items={[{label:\"Books\",value:84,previous:73,history:[30,52,44,79,64,84]},{label:\"Editions\",value:106,previous:86,history:[38,47,62,39,90,106]},{label:\"Cards\",value:49,previous:62,history:[12,30,48,76,55,49]}]}/>"
+  },
+  {
+    "name": "RangePlot",
+    "group": "Charts",
+    "usage": "Compare low, median and high readings on a shared axis. The marker stays centred when every value is identical. Reversed ranges produce a message.",
+    "example": "<RangePlot label=\"Response time\" unit=\"ms\" items={[{label:\"Index\",low:25,median:46,high:161},{label:\"Match\",low:114,median:212,high:298},{label:\"Render\",low:238,median:349,high:600}]}/>"
   }
 ]

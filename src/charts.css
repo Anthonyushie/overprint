@@ -124,3 +124,47 @@
     border-color: CanvasText;
   }
 }
+
+.op-range .op-reading {
+  justify-content: end;
+  color: var(--op-muted);
+}
+.op-interval {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--op-space-2);
+  padding-block: var(--op-space-3);
+  font-size: var(--op-type-1);
+  overflow-wrap: anywhere;
+}
+.op-interval > span + span {
+  font: var(--op-type-0) var(--op-mono);
+  color: var(--op-muted);
+}
+.op-interval span b {
+  color: var(--op-ink);
+}
+.op-interval .op-track {
+  width: 100%;
+  background:
+    linear-gradient(90deg, var(--op-rule) 1px, transparent 1px) 0 0/10% 100%,
+    var(--op-well);
+}
+.op-interval .op-track b {
+  background: var(--op-cyan);
+}
+.op-interval .op-track i {
+  border-inline: 2px solid var(--op-panel);
+  width: 9px;
+  background: var(--op-ink);
+  transform: translateX(-50%);
+}
+@media (forced-colors: active) {
+  .op-interval .op-track i {
+    forced-color-adjust: none;
+    background: CanvasText;
+    border-color: Canvas;
+  }
+}

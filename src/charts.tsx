@@ -285,3 +285,76 @@ export function RankedBars(p: {
     </figure>
   );
 }
+export type Interval = {
+  label: string;
+  low: number;
+  median: number;
+  high: number;
+};
+export function RangePlot(p: {
+  label: string;
+  unit: string;
+  items: readonly Interval[];
+}) {
+  const bounds = createMemo(() => {
+    if (!p.items.length) return;
+    let min = Infinity,
+      max = -Infinity;
+    for (const { low, median, high } of p.items) {
+      if (
+        ![low, median, high].every(Number.isFinite) ||
+        low > median ||
+        median > high
+      )
+        return;
+      min = Math.min(min, low);
+      max = Math.max(max, high);
+    }
+    if (!Number.isFinite(max - min)) return;
+    return { min, max };
+  });
+  const position = (v: number) => {
+    const { min, max } = bounds()!;
+    return min === max ? 50 : ((v - min) / (max - min)) * 100;
+  };
+  return (
+    <figure class="op-chart op-range">
+      <figcaption>
+        <strong>{p.label}</strong>
+        <span class="op-meta">{p.unit}</span>
+      </figcaption>
+      <Show
+        when={bounds()}
+        fallback={
+          <p>
+            {p.items.length
+              ? "Check each low, median and high value."
+              : "No ranges yet."}
+          </p>
+        }
+      >
+        <div class="op-reading">Low · Median · High</div>
+        <For each={p.items}>
+          {(item) => (
+            <div class="op-interval">
+              <span>{item.label}</span>
+              <span>
+                {read(item.low)} · <b>{read(item.median)}</b> ·{" "}
+                {read(item.high)}
+              </span>
+              <div class="op-track" aria-hidden="true">
+                <b
+                  style={{
+                    "margin-left": position(item.low) + "%",
+                    width: position(item.high) - position(item.low) + "%",
+                  }}
+                />
+                <i style={{ left: position(item.median) + "%" }} />
+              </div>
+            </div>
+          )}
+        </For>
+      </Show>
+    </figure>
+  );
+}

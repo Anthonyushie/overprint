@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added RangePlot for comparing intervals on a shared axis, including equal and negative readings.
 - Added RankedBars for ordered counts, previous markers and inline trends on a shared scale.
 - Added StackedChart with keyboard, pointer and touch inspection, a series highlighter, count and share scales, and an exact data table.
 ## 0.2.1 · 16 December 2026
