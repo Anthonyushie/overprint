@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- WebKit returns focus to the tapped workspace control when a drawer or palette closes.
 - Choosing the current page in navigation or the command palette returns to the top and focuses the main content.
 - Kept menu and inbox buttons at full mobile size in the Press comparison.
 - Kept the page behind a drawer or dialog in place during touch scrolling.

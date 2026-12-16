@@ -1,3 +1,4 @@
+import { dialogTrigger } from "./dialog-trigger";
 import {
   createEffect,
   createMemo,
@@ -496,7 +497,10 @@ function Queue(p: { studio: Studio; recent: boolean }) {
                       />
                     </td>
                     <td>
-                      <button class="job-name" onClick={() => s.edit(j)}>
+                      <button
+                        class="job-name"
+                        {...dialogTrigger(() => s.edit(j))}
+                      >
                         <Print index={j.id % 15} />
                         <span>
                           {j.title}
@@ -644,7 +648,7 @@ export function Dashboard(p: { studio: Studio; page: string; press: boolean }) {
                 select={(v) => s.setPeriod(parseInt(v))}
               />
             </Show>
-            <Button tone="primary" onClick={() => s.edit()}>
+            <Button tone="primary" {...dialogTrigger(() => s.edit())}>
               <Icon name="plus" />
               New job
             </Button>

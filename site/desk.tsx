@@ -1,3 +1,4 @@
+import { dialogTrigger } from "./dialog-trigger";
 import { version } from "../package.json";
 import { createEffect, createSignal, For, Show, type JSX } from "solid-js";
 import { Button, Drawer, Icon } from "../src/solid";
@@ -116,10 +117,9 @@ export function Desk(p: {
             <Button
               tone="quiet"
               class="menu"
-              aria-haspopup="dialog"
               aria-expanded={menu()}
               aria-label="Open navigation"
-              onClick={() => setMenu(true)}
+              {...dialogTrigger(() => setMenu(true))}
             >
               <Icon name="menu" />
             </Button>
@@ -130,10 +130,9 @@ export function Desk(p: {
           </div>
           <button
             class="launch"
-            aria-haspopup="dialog"
             aria-label="Search… ⌘ K · Open command palette"
             aria-keyshortcuts="Meta+k Control+k"
-            onClick={p.launch}
+            {...dialogTrigger(p.launch)}
           >
             <Icon name="search" size={16} />
             <span>Search…</span> <kbd>⌘ K</kbd>

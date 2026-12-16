@@ -219,3 +219,24 @@ mobile(
     assert.equal(await page.evaluate(() => scrollY), 0);
   },
 );
+
+mobile(
+  "closing a tapped overlay restores its actual opener",
+  async ({ go, page, button }) => {
+    await go("#jobs");
+    for (const opener of [
+      button("Open navigation"),
+      page.locator(".inbox-trigger"),
+      page.locator(".launch"),
+      button("New job"),
+      page.locator(".job-name").first(),
+    ]) {
+      await opener.tap();
+      await button("Close").tap();
+      assert.ok(
+        await opener.evaluate((el) => el === document.activeElement),
+        await opener.innerText(),
+      );
+    }
+  },
+);

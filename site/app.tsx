@@ -1,3 +1,4 @@
+import { dialogTrigger } from "./dialog-trigger";
 import { version } from "../package.json";
 import {
   createMemo,
@@ -371,7 +372,7 @@ function App() {
         </header>
         <main id="main" aria-label={demos[index()]} tabIndex={-1} class="bound">
           <div class="example-bar">
-            <button class="jump" onClick={() => setCommands(true)}>
+            <button class="jump" {...dialogTrigger(() => setCommands(true))}>
               <Icon name="menu" size={16} />{" "}
               <span class="op-meta">Examples</span>
             </button>
@@ -408,7 +409,7 @@ function App() {
           <span class="op-meta">
             Overprint / {version.slice(0, version.lastIndexOf("."))}
           </span>
-          <Button tone="quiet" onClick={() => setCommands(true)}>
+          <Button tone="quiet" {...dialogTrigger(() => setCommands(true))}>
             Jump to…　⌘ / Ctrl K
           </Button>
         </footer>

@@ -1,3 +1,4 @@
+import { dialogTrigger } from "./dialog-trigger";
 import { ConnectionNotice, OfflineSetting } from "./offline";
 import { createSignal, createMemo, Show } from "solid-js";
 import {
@@ -104,8 +105,7 @@ export function InboxButton(p: { inbox: Inbox }) {
       tone="quiet"
       aria-label={"Notifications, " + count() + " unread"}
       title="Notifications and preferences"
-      aria-haspopup="dialog"
-      onClick={() => p.inbox.setOpen(true)}
+      {...dialogTrigger(() => p.inbox.setOpen(true))}
     >
       <Icon name="bell" />
       <Show when={count()}>
