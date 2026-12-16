@@ -505,8 +505,13 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await button("Open navigation").click();
   await page.getByRole("link", { name: "Activity" }).click();
-  await page.getByText(/Received 500/).waitFor();
-  await page.getByText(/Created .*Dot & line/).waitFor();
+  const activity = page.getByRole("main", { name: "Activity" });
+  await activity.getByText(/Received 500/).waitFor();
+  await activity.getByText(/Created .*Dot & line/).waitFor();
+  await page
+    .locator('[role="status"].op-sr-only')
+    .filter({ hasText: /Received 500/ })
+    .waitFor({ state: "attached" });
   await button("Open navigation").click();
   await page.getByRole("link", { name: "Print jobs" }).click();
   await page.getByRole("button", { name: /Dot & line/ }).click();
