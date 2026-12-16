@@ -169,3 +169,35 @@ test("expanding a period restores the native slider to the announced last sample
     }
   }
 });
+test("phone legend keeps all four labels in aligned pairs in both modes", async (t) => {
+  const { p, button } = await room(t);
+  for (const w of [320, 390, 430]) {
+    await p.setViewportSize({ width: w, height: 750 });
+    for (const mode of ["Counts", "Share"]) {
+      await button(mode).tap();
+      const boxes = await p
+        .locator(".op-series button")
+        .evaluateAll((buttons) =>
+          buttons.map((b) => {
+            const { top, left } = b.getBoundingClientRect();
+            return {
+              top,
+              left,
+              right: b.querySelector("b").getBoundingClientRect().right,
+              fit: b.scrollWidth <= b.clientWidth + 1,
+            };
+          }),
+        );
+      const [a, b, c, d] = boxes;
+      assert.equal(boxes.length, 4);
+      assert.ok(boxes.every((x) => x.fit));
+      assert.equal(a.top, b.top);
+      assert.equal(c.top, d.top);
+      assert.ok(c.top > a.top);
+      assert.equal(a.left, c.left);
+      assert.equal(b.left, d.left);
+      assert.equal(a.right, c.right);
+      assert.equal(b.right, d.right);
+    }
+  }
+});

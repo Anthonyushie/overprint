@@ -4,6 +4,10 @@ import { stacks, type StackSample } from "./composition.js";
 import { Table, Sparkline } from "./solid.js";
 export type { StackSample };
 
+const percent = new Intl.NumberFormat("en-US", {
+  style: "percent",
+  maximumFractionDigits: 1,
+});
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
 const read = (value: number | null) =>
   value === null ? "Missing" : number.format(value);
@@ -42,7 +46,7 @@ export function StackedChart(p: {
     const n = row.values[i];
     return share()
       ? row.total && n !== null
-        ? number.format((n / row.total) * 100) + "%"
+        ? percent.format(n / row.total)
         : "—"
       : read(n);
   };
