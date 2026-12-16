@@ -1,0 +1,64 @@
+.op-composition,
+.op-series button,
+.op-composition .op-reading {
+  overflow-wrap: anywhere;
+}
+.op-composition .op-reading {
+  color: var(--op-ink);
+}
+.op-series {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--op-space-3);
+  margin-block: 0 var(--op-space-4);
+  border-block: 1px solid var(--op-rule);
+}
+.op .op-series button {
+  display: flex;
+  gap: var(--op-space-2);
+  align-items: center;
+  min-height: var(--op-hit);
+  min-width: 0;
+  background: none;
+  border: none;
+  padding: var(--op-space-1);
+  font-size: var(--op-type-1);
+  text-align: left;
+}
+.op-series button i {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border: 1px solid var(--op-edge);
+}
+.op-series button b {
+  font: 500 var(--op-type-0) var(--op-mono);
+  color: var(--op-muted);
+}
+.op-series [aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--op-action);
+}
+.op-series button:hover {
+  text-decoration: underline;
+}
+.op-composition rect {
+  transition: opacity var(--op-motion-0);
+}
+.op-composition svg {
+  overflow: visible;
+}
+.op-composition .op-ticks span {
+  min-width: 0;
+}
+@media (forced-colors: active) {
+  .op-composition svg rect {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+  .op-composition svg line {
+    stroke: Highlight;
+  }
+  .op-series [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

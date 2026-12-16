@@ -232,5 +232,11 @@
     "group": "Feedback",
     "usage": "Show recent notices with explicit unread state. Mark them read or clear them. Keep the history in the host application.",
     "example": "<Stack><Button onClick={()=>{setEnabled(false);setCount(count()+1)}}>Send sample notice</Button><NotificationList items={count()?[{id:count(),label:\"Proof \"+count()+\" is ready\",time:\"Just now\",read:enabled()}]:[]} onRead={()=>setEnabled(true)} onClear={()=>setCount(0)}/></Stack>"
+  },
+  {
+    "name": "StackedChart",
+    "group": "Charts",
+    "usage": "Compare ordered parts of a total. Hover, drag or use the arrow keys to inspect a sample. Select a legend entry to highlight it. A missing part leaves a gap. The table keeps every measured value.",
+    "example": "<Stack><Button aria-pressed={enabled()} onClick={()=>setEnabled(!enabled())}>Show shares</Button><StackedChart label=\"Edition mix\" unit=\"sheets\" mode={enabled()?\"share\":\"count\"} series={[\"Posters\",\"Books\",\"Cards\"]} points={[[12,8,2],[9,7,4],[14,9,7],[16,6,6],[8,10,4],[14,null,2],[9,12,4],[8,16,6],[11,14,2],[9,8,4],[13,7,4],[18,6,5]].map((values,i)=>({label:\"Jun \"+(i+1),values}))}/></Stack>"
   }
 ]

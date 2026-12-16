@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added StackedChart with keyboard, pointer and touch inspection, a series highlighter, count and share scales, and an exact data table.
 ## 0.2.1 · 16 December 2026
 
 - Kept disabled control labels legible against their surface, with a dotted boundary and a distinct pending state.

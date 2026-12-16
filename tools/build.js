@@ -27,7 +27,9 @@ await writeFile(
     "\n" +
     (await read("src/graph.css")) +
     "\n" +
-    (await read("src/telemetry.css")),
+    (await read("src/telemetry.css")) +
+    "\n" +
+    (await read("src/charts.css")),
 );
 await writeFile(
   dir + "solid.js",

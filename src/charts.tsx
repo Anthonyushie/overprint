@@ -1,0 +1,220 @@
+import { createMemo, createSignal, For, Show } from "solid-js";
+import { stacks, type StackSample } from "./composition.js";
+import { Table } from "./solid.js";
+export type { StackSample };
+
+const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
+const read = (value: number | null) =>
+  value === null ? "Missing" : number.format(value);
+const inks = ["blue", "orange", "green", "lilac", "yellow"];
+const colour = (i: number) => "var(--op-" + inks[i % inks.length] + ")";
+
+export function StackedChart(p: {
+  label: string;
+  unit: string;
+  series: readonly string[];
+  points: readonly StackSample[];
+  mode?: "count" | "share";
+  value?: number;
+  onChange?: (index: number) => void;
+}) {
+  const share = () => p.mode === "share";
+  const data = createMemo(() => stacks(p.series, p.points, share()));
+  const rows = () => data()?.rows ?? [];
+  const last = () => rows().length - 1;
+  const [cursor, move] = createSignal<number>();
+  const [solo, highlight] = createSignal<string>();
+  const index = () =>
+    Math.max(0, Math.min(last(), Math.round(p.value ?? cursor() ?? last())));
+  function pick(i: number) {
+    if (i === index()) return;
+    move(i);
+    p.onChange?.(i);
+  }
+  const active = () => rows()[index()];
+  const step = () => 100 / Math.max(1, rows().length);
+  const scale = () => (share() ? "100%" : read(data()?.max ?? 0));
+  const emphasis = createMemo(() => p.series.indexOf(solo() ?? ""));
+  const amount = (i: number) => {
+    const row = active();
+    if (!row) return "";
+    const n = row.values[i];
+    return share()
+      ? row.total && n !== null
+        ? number.format((n / row.total) * 100) + "%"
+        : "—"
+      : read(n);
+  };
+  const description = () =>
+    active()
+      ? [
+          active().label,
+          read(active().total) + " " + p.unit,
+          ...p.series.map((s, i) => s + " " + amount(i)),
+        ].join(", ")
+      : "";
+  return (
+    <figure class="op-chart op-composition">
+      <figcaption>
+        <strong>{p.label}</strong>
+        <Show when={active()}>
+          {(row) => (
+            <span class="op-reading">
+              {row().label} · {read(row().total)} {p.unit}
+            </span>
+          )}
+        </Show>
+      </figcaption>
+      <Show
+        when={data() && rows().length}
+        fallback={
+          <p>
+            {data()
+              ? "No samples yet."
+              : "Check series names, counts and missing values."}
+          </p>
+        }
+      >
+        <div class="op-series" role="group" aria-label={p.label + " series"}>
+          <For each={p.series}>
+            {(name, i) => (
+              <button
+                type="button"
+                aria-pressed={solo() === name}
+                aria-label={"Highlight " + name}
+                onClick={() => highlight(solo() === name ? undefined : name)}
+              >
+                <i aria-hidden="true" style={{ background: colour(i()) }} />
+                {name} <b>{amount(i())}</b>
+              </button>
+            )}
+          </For>
+        </div>
+        <div class="op-plot">
+          <div class="op-scale" aria-hidden="true">
+            <span>{scale()}</span>
+            <span>0</span>
+          </div>
+          <div class="op-graph">
+            <svg aria-hidden="true" width="100%">
+              <For each={[0, 25, 50, 75, 100]}>
+                {(y) => (
+                  <line
+                    x1="0"
+                    x2="100%"
+                    y1={y + "%"}
+                    y2={y + "%"}
+                    stroke="var(--op-edge)"
+                    stroke-dasharray={y === 100 ? undefined : "2 4"}
+                  />
+                )}
+              </For>
+              <For each={rows()}>
+                {(r, i) => {
+                  const x = () => step() * (i() + 0.09) + "%";
+                  const w = () => step() * 0.82 + "%";
+                  return (
+                    <g>
+                      <Show when={i() === index()}>
+                        <rect
+                          x={i() * step() + "%"}
+                          width={step() + "%"}
+                          height="100%"
+                          fill="var(--op-highlight)"
+                        />
+                      </Show>
+                      <Show when={r.total === null}>
+                        <line
+                          x1={x()}
+                          y1="92%"
+                          x2={(i() + 0.91) * step() + "%"}
+                          y2="84%"
+                          stroke="var(--op-muted)"
+                        />
+                      </Show>
+                      <For each={r.segments}>
+                        {(s, j) => (
+                          <Show when={s.height > 0}>
+                            <rect
+                              x={x()}
+                              width={w()}
+                              y={(1 - s.bottom - s.height) * 100 + "%"}
+                              height={s.height * 100 + "%"}
+                              fill={colour(j())}
+                              stroke="var(--op-panel)"
+                              stroke-width=".8"
+                              opacity={
+                                emphasis() >= 0 && emphasis() !== j() ? 0.24 : 1
+                              }
+                            />
+                          </Show>
+                        )}
+                      </For>
+                    </g>
+                  );
+                }}
+              </For>
+              <line
+                x1={(index() + 0.5) * step() + "%"}
+                x2={(index() + 0.5) * step() + "%"}
+                y1="0"
+                y2="100%"
+                stroke="var(--op-ink)"
+                stroke-width="1.5"
+                stroke-dasharray="3 3"
+              />
+            </svg>
+            <Show when={last() > 0}>
+              <input
+                type="range"
+                min="0"
+                max={last()}
+                value={index()}
+                aria-label={p.label + " sample"}
+                aria-valuetext={description()}
+                onInput={(e) => pick(e.currentTarget.valueAsNumber)}
+                onPointerMove={(e) => {
+                  if (e.pointerType !== "mouse" || e.buttons) return;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  pick(
+                    Math.max(
+                      0,
+                      Math.min(
+                        last(),
+                        Math.floor(
+                          ((e.clientX - rect.left) / rect.width) *
+                            rows().length,
+                        ),
+                      ),
+                    ),
+                  );
+                }}
+              />
+            </Show>
+            <div class="op-ticks" aria-hidden="true">
+              <span>{rows()[0]?.label}</span>
+              <Show when={last() > 4}>
+                <span>{rows()[Math.floor(last() / 2)]?.label}</span>
+              </Show>
+              <Show when={last() > 0}>
+                <span>{rows()[last()]?.label}</span>
+              </Show>
+            </div>
+          </div>
+        </div>
+        <details>
+          <summary>Data table · {p.unit}</summary>
+          <Table
+            caption={p.label}
+            columns={["Sample", ...p.series, "Total"]}
+            rows={rows().map((r) => [
+              r.label,
+              ...r.values.map(read),
+              read(r.total),
+            ])}
+          />
+        </details>
+      </Show>
+    </figure>
+  );
+}
