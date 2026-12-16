@@ -1,0 +1,31 @@
+import { mkdir, copyFile, readFile, writeFile, chmod } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { compileSolid, compileTokens } from "../src/compiler/index.js";
+const dir = "dist/library/";
+await mkdir(dir, { recursive: true });
+const read = (p) => readFile(p, "utf8");
+for (const name of ["geist", "geist-mono"]) {
+  const base = "node_modules/@fontsource-variable/" + name + "/";
+  await copyFile(
+    base + "files/" + name + "-latin-wght-normal.woff2",
+    dir + name + ".woff2",
+  );
+  await copyFile(base + "LICENSE", dir + name + "-OFL.txt");
+}
+for (const name of ["tokens.json", "catalog.json", "mcp.js"])
+  await copyFile("src/" + name, dir + name);
+await chmod(dir + "mcp.js", 0o755);
+await writeFile(
+  dir + "overprint.css",
+  compileTokens() + (await read("src/overprint.css")),
+);
+await writeFile(
+  dir + "solid.js",
+  compileSolid(await read("src/solid.tsx"), "solid.tsx"),
+);
+execFileSync(
+  process.execPath,
+  ["node_modules/typescript/bin/tsc", "--project", "tools/declarations.json"],
+  { stdio: "inherit" },
+);
+console.log("Built private library");
