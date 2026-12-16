@@ -407,3 +407,51 @@ mobile(
     skip: engine !== chromium && "Offline reload uses Chromium service workers",
   },
 );
+
+mobile(
+  "themes, back and forward navigation survive rotation and a scrolled drawer",
+  async ({ go, page, button }) => {
+    await go("#jobs");
+    for (const [width, height, theme] of [
+      [320, 568, "Night"],
+      [360, 740, "Mono"],
+      [375, 667, "Pop"],
+      [390, 844, "Night"],
+      [412, 915, "Mono"],
+      [430, 932, "Pop"],
+      [844, 390, "Night"],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await button(theme).tap();
+      assert.equal(
+        await page.locator("html").getAttribute("data-theme"),
+        "overprint-" + theme.toLowerCase(),
+      );
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        width,
+      );
+    }
+    await page.evaluate(() => scrollTo(0, 400));
+    await button("Open navigation").tap();
+    await page.locator('dialog[open] a[href="#guide"]').tap();
+    await page.locator('main[aria-label="Guide"]:focus').waitFor();
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    assert.equal(await page.locator("dialog[open]").count(), 0);
+    await page.goBack();
+    await page.locator('main[aria-label="Print jobs"]').waitFor();
+    await page.goForward();
+    await page.locator('main[aria-label="Guide"]').waitFor();
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.evaluate(() =>
+      scrollTo(0, document.documentElement.scrollHeight),
+    );
+    await button("Open navigation").tap();
+    await page.locator('dialog[open] a[href="#lab"]').tap();
+    await page.locator(".lab").waitFor();
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    await page.reload();
+    await page.locator(".lab").waitFor();
+    assert.equal(await button("Night").getAttribute("aria-pressed"), "true");
+  },
+);
