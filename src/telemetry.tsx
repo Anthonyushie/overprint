@@ -70,15 +70,8 @@ export function TraceWaterfall(p: {
                 class="op-span"
                 data-state={state()}
                 aria-pressed={selected().id === s.id}
-                aria-label={
-                  s.label +
-                  ", " +
-                  state() +
-                  ", " +
-                  number(s.duration) +
-                  " ms, starts at " +
-                  number(s.start) +
-                  " ms"
+                aria-description={
+                  state() + ", starts at " + number(s.start) + " ms"
                 }
                 onClick={() => {
                   setChoice(s.id);

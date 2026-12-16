@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kept graph nodes and timeline rows discoverable by their visible names and timings in voice control.
 - Reduced the strongest EvalMatrix tint to keep high scores legible on dark panels.
 - Added EvalMatrix to compare scores and select a case and criterion with the keyboard or pointer.
 - Added ContextMeter for token budgets with exact per-section values and a visible over-limit state.

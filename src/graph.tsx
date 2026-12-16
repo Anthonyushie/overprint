@@ -212,9 +212,9 @@ export function NetworkGraph(p: {
                         "animation-delay": Math.min(i() * 32, 260) + "ms",
                       }}
                       title={item().label}
-                      aria-label={[item().label, item().state, item().detail]
-                        .filter(Boolean)
-                        .join(" · ")}
+                      aria-description={
+                        item().detail ? (item().state ?? "idle") : undefined
+                      }
                       onPointerEnter={() => setHover(id)}
                       onPointerLeave={() => setHover()}
                       onClick={() => select(id)}
