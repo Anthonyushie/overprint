@@ -191,7 +191,7 @@ try {
       .locator('.op-button[data-tone="primary"]')
       .first()
       .evaluate((el) => getComputedStyle(el).backgroundColor),
-    "rgb(122, 162, 247)",
+    "rgb(223, 187, 251)",
   );
 
   const search = page.getByRole("combobox", { name: "Search commands" });
