@@ -86,5 +86,5 @@ await build({
   outfile: "dist/app.js",
   minify: true,
 });
-for (const path of ["index.html", "native.html", "site.css"])
+for (const path of ["index.html", "native.html", "site.css", "desk.css"])
   await copyFile("site/" + path, "dist/" + path);

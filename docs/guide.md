@@ -50,4 +50,6 @@ The [skill](../skills/overprint/SKILL.md) is opt-in. Use the installed `overprin
 
 ## Migration
 
+Existing Chart calls still accept `label`, `unit` and `points`. Values now appear in an expandable table. Replace selectors that depend on the old ordered list. The chart adds a keyboard stop for inspecting a sample with the arrow keys. If your app already binds ⌘K or Ctrl+K, connect that handler to one controlled CommandPalette. The component registers no global shortcut.
+
 For a new consumer, start with one representative page. Load the native stylesheet and scope it under one root. Map local text, surfaces and interactive states to roles. Replace controls one at a time, keeping their event handlers, labels and focus behavior. Compare each theme, keyboard flow and narrow view before removing obsolete CSS. Keep application data, names and integrations inside the consumer.

@@ -103,6 +103,10 @@ try {
         "components",
         "tokens",
         "guide",
+        "admin",
+        "jobs",
+        "stock",
+        "activity",
       ].entries()) {
         await page.goto(url + "#" + slug);
         await ready();
@@ -112,7 +116,10 @@ try {
         const label = [width, theme, slug].join(" ");
         if (overflow > 1) errors.add(label + " overflow " + overflow);
         await audit(label);
-        const sample = i === j ? (width === 390 ? "mobile-" : "") + slug : null;
+        const sample =
+          i === j || (theme === "Night" && slug === "admin")
+            ? (width === 390 ? "mobile-" : "") + slug
+            : null;
         if (sample || theme === "Mono")
           await snapshot(sample, theme === "Mono");
       }
@@ -172,7 +179,7 @@ try {
   );
 
   const search = page.getByRole("combobox", { name: "Search commands" });
-  await button("Open command palette").click();
+  await button("Search… ⌘ K · Open command palette").click();
   await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
   await audit("Command palette");
   assert.ok(await search.evaluate((n) => n === document.activeElement));
@@ -180,7 +187,7 @@ try {
   await page.getByText(/No matches/).waitFor();
   await page.keyboard.press("Escape");
   assert.ok(
-    await button("Open command palette").evaluate(
+    await button("Search… ⌘ K · Open command palette").evaluate(
       (n) => n === document.activeElement,
     ),
   );
@@ -285,6 +292,94 @@ try {
       .evaluate((n) => getComputedStyle(n).transitionDuration),
     "0s",
   );
+
+  await page.goto(url + "?theme=night#admin");
+  await page.locator(".metrics").waitFor();
+  assert.equal(
+    await page.locator("html").getAttribute("data-theme"),
+    "overprint-night",
+  );
+  await button("Collapse sidebar").click();
+  await button("Expand sidebar").click();
+  const count = async (i) =>
+    Number(
+      (await page.locator(".stat strong").nth(i).innerText()).replaceAll(
+        ",",
+        "",
+      ),
+    );
+
+  const before = await page.locator(".queue tbody tr").first().boundingBox();
+  await density.check();
+  assert.ok(
+    (await page.locator(".queue tbody tr").first().boundingBox()).height <
+      before.height,
+  );
+  await density.uncheck();
+  const sheets = await count(0);
+  const n = await count(1);
+  await button("7D").click();
+  assert.ok((await count(0)) < sheets);
+  await page.locator(".stat").nth(1).click();
+  await button("Bars").click();
+  assert.equal(await page.locator(".op-column").count(), 7);
+  await button("30D").click();
+  assert.equal(await page.locator(".op-column").count(), 30);
+  await button("14D").click();
+  await button("Line").click();
+  const chart = page.locator(".op-graph");
+  await chart.hover({ position: { x: 1, y: 20 } });
+  assert.match(await page.locator(".op-reading").innerText(), /30 May/);
+  const job = page.getByRole("dialog");
+  await page.keyboard.press("Meta+k");
+  await page.getByRole("combobox", { name: "Search commands" }).fill("new job");
+  await page.keyboard.press("Enter");
+  await job.getByLabel("Job title").fill("Dot & line");
+  await job.getByLabel("Sheets").fill("315");
+  await button("Create job").click();
+  assert.equal(await count(0), sheets + 315);
+  assert.equal(await count(1), n + 1);
+  await page.getByRole("button", { name: /Dot & line/ }).click();
+  await job.getByLabel("Status").selectOption("Printing");
+  await button("Save changes").click();
+  await page.getByLabel("Search jobs").fill("Dot & line");
+  assert.equal(await page.locator(".queue tbody tr").count(), 1);
+  assert.equal(await page.locator(".stage").innerText(), "Printing");
+  await page.getByLabel("Select page").check();
+  await page.getByLabel("Move selected jobs to").selectOption("Complete");
+  await button("Apply").click();
+  assert.equal(await page.locator(".stage").innerText(), "Complete");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    button("Export matching jobs as CSV").click(),
+  ]);
+  const csv = await readFile(await download.path(), "utf8");
+  assert.equal(csv.split("\r\n").length, 2);
+  assert.match(csv, /Dot & line.*315.*Complete/);
+  await page.getByLabel("Search jobs").fill("never matches");
+  await button("Clear filters").click();
+  await page.locator(".key-list button").first().click();
+  assert.ok(
+    (await page.locator(".stage").allInnerTexts()).every((s) => s === "Queued"),
+  );
+  await page.getByLabel("Filter by status").selectOption("");
+  await button("Next").click();
+  await button("Previous").click();
+  await button("Sheets").click();
+  await page.getByRole("link", { name: "Paper stock" }).click();
+  await button("Receive 500 sheets").first().click();
+  await page.getByText("2140 / 2500", { exact: true }).waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await button("Open navigation").click();
+  await page.getByRole("link", { name: "Activity" }).click();
+  await page.getByText(/Received 500/).waitFor();
+  await page.getByText(/Created .*Dot & line/).waitFor();
+  await button("Open navigation").click();
+  await page.getByRole("link", { name: "Print jobs" }).click();
+  await page.getByRole("button", { name: /Dot & line/ }).click();
+  await page.keyboard.press("Escape");
+  await page.getByRole("dialog").waitFor({ state: "hidden" });
+
   await page.goto(url + "native.html");
   await page.getByLabel("Add a sleeve").check();
   assert.equal(await page.locator("script").count(), 0);
@@ -292,7 +387,7 @@ try {
   await audit("native");
   assert.deepEqual([...errors], []);
   console.log(
-    "36 views, native page, snapshots, scope, navigation, audio, focus and state passed",
+    "60 views, native page, snapshots, scope, navigation, audio, focus and state passed",
   );
 } finally {
   await browser?.close();

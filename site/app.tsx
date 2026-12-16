@@ -30,17 +30,49 @@ import { Stamp } from "./art";
 import { Editions } from "./editions";
 import { Listening } from "./listening";
 import { Workshop } from "./workshop";
-const names = ["Showcase", "Components", "Tokens", "Guide"];
+import { Desk, pages } from "./desk";
+import { createStudio } from "./studio";
+import { Dashboard } from "./dashboard";
+const names = ["Showcase", "Admin", "Components", "Tokens", "Guide"];
+function Themes() {
+  return (
+    <div class="themes" role="group" aria-label="Theme">
+      <For each={themes}>
+        {(t) => (
+          <button
+            data-id={t}
+            aria-pressed={theme() === t}
+            onClick={() => setTheme(t)}
+          >
+            <i />
+            {t.slice(10).replace(/^./, (x) => x.toUpperCase())}
+          </button>
+        )}
+      </For>
+    </div>
+  );
+}
 const demos = ["Paper Studies", "Side B", "Open Studio"];
 const themes = Object.keys(tokens.themes) as Theme[];
 function storedTheme() {
+  const requested = ("overprint-" +
+    new URLSearchParams(location.search).get("theme")) as Theme;
+  if (themes.includes(requested)) return requested;
   try {
     const t = localStorage.getItem("overprint") as Theme;
     if (themes.includes(t)) return t;
   } catch {}
   return themes[0];
 }
-const [theme, setTheme] = createSignal<Theme>(storedTheme());
+const [theme, changeTheme] = createSignal<Theme>(storedTheme());
+function setTheme(t: Theme) {
+  const url = new URL(location.href);
+  if (url.searchParams.has("theme")) {
+    url.searchParams.delete("theme");
+    history.replaceState(null, "", url);
+  }
+  changeTheme(t);
+}
 function preference(key: string, fallback: boolean) {
   let value = fallback;
   try {
@@ -62,34 +94,40 @@ const [compact, setCompact] = preference("compact", false);
 const [paper, setPaper] = preference("paper", true);
 const [query, setQuery] = createSignal("");
 function App() {
+  const studio = createStudio();
   const [page, setPage] = createSignal(location.hash.slice(1) || "showcase");
   const [commands, setCommands] = createSignal(false);
   const index = () =>
     Math.max(0, ["showcase", "records", "workshops"].indexOf(page()));
   const showcase = () =>
-    !names.slice(1).some((n) => n.toLowerCase() === page());
+    !pages.some((n) => n.slug === page() && n.slug !== "showcase");
   const go = (slug: string) => {
     setCommands(false);
     location.hash = slug;
   };
   function navigate() {
     setCommands(false);
+    studio.setEditing(undefined);
     if (location.hash !== "#components") setQuery("");
     setPage(location.hash.slice(1));
     document.querySelector("main")?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
   const actions = (): Command[] => [
-    ...[...demos, ...names.slice(1)].map((label, i) => ({
-      label,
-      group: i < 3 ? "Examples" : "Library",
-      run: () =>
-        go(
-          ["showcase", "records", "workshops", "components", "tokens", "guide"][
-            i
-          ],
-        ),
+    ...pages.slice(0, -1).map(({ slug, name }, i) => ({
+      label: name,
+      keywords: slug,
+      group: i < 4 ? "Workspace" : "Library",
+      run: () => go(slug),
     })),
+    ...demos.map((label, i) => ({
+      label,
+      group: "Examples",
+      run: () => go(["showcase", "records", "workshops"][i]),
+    })),
+    ...(["jobs", "admin"].includes(page())
+      ? [{ label: "New job", group: "Actions", run: () => studio.edit() }]
+      : []),
     {
       label: "Toggle compact spacing",
       group: "View",
@@ -161,46 +199,67 @@ function App() {
       >
         Skip to content
       </a>
-      <header class="mast">
-        <div class="bound head">
-          <a href="#showcase" class="logo">
-            <Stamp />
-            Overprint
-          </a>
-          <nav aria-label="Docs">
-            <For each={names}>
-              {(n) => (
-                <a
-                  aria-current={
-                    (n === "Showcase" ? showcase() : page() === n.toLowerCase())
-                      ? "page"
-                      : undefined
-                  }
-                  href={"#" + n.toLowerCase()}
-                >
-                  {n}
-                </a>
-              )}
-            </For>
-          </nav>
-          <div class="themes" role="group" aria-label="Theme">
-            <For each={themes}>
-              {(t) => (
-                <button
-                  data-id={t}
-                  aria-pressed={theme() === t}
-                  onClick={() => setTheme(t)}
-                >
-                  <i />
-                  {t.slice(10).replace(/^./, (x) => x.toUpperCase())}
-                </button>
-              )}
-            </For>
+      <Show when={!showcase()}>
+        <Desk
+          page={page()}
+          studio={studio}
+          launch={() => setCommands(true)}
+          themes={<Themes />}
+          preferences={
+            <div class="op-row">
+              <Switch label="Paper" checked={paper()} onChange={setPaper} />
+              <Switch
+                label="Compact"
+                checked={compact()}
+                onChange={setCompact}
+              />
+            </div>
+          }
+        >
+          <Cases fallback={<Dashboard studio={studio} page={page()} />}>
+            <Match when={page() === "components"}>
+              <Catalogue />
+            </Match>
+            <Match when={page() === "tokens"}>
+              <Tokens />
+            </Match>
+            <Match when={page() === "guide"}>
+              <Guide />
+            </Match>
+          </Cases>
+        </Desk>
+      </Show>
+      <Show when={showcase()}>
+        <header class="mast">
+          <div class="bound head">
+            <a href="#showcase" class="logo">
+              <Stamp />
+              Overprint
+            </a>
+            <nav aria-label="Docs">
+              <For each={names}>
+                {(n) => (
+                  <a
+                    aria-current={
+                      (
+                        n === "Showcase"
+                          ? showcase()
+                          : page() === n.toLowerCase()
+                      )
+                        ? "page"
+                        : undefined
+                    }
+                    href={"#" + n.toLowerCase()}
+                  >
+                    {n}
+                  </a>
+                )}
+              </For>
+            </nav>
+            <Themes />
           </div>
-        </div>
-      </header>
-      <main id="main" tabIndex={-1} class="bound">
-        <Show when={showcase()}>
+        </header>
+        <main id="main" tabIndex={-1} class="bound">
           <div class="example-bar">
             <button class="jump" onClick={() => setCommands(true)}>
               <Icon name="menu" size={16} />{" "}
@@ -219,31 +278,22 @@ function App() {
               </For>
             </nav>
           </div>
-        </Show>
-        <Cases fallback={<Editions />}>
-          <Match when={page() === "components"}>
-            <Catalogue launch={() => setCommands(true)} />
-          </Match>
-          <Match when={page() === "tokens"}>
-            <Tokens />
-          </Match>
-          <Match when={page() === "guide"}>
-            <Guide />
-          </Match>
-          <Match when={page() === "records"}>
-            <Listening />
-          </Match>
-          <Match when={page() === "workshops"}>
-            <Workshop />
-          </Match>
-        </Cases>
-      </main>
-      <footer class="bound bar">
-        <span class="op-meta">Overprint / 0.1</span>
-        <Button tone="quiet" onClick={() => setCommands(true)}>
-          Jump to…　⌘ / Ctrl K
-        </Button>
-      </footer>
+          <Cases fallback={<Editions />}>
+            <Match when={page() === "records"}>
+              <Listening />
+            </Match>
+            <Match when={page() === "workshops"}>
+              <Workshop />
+            </Match>
+          </Cases>
+        </main>
+        <footer class="bound bar">
+          <span class="op-meta">Overprint / 0.1</span>
+          <Button tone="quiet" onClick={() => setCommands(true)}>
+            Jump to…　⌘ / Ctrl K
+          </Button>
+        </footer>
+      </Show>
       <CommandPalette
         open={commands()}
         commands={actions()}
@@ -252,7 +302,7 @@ function App() {
     </>
   );
 }
-function Catalogue(p: { launch: () => void }) {
+function Catalogue() {
   const visible = () =>
     catalog
       .map((c, i) => ({ ...c, i }))
@@ -261,18 +311,16 @@ function Catalogue(p: { launch: () => void }) {
       );
   return (
     <section class="manual">
-      <div class="bar">
-        <h1>
-          Components<span class="period">.</span>
-        </h1>
-        <button
-          class="launch"
-          aria-label="Open command palette"
-          aria-keyshortcuts="Meta+k Control+k"
-          onClick={p.launch}
-        >
-          <Icon name="search" /> <kbd>⌘ K</kbd>
-        </button>
+      <div class="bar page-title">
+        <div>
+          <div class="op-meta">Design system / {catalog.length} examples</div>
+          <h1>
+            Components<span class="period">.</span>
+          </h1>
+        </div>
+        <a class="op-button" href="#admin">
+          Studio overview <Icon name="arrow" />
+        </a>
       </div>
       <div class="bar">
         <Input
@@ -281,13 +329,9 @@ function Catalogue(p: { launch: () => void }) {
           type="search"
           onInput={(e) => setQuery(e.currentTarget.value)}
         />
-        <div class="op-row">
-          <Switch label="Paper" checked={paper()} onChange={setPaper} />
-          <Switch label="Compact" checked={compact()} onChange={setCompact} />
-        </div>
       </div>
       <p class="op-help">
-        Live Solid examples. Open Source to see the JSX and its local state.
+        Open Source under any example to inspect its JSX and local state.
       </p>
       <For
         each={visible()}
@@ -404,9 +448,10 @@ function Guide() {
       </p>
       <h2>Compose a view</h2>
       <p>
-        Use the print drawer to inspect a record without losing the collection.
-        Use the programme for selection, the player for a time-bound action and
-        the catalogue for compact spacing.
+        Open <a href="#admin">the print studio</a> to create a job, compare
+        periods and inspect the queue. Use the print drawer to inspect a record
+        without losing the collection. Use the programme for selection, the
+        player for a time-bound action and the catalogue for compact spacing.
       </p>
       <h2>Keyboard</h2>
       <p>

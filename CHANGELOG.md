@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a responsive studio admin example and shared workspace navigation. Compare periods, edit sample print jobs, export filtered rows and record deliveries.
 - Added a sparkline and interactive line and bar charts with a comparison series, keyboard inspection, missing values and a data table.
 - Added CommandPalette with keyboard navigation, filtering, action groups and focus return. Open it with ⌘K or Ctrl+K in the preview.
 - Added a paper finish with deterministic grain, reduced-motion transitions and Tokyo Night treatments for surfaces, selections and actions.

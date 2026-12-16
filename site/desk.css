@@ -1,0 +1,871 @@
+.desk {
+  --rim: clamp(18px, 3.1vw, 52px);
+  --pad: var(--op-gutter);
+  --gap: var(--op-flow);
+  --rail-width: 212px;
+  --top: 72px;
+  --panel-radius: 10px;
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  min-height: 100dvh;
+  font-size: 14px;
+  transition: grid-template-columns var(--op-motion-1);
+}
+.desk[data-fold="true"] {
+  --rail-width: 68px;
+}
+[data-density="compact"] .desk {
+  --rim: 16px;
+  --top: 52px;
+  --pad: 12px;
+  --gap: 9px;
+  --panel-radius: 6px;
+}
+.rail {
+  background: var(--op-rail);
+  border-right: 1px solid var(--op-rule);
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px;
+}
+.desk .logo {
+  height: var(--top);
+  flex-shrink: 0;
+  gap: 8px;
+  color: var(--op-ink);
+  font-size: 23px;
+  letter-spacing: -0.05em;
+  font-weight: 660;
+  text-decoration: none;
+  padding: 0 9px;
+}
+.desk .logo svg {
+  width: 27px;
+  flex-shrink: 0;
+  color: var(--op-cyan);
+}
+.desk nav[aria-label="Workspace"] {
+  display: grid;
+  gap: 4px;
+}
+.desk nav[aria-label="Workspace"] .op-meta {
+  font-size: 11px;
+  color: var(--op-muted);
+  margin: 28px 10px 6px;
+  letter-spacing: 0.1em;
+}
+.desk nav[aria-label="Workspace"] a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: var(--op-hit);
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--op-muted);
+  border-radius: 6px;
+  padding: 6px 11px;
+  white-space: nowrap;
+}
+.desk nav[aria-label="Workspace"] a:hover {
+  background: var(--op-well);
+  color: var(--op-ink);
+}
+.desk nav[aria-label="Workspace"] a[aria-current] {
+  background: var(--op-highlight);
+  color: var(--op-action);
+  font-weight: 610;
+}
+.desk nav small {
+  font: 11px var(--op-mono);
+  padding: 2px 5px;
+  background: var(--op-well);
+  margin-left: auto;
+  border-radius: 4px;
+}
+.registration {
+  margin-top: auto;
+  padding: 32px 12px 24px;
+  color: var(--op-muted);
+}
+.registration div {
+  display: flex;
+  margin-bottom: 8px;
+}
+.registration i {
+  width: 19px;
+  height: 10px;
+}
+.desk[data-fold="true"] .rail {
+  padding-inline: 10px;
+}
+.desk[data-fold="true"] .rail :is(span, small, .registration) {
+  display: none;
+}
+.desk[data-fold="true"] .rail a {
+  justify-content: center;
+}
+.desk[data-fold="true"] .rail a:nth-of-type(5) {
+  margin-top: 22px;
+}
+.workspace {
+  min-width: 0;
+}
+.tools,
+.crumb,
+.view-options {
+  display: flex;
+  align-items: center;
+}
+.tools {
+  gap: clamp(12px, 1.7vw, 30px);
+  padding: 8px var(--rim);
+  background: var(--op-rail);
+  min-height: var(--top);
+  border-bottom: 1px solid var(--op-rule);
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+.crumb {
+  gap: 10px;
+  color: var(--op-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.crumb strong {
+  font-weight: 520;
+  color: var(--op-ink);
+}
+.desk .crumb .op-button {
+  padding: 4px;
+  width: 30px;
+}
+.desk .crumb .menu {
+  display: none;
+}
+.desk .launch {
+  min-height: 34px;
+  margin-left: auto;
+  min-width: 150px;
+  flex: 1;
+  max-width: 300px;
+  background: var(--op-paper);
+  font-size: 13px;
+}
+.desk .launch span {
+  margin-right: auto;
+}
+.desk .launch kbd {
+  border: 1px solid var(--op-rule);
+  border-radius: 4px;
+  padding: 0 4px;
+  background: var(--op-well);
+}
+.desk .themes button {
+  font-size: 12px;
+  padding: 5px 9px;
+}
+.desk .themes i {
+  width: 10px;
+  height: 10px;
+}
+.view-options .op-check {
+  font-size: 13px;
+  gap: 6px;
+}
+.desk main {
+  max-width: 1600px;
+  margin: auto;
+  padding: calc(var(--pad) + 8px) var(--rim) 72px;
+  display: grid;
+  grid-template-columns: 100%;
+  gap: var(--gap);
+}
+.desk
+  main
+  :is(section, article, input, summary, button, select, a, [tabindex]) {
+  scroll-margin-top: calc(var(--top) + 15px);
+}
+.desk .manual {
+  padding: 0;
+  gap: var(--gap);
+}
+.desk h1,
+.desk .manual h1 {
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 590;
+  line-height: 1.06;
+}
+[data-density="compact"] .desk h1 {
+  font-size: 30px;
+}
+.desk h2,
+.desk .bar h2 {
+  font-size: 18px;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.desk .bar {
+  margin: 0;
+}
+.desk .page-title {
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+.page-title .op-meta {
+  margin-bottom: 7px;
+  font-size: 11px;
+  color: var(--op-action);
+}
+.desk .manual .example h2 {
+  font-size: clamp(20px, 2vw, 29px);
+  overflow-wrap: anywhere;
+}
+.desk .manual .op-field:has([type="search"]) {
+  width: min(100%, 440px);
+}
+.desk .manual .op-panel {
+  border-radius: var(--panel-radius);
+}
+.desk .manual .example {
+  gap: var(--op-grid-gap);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+}
+.desk .manual .example > .op-stack {
+  grid-template-columns: 100%;
+}
+.desk .op-dialog h2 {
+  font-size: 22px;
+}
+.desk .op-dialog .op-row {
+  flex-wrap: wrap;
+}
+.desk .op-button,
+.desk .op-input {
+  border-radius: 6px;
+}
+.desk .op-button[data-tone="primary"] {
+  font-weight: 600;
+}
+.desk .op-field:has(.op-input) .op-help:empty {
+  display: none;
+}
+.op .skip:focus {
+  z-index: 8;
+}
+
+.period-select,
+.band,
+.key-list button,
+.filters,
+.batch,
+.job-name,
+.job-print,
+.stage,
+.chart-key,
+.chart-key span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.band {
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--op-rule);
+  border-radius: 7px;
+  background: var(--op-well);
+}
+.band button,
+.key-list button,
+.queue th button,
+.queue .job-name {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.band button {
+  min-height: 26px;
+  padding: 2px 10px;
+  border-radius: 4px;
+  color: var(--op-muted);
+  font: 500 12px var(--op-mono);
+}
+.band button:hover {
+  color: var(--op-action);
+}
+.band button[aria-pressed="true"] {
+  background: var(--op-panel);
+  color: var(--op-ink);
+  box-shadow: 0 1px 3px var(--op-shadow);
+}
+[data-theme="overprint-night"] .band button[aria-pressed="true"] {
+  background: var(--op-selected);
+  color: var(--op-on-selected);
+}
+.metrics,
+.visuals,
+.inventory {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.sheet {
+  min-width: 0;
+  border: 1px solid var(--op-rule);
+  background: var(--op-panel);
+  padding: var(--pad);
+  border-radius: var(--panel-radius);
+}
+.op .stat {
+  position: relative;
+  text-align: left;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  transition:
+    background var(--op-motion-0),
+    border-color var(--op-motion-0),
+    transform var(--op-motion-0);
+}
+
+.stat:hover {
+  transform: translateY(-2px);
+  border-color: var(--op-edge);
+}
+.stat[aria-pressed="true"] {
+  background: var(--op-highlight);
+  border-color: var(--op-action);
+  box-shadow: inset 0 0 0 1px var(--op-action);
+}
+.stat > span {
+  color: var(--op-muted);
+  font-weight: 500;
+}
+.stat strong {
+  font-size: clamp(24px, 2.4vw, 40px);
+  font-weight: 590;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+.stat small {
+  font-size: 12px;
+  color: var(--op-good);
+  font-weight: 550;
+}
+.stat small[data-down="true"] {
+  color: var(--op-danger);
+}
+.stat small span {
+  color: var(--op-muted);
+  font-weight: 400;
+}
+.stat .op-spark {
+  position: absolute;
+  right: var(--pad);
+  top: 39%;
+  width: 32%;
+  color: var(--series);
+}
+.visuals {
+  grid-template-columns: minmax(0, 2.1fr) minmax(265px, 1fr);
+  align-items: stretch;
+}
+.chart-key {
+  gap: 16px;
+  color: var(--op-muted);
+  font-size: 12px;
+  flex-wrap: wrap;
+  margin: var(--gap) 0 4px;
+}
+.chart-key span::before {
+  content: "";
+  width: 20px;
+  border-top: 3px solid var(--op-cyan);
+}
+.chart-key span + span::before {
+  border-top: 2px dashed var(--op-violet);
+}
+.chart-panel .op-chart figcaption strong {
+  display: none;
+}
+.chart-panel .op-chart figcaption {
+  margin-block: 8px;
+}
+.chart-panel .op-chart summary {
+  width: fit-content;
+  min-height: 26px;
+}
+.chart-panel .op-plot {
+  --plot-height: clamp(154px, 13vw, 214px);
+}
+[data-density="compact"] .chart-panel .op-plot {
+  --plot-height: 140px;
+}
+.breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.donut {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  width: clamp(128px, 13vw, 190px);
+  position: relative;
+}
+.donut svg {
+  width: 100%;
+  display: block;
+  animation: op-lift 0.45s ease;
+}
+.donut circle {
+  transition:
+    stroke-width var(--op-motion-0),
+    stroke-dashoffset var(--op-motion-1),
+    stroke-dasharray var(--op-motion-1);
+}
+.donut > div {
+  position: absolute;
+  text-align: center;
+  display: grid;
+  color: var(--op-muted);
+  font-size: 12px;
+}
+.donut strong {
+  color: var(--op-ink);
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+[data-density="compact"] .donut {
+  width: 114px;
+}
+.key-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+  row-gap: 4px;
+}
+.key-list button {
+  font-size: 13px;
+  min-height: 31px;
+  text-align: left;
+  padding: 4px;
+  border-radius: 4px;
+  gap: 6px;
+}
+.key-list i,
+.stage::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--dot);
+}
+.key-list b {
+  margin-left: auto;
+  font: 500 13px var(--op-mono);
+}
+.key-list button:hover,
+.key-list button[aria-pressed="true"],
+.queue tr[data-picked="true"] {
+  background: var(--op-highlight);
+  color: var(--op-action);
+}
+
+.queue {
+  padding: 0;
+  scroll-margin-top: calc(var(--top) + 12px);
+}
+.queue .bar,
+.batch {
+  padding: var(--gap) var(--pad);
+  flex-wrap: wrap;
+}
+.filters,
+.batch {
+  flex-wrap: wrap;
+}
+.batch {
+  background: var(--op-highlight);
+}
+.queue :is(.op-button, .op-input) {
+  width: auto;
+  min-height: 34px;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.queue input[type="search"] {
+  min-width: 0;
+  width: clamp(120px, 15vw, 260px);
+}
+.queue .op-table {
+  font-size: 13px;
+}
+.queue .op-table th {
+  border-top: 1px solid var(--op-rule);
+  background: var(--op-paper);
+  font-size: 12px;
+}
+.queue th button {
+  min-height: 24px;
+}
+.queue .op-table :is(th, td) {
+  white-space: nowrap;
+}
+.queue .op-table :is(th, td):first-child {
+  width: 42px;
+  padding-left: var(--pad);
+  padding-right: 2px;
+}
+.queue input[type="checkbox"] {
+  margin: 0;
+  vertical-align: middle;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.queue .job-name {
+  font-weight: 570;
+  gap: 12px;
+  text-align: left;
+  white-space: normal;
+  min-width: 148px;
+  overflow-wrap: anywhere;
+}
+.job-name .print {
+  flex: none;
+  width: 36px;
+  border-radius: 4px;
+}
+[data-density="compact"] .job-name .print {
+  width: 28px;
+}
+.job-name small {
+  display: block;
+  color: var(--op-muted);
+  font: 11px var(--op-mono);
+}
+.queue button:hover:not(.op-button) {
+  color: var(--op-action);
+}
+.job-print .print {
+  width: 88px;
+}
+.job-print {
+  gap: 16px;
+}
+.stage {
+  width: fit-content;
+  background: color-mix(in srgb, var(--dot) 12%, var(--op-panel));
+  padding: 4px 9px;
+  border-radius: 24px;
+  font-weight: 500;
+  font-size: 12px;
+}
+.stage::before {
+  width: 7px;
+  height: 7px;
+}
+.queue .foot {
+  color: var(--op-muted);
+  font-size: 12px;
+}
+.empty {
+  padding: var(--pad);
+}
+.inventory {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.desk .op-timeline {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 961px) and (max-width: 1240px) {
+  .desk {
+    --rim: 22px;
+    --pad: 15px;
+    --gap: 12px;
+  }
+  .crumb span,
+  .desk .themes i {
+    display: none;
+  }
+  .key-list button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .stat .op-spark {
+    width: 25%;
+    right: 10px;
+  }
+}
+@media (max-width: 1080px) {
+  .tools {
+    gap: 10px;
+  }
+  .desk .launch {
+    min-width: max-content;
+    flex: none;
+    white-space: nowrap;
+  }
+  .desk .launch span,
+  .crumb span {
+    display: none;
+  }
+  .desk .themes i {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .desk,
+  .desk[data-fold="true"] {
+    --rail-width: 0px;
+    --top: 64px;
+    grid-template-columns: minmax(0, 1fr);
+    --pad: 14px;
+    --gap: 12px;
+  }
+  .desk .rail,
+  .desk .crumb .fold {
+    display: none;
+  }
+  .desk .crumb .menu {
+    display: inline-flex;
+  }
+  .desk .manual .example {
+    grid-template-columns: 100%;
+  }
+  .stat .op-spark {
+    width: 26%;
+    right: 8px;
+  }
+  .desk .bar {
+    flex-wrap: wrap;
+  }
+  .key-list button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 780px) {
+  .desk .tools {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 6px 10px;
+    padding-block: 6px;
+    min-height: 0;
+  }
+  .desk .tools .launch span {
+    display: none;
+  }
+  .desk .tools .launch {
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: start;
+    margin: 0;
+    padding: 4px 8px;
+    min-height: 32px;
+  }
+  .desk .themes,
+  .desk .view-options {
+    grid-column: 2/4;
+    justify-self: end;
+  }
+  .desk .themes button {
+    padding: 5px 8px;
+  }
+  .view-options .op-check {
+    min-height: 32px;
+    font-size: 12px;
+  }
+  .desk,
+  .desk[data-fold="true"] {
+    --top: 100px;
+    --rim: 15px;
+  }
+  [data-density="compact"] .desk {
+    --top: 96px;
+    --rim: 10px;
+  }
+  .metrics,
+  .inventory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .visuals {
+    grid-template-columns: 100%;
+  }
+  .desk main {
+    padding-top: 20px;
+  }
+  .desk .page-title h1 {
+    font-size: clamp(24px, 5vw, 32px);
+  }
+  .page-title .op-meta {
+    font-size: 10px;
+  }
+  .desk .page-title .op-button {
+    font-size: 13px;
+    min-height: 36px;
+    padding: 7px 10px;
+  }
+  .breakdown {
+    display: grid;
+    grid-template-columns: minmax(116px, 1fr) minmax(130px, 1.5fr);
+    gap: 8px;
+  }
+  .breakdown h2 {
+    grid-column: 1/-1;
+  }
+  .key-list {
+    grid-template-columns: 1fr;
+  }
+  .stat .op-spark {
+    width: 29%;
+  }
+  .desk .stat small {
+    font-size: 11px;
+  }
+  .filters {
+    width: 100%;
+    gap: 5px;
+  }
+  .queue .filters input[type="search"] {
+    flex: 1;
+    min-width: 100px;
+  }
+  .queue .filters :is(.op-button, .op-input) {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .desk .bar.foot {
+    gap: 6px;
+  }
+  .desk .period-select {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .queue .foot .op-row {
+    gap: 6px;
+  }
+  .op-ticks {
+    font-size: 10px;
+  }
+  .op-reading {
+    font-size: 11px;
+  }
+}
+@media (max-width: 510px) {
+  .desk {
+    --pad: 12px;
+    --gap: 10px;
+  }
+  .desk .inventory {
+    grid-template-columns: 1fr;
+  }
+  .desk .crumb {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .desk .visuals .bar h2 {
+    font-size: 16px;
+  }
+  .desk .stat strong {
+    font-size: 23px;
+  }
+  .desk .stat > span {
+    font-size: 13px;
+  }
+  .desk .stat .op-spark {
+    width: 27%;
+  }
+  .band button {
+    padding: 3px 7px;
+  }
+
+  .desk .manual .page-title .op-button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .desk .crumb strong,
+  .desk .stat small span,
+  .desk .launch svg {
+    display: none;
+  }
+  .desk .themes button {
+    padding: 5px 6px;
+  }
+  .desk .donut {
+    width: 106px;
+  }
+  .desk .stat .op-spark {
+    position: static;
+    width: 75px;
+  }
+  .desk .metrics {
+    gap: 6px;
+  }
+  .desk .op-plot {
+    gap: 4px;
+  }
+}
+
+.desk .period-select {
+  margin-left: auto;
+  gap: 12px;
+}
+.desk .chart-panel .bar {
+  gap: 8px;
+}
+.desk .chart-key {
+  margin-top: 10px;
+}
+.desk .key-list button {
+  white-space: nowrap;
+}
+.desk .manual .example > .op-stack > .op-panel {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1081px) and (max-width: 1200px) {
+  .desk .launch {
+    max-width: 200px;
+    min-width: 110px;
+  }
+}
+@media (max-width: 1160px) {
+  .desk .key-list {
+    column-gap: 6px;
+  }
+}
+@media (min-width: 781px) and (max-width: 999px) {
+  .desk .crumb strong {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .desk .crumb .op-button {
+    min-height: 32px;
+  }
+  .desk .page-title {
+    gap: 8px;
+  }
+  .desk .view-options .op-row {
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 365px) {
+  .desk .period-select {
+    gap: 4px;
+  }
+  .desk .page-title .op-button {
+    padding: 6px;
+  }
+  .desk .op-ticks {
+    font-size: 9px;
+  }
+}

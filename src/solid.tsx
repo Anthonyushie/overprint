@@ -44,6 +44,16 @@ export function Panel(p: Children) {
   return <div class="op-panel">{p.children}</div>;
 }
 const paths = {
+  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  printer: "M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 10h1",
+  pulse: "M2 12h5l3-9 4 18 3-9h5",
+  layers: "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+  blocks:
+    "M3 4h7v7H3zM14 7l4-4 4 4-4 4zM3 15h7v6H3zM21 18a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z",
+  swatches:
+    "M3 3h7v15a3.5 3.5 0 0 1-7 0zM10 11l7-7 4 4-11 11M6 21h15v-6h-6M6 18h1",
+  book: "M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15",
+  sidebar: "M2 4h20v16H2zM9 4v16",
   arrow: "M4 12h16m-7-7 7 7-7 7",
   up: "M5 19 19 5M6 5h13v13",
   close: "M5 5l14 14M19 5 5 19",

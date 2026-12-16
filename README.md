@@ -2,7 +2,7 @@
 
 A private design system for people who need to scan a lot of information and still enjoy looking at it. Geist carries the headlines. Geist Mono keeps labels and numbers aligned. One palette can change a whole page or just a single panel.
 
-[![Paper Studies, an original gallery of geometric prints](docs/previews/showcase.png)](docs/previews/showcase.png)
+[![Studio overview in Night](docs/previews/admin.png)](docs/previews/admin.png)
 
 ## Try it locally
 
@@ -14,13 +14,16 @@ npm run build
 npm run preview
 ```
 
-Open the URL printed by `npm run preview` while the server is running. Choose **Components** to try the components and inspect their JSX. **Tokens** shows the active colours and scales. **Guide** includes a page that works with JavaScript disabled. Press ⌘K or Ctrl+K to search for a component, switch pages, choose a theme or toggle Paper and Compact. The preview runs only on your machine.
+Open the URL printed by `npm run preview` while the server is running. Choose **Admin** to open the sample print studio. Choose **Components** to try the components and inspect their JSX. **Tokens** shows the active colours and scales. **Guide** includes a page that works with JavaScript disabled. Press ⌘K or Ctrl+K to search for a component, switch pages, choose a theme or toggle Paper and Compact. The preview runs only on your machine.
 
 | Example | Try this | Phone |
 | --- | --- | --- |
+| [Print studio](docs/previews/admin.png) | Select a metric, compare periods, create a job and update the queue. | [Night](docs/previews/mobile-admin.png) |
 | [Paper Studies](docs/previews/showcase.png) | Inspect a print, save it and filter the collection. | [Pop](docs/previews/mobile-showcase.png) |
 | [Side B](docs/previews/records.png) | Pick a track and play a four-second synthesised preview. | [Mono](docs/previews/mobile-records.png) |
 | [Open Studio](docs/previews/workshops.png) | Filter workshops and add a session to your day. | [Night](docs/previews/mobile-workshops.png) |
+
+Open `?theme=night#admin` on the preview to start in Tokyo Night. Click a status under the ring to filter recent jobs. Pick a title to edit it or select rows to change their status together. CSV exports include every matching row. Paper stock tracks sample deliveries independently of the print queue. Jobs, deliveries and activity reset on reload. The browser remembers theme, finish and density.
 
 [![Side B, the monochrome listening room](docs/previews/records.png)](docs/previews/records.png)
 [![Open Studio, a workshop programme at night](docs/previews/workshops.png)](docs/previews/workshops.png)
