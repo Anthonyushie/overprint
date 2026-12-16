@@ -370,3 +370,40 @@ mobile(
   },
   { skip: engine !== chromium && "Touch swipes use Chromium's input protocol" },
 );
+
+mobile(
+  "offline status leaves the showcase command button visible after a cached reload",
+  async ({ go, page, button }) => {
+    await go("?theme=night#jobs");
+    await page.locator(".inbox-trigger").tap();
+    await page.getByRole("switch", { name: "Keep available offline" }).tap();
+    await page.getByText(/Ready offline/).waitFor();
+    await page.context().setOffline(true);
+    await page.reload();
+    const banner = page.getByText(/Offline · Sample data/);
+    await banner.waitFor();
+    assert.equal(
+      await page.locator("html").getAttribute("data-theme"),
+      "overprint-night",
+    );
+    await button("Open navigation").tap();
+    await page.locator('dialog[open] a[href="#showcase"]').tap();
+    const jump = page.locator("footer button");
+    await jump.waitFor();
+    await page.evaluate(() =>
+      scrollTo(0, document.documentElement.scrollHeight),
+    );
+    const box = await jump.boundingBox(),
+      notice = await banner.boundingBox();
+    assert.ok(box.y + box.height <= notice.y);
+    assert.ok(notice.y + notice.height <= 568);
+    await jump.tap();
+    await page.getByRole("combobox", { name: "Search commands" }).waitFor();
+    await button("Close").tap();
+    await page.context().setOffline(false);
+    await banner.waitFor({ state: "hidden" });
+  },
+  {
+    skip: engine !== chromium && "Offline reload uses Chromium service workers",
+  },
+);

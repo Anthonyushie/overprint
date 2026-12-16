@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The offline notice leaves the showcase footer and its command button visible at the end of the page.
 - Made the run selector and graph controls easier to tap at both densities.
 - Short landscape screens keep the command field and close button visible while scrolling results.
 - Saved prints and workshop schedules return focus to the button that opened them on touch devices.
