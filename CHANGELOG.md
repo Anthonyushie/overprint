@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The build generates an offline worker for the preview HTML, scripts, styles and local fonts. It handles only the listed files and keeps navigation preferences out of cache keys.
 - Switch and Checkbox now restore the controlled value when a host rejects or defers a change.
 - Desktop alerts are opt-in per tab and omit job details. The inbox remains available if browser permission or delivery fails.
 - The workspace bell and command palette open a session inbox for job changes and stock deliveries. Clearing it preserves the activity log.

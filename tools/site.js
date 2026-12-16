@@ -1,5 +1,6 @@
 import { solidFiles } from "./solid.js";
-import { copyFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { copyFile, readFile, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 import { compileSolid } from "../src/compiler/index.js";
 import rows from "../src/catalog.json" with { type: "json" };
@@ -37,12 +38,33 @@ await build({
   outfile: "dist/app.js",
   minify: true,
 });
-for (const path of [
+const pages = [
   "index.html",
   "native.html",
   "site.css",
   "desk.css",
   "press.css",
   "lab.css",
-])
-  await copyFile("site/" + path, "dist/" + path);
+];
+for (const path of pages) await copyFile("site/" + path, "dist/" + path);
+const assets = [
+  ...pages,
+  "app.js",
+  "library/overprint.css",
+  "library/geist.woff2",
+  "library/geist-mono.woff2",
+];
+const worker = await readFile("site/offline-worker.js", "utf8");
+const hash = createHash("sha256").update(worker);
+for (const path of assets)
+  hash.update(path).update(await readFile("dist/" + path));
+const revision = hash.digest("hex").slice(0, 20);
+await writeFile(
+  "dist/offline-worker.js",
+  "const ASSETS=" +
+    JSON.stringify(assets) +
+    ", REVISION=" +
+    JSON.stringify(revision) +
+    ";\n" +
+    worker,
+);
