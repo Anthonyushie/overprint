@@ -1,3 +1,4 @@
+import { chromium } from "playwright";
 import test from "node:test";
 import assert from "node:assert/strict";
 import tokens from "../src/tokens.json" with { type: "json" };
@@ -37,6 +38,93 @@ test("all themes retain readable action, selection and focus pairs", () => {
     for (const surface of ["paper", "panel", "rail", "well", "highlight"]) {
       assert.ok(contrast(c[surface], c.action) >= 4.5);
       assert.ok(contrast(c[surface], c.edge) >= 3);
+    }
+  }
+});
+
+function hex(rgb) {
+  assert.match(rgb, /^rgb\(/);
+  return (
+    "#" +
+    rgb
+      .match(/\d+/g)
+      .map((n) => Number(n).toString(16).padStart(2, "0"))
+      .join("")
+  );
+}
+
+test("rendered control text, keyboard focus and selection survive state changes", async (t) => {
+  const browser = await chromium.launch({ channel: "chromium" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  await page.setContent(`<main class="op" tabindex="-1">
+  <button class="op-button" data-tone="primary">Create</button>
+  <button class="op-button" aria-pressed="true">Grid</button>
+  <button class="op-tab" aria-selected="true" role="tab">Report</button>
+  <input class="op-input" aria-invalid="true" value="Invalid">
+  <button class="op-button" disabled aria-busy="true">Saving</button>
+  <button class="op-button" disabled>Next</button>
+  <input class="op-input" disabled value="Locked">
+  <button class="op-tab" role="tab" aria-selected="true" disabled>Current</button>
+  </main>`);
+  await page.addStyleTag({ path: "dist/library/overprint.css" });
+  const controls = page.locator("main > *");
+  async function check(control, label) {
+    const s = await control.evaluate((el) => {
+      const css = getComputedStyle(el);
+      const selection = getComputedStyle(el, "::selection");
+      return {
+        fg: css.color,
+        bg: css.backgroundColor,
+        opacity: css.opacity,
+        outline: css.outlineColor,
+        width: css.outlineWidth,
+        edge: css.borderColor,
+        text: selection.color,
+        fill: selection.backgroundColor,
+      };
+    });
+    assert.equal(s.opacity, "1", label);
+    assert.ok(contrast(hex(s.fg), hex(s.bg)) >= 4.5, label);
+    assert.ok(
+      contrast(hex(s.text), hex(s.fill)) >= 4.5,
+      label + " text selection",
+    );
+    return s;
+  }
+  for (const [theme, { colors }] of Object.entries(tokens.themes)) {
+    await page.mouse.move(0, 0);
+    await page.locator("main").evaluate((e, key) => {
+      e.dataset.theme = key;
+      e.focus();
+    }, theme);
+    for (const control of await controls.all()) {
+      const label =
+        theme + " " + (await control.evaluate((e) => e.value || e.textContent));
+      const s = await check(control, label);
+      if (
+        await control.evaluate((e) =>
+          e.matches('[aria-pressed="true"],[aria-selected="true"]'),
+        )
+      )
+        assert.equal(hex(s.bg), colors.selected);
+      if (await control.getAttribute("aria-invalid"))
+        assert.equal(hex(s.edge), colors.danger);
+      if (await control.isDisabled()) continue;
+      await page.keyboard.press("Tab");
+      assert.ok(
+        await control.evaluate((e) => e.matches(":focus-visible")),
+        label,
+      );
+      const focused = await check(control, label + " focus");
+      assert.ok(parseFloat(focused.width) >= 2);
+      assert.ok(contrast(hex(focused.outline), colors.paper) >= 3);
+      await control.hover();
+      await check(control, label + " hover");
+      await page.mouse.down();
+      await check(control, label + " active");
+      await page.mouse.up();
+      await page.mouse.move(0, 0);
     }
   }
 });
