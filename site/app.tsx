@@ -32,6 +32,7 @@ import { Editions } from "./editions";
 import { Listening } from "./listening";
 import { Workshop } from "./workshop";
 import { Desk, pages } from "./desk";
+import { createInbox, InboxDrawer, InboxButton } from "./inbox";
 import { createStudio } from "./studio";
 import { Dashboard } from "./dashboard";
 import { Lab, CaptionStudy } from "./lab";
@@ -103,7 +104,8 @@ const [compact, setCompact] = preference("compact", false);
 const [paper, setPaper] = preference("paper", true);
 const [query, setQuery] = createSignal("");
 function App() {
-  const studio = createStudio();
+  const inbox = createInbox();
+  const studio = createStudio(inbox.notify);
   const [press, setPress] = createSignal(layout() === "press");
   function changeLayout(next: boolean) {
     setPress(next);
@@ -131,6 +133,7 @@ function App() {
   function navigate() {
     if (compare) setPress(layout() === "press");
     setCommands(false);
+    inbox.setOpen(false);
     studio.setEditing(undefined);
     if (location.hash === "#components") selectGroup(initialGroup());
     else {
@@ -183,6 +186,12 @@ function App() {
       group: "View",
       keywords: "grain texture",
       run: () => setPaper(!paper()),
+    },
+    {
+      label: "Open notifications",
+      group: "Workspace",
+      keywords: "inbox preferences",
+      run: () => inbox.setOpen(true),
     },
     ...themes.map((t) => ({
       label: "Use " + t.slice(10).replace(/^./, (c) => c.toUpperCase()),
@@ -250,6 +259,7 @@ function App() {
         <Desk
           page={page()}
           studio={studio}
+          notifications={<InboxButton inbox={inbox} />}
           launch={() => setCommands(true)}
           themes={<Themes />}
           comparison={
@@ -377,6 +387,7 @@ function App() {
           </Button>
         </footer>
       </Show>
+      <InboxDrawer inbox={inbox} />
       <CommandPalette
         open={commands()}
         commands={actions()}

@@ -50,7 +50,7 @@ const initial = () => {
   }
   return rows.reverse();
 };
-export function createStudio() {
+export function createStudio(notify: (message: string) => void) {
   const [jobs, setJobs] = createSignal(initial());
   const [stock, setStock] = createSignal([1640, 880, 240, 1210]);
   const [events, setEvents] = createSignal(
@@ -69,6 +69,7 @@ export function createStudio() {
     () => jobs().filter((j) => j.stage !== stages[3]).length,
   );
   function record(label: string) {
+    notify(label);
     setEvents((old) => [
       { time: "This session · " + (old.length - 5), label },
       ...old,

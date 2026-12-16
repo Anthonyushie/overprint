@@ -938,3 +938,32 @@
   width: fit-content;
   min-height: 28px;
 }
+
+.desk .inbox-trigger {
+  position: relative;
+  flex: none;
+}
+.inbox-trigger b {
+  position: absolute;
+  right: -5px;
+  top: 0;
+  padding: 1px 3px;
+  min-width: 15px;
+  background: var(--op-primary);
+  color: var(--op-on-primary);
+  font: 11px var(--op-mono);
+}
+@media (max-width: 1150px) {
+  .desk .tools .crumb :is(span, strong) {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .desk .tools .crumb {
+    gap: 2px;
+  }
+  .desk .tools .crumb .op-button {
+    width: 26px;
+    padding: 2px;
+  }
+}

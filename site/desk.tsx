@@ -23,6 +23,7 @@ export function Desk(p: {
   themes: JSX.Element;
   comparison: JSX.Element;
   preferences: JSX.Element;
+  notifications: JSX.Element;
   children: JSX.Element;
 }) {
   const [menu, setMenu] = createSignal(false);
@@ -105,6 +106,7 @@ export function Desk(p: {
             >
               <Icon name="menu" />
             </Button>
+            {p.notifications}
             <span>Overprint</span>
             <span>/</span>
             <strong>{current()}</strong>
