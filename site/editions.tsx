@@ -46,11 +46,7 @@ export function Editions() {
             </Button>
           </Row>
         </div>
-        <button
-          class="hero-art"
-          aria-label="Inspect Afterimage"
-          onClick={() => inspect(0)}
-        >
+        <button class="hero-art" onClick={() => inspect(0)}>
           <span class="poster">
             <span class="op-meta poster-label">
               <b>PS—01</b>
