@@ -10,13 +10,46 @@ test("notifications reflect real actions, keep read state and preserve the activ
   const page = await browser.newPage({ reducedMotion: "reduce" });
   page.setDefaultTimeout(5000);
   const button = (name) => page.getByRole("button", { name, exact: true });
+  // Simulate permission choices in the page, without requesting host permission.
+  await page.addInitScript(() => {
+    window.alerts = [];
+    window.requests = 0;
+    window.Notification = class {
+      static permission = "default";
+      static async requestPermission() {
+        window.requests++;
+        return (this.permission = window.requests === 1 ? "denied" : "granted");
+      }
+      constructor(title, options) {
+        window.alerts.push({ title, ...options });
+      }
+    };
+  });
   await page.goto(url + "#stock");
   await button("Notifications, 0 unread").click();
   const dialog = page.getByRole("dialog", { name: "Notifications" });
   await dialog.getByText("No notifications yet.").waitFor();
+  const alerts = dialog.getByRole("switch", { name: "Desktop alerts" });
+  assert.equal(await page.evaluate(() => window.requests), 0);
+  await alerts.click();
+  await dialog.getByText(/Permission not granted/).waitFor();
+  assert.equal(await alerts.isChecked(), false);
+  await page.evaluate(() => (Notification.permission = "default"));
+  await alerts.click();
+  await dialog.getByText(/Desktop alerts on/).waitFor();
+  assert.ok(await alerts.isChecked());
   await page.keyboard.press("Escape");
   await button("Receive 500 sheets").first().click();
+  assert.deepEqual(await page.evaluate(() => window.alerts), [
+    {
+      title: "Overprint",
+      body: "A studio update is ready in your inbox.",
+      tag: "overprint-studio",
+    },
+  ]);
   await button("Notifications, 1 unread").click();
+  await alerts.click();
+  assert.equal(await alerts.isChecked(), false);
   assert.match(await dialog.getByRole("listitem").innerText(), /Received 500/);
   await button("Mark all read").click();
   await page.keyboard.press("Escape");
