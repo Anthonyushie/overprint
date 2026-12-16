@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Lab uses the workspace gutters and four-column grid on wide screens. Graph tools follow the toolbar sizes.
 - Chart accepts an optional legend in its caption. The dashboard now wraps its key and current reading together without negative margins.
 - Wide dashboards align the status panel to the fourth metric and pair chart and status headings on a common center line.
 - Metric values and sparklines share a center line and reserve separate space as numbers grow.
