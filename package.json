@@ -28,6 +28,10 @@
     "./react": {
       "types": "./dist/library/react.d.ts",
       "import": "./dist/library/react.js"
+    },
+    "./vue": {
+      "types": "./dist/library/vue.d.ts",
+      "import": "./dist/library/vue.js"
     }
   },
   "bin": {
