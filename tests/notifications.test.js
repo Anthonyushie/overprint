@@ -29,6 +29,22 @@ test("notifications reflect real actions, keep read state and preserve the activ
   await button("Notifications, 0 unread").click();
   const dialog = page.getByRole("dialog", { name: "Notifications" });
   await dialog.getByText("No notifications yet.").waitFor();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const reduced = dialog.getByRole("switch", { name: "Reduce motion" });
+  const transition = () =>
+    reduced.evaluate(
+      (el) => getComputedStyle(el, "::before").transitionDuration,
+    );
+  assert.notEqual(await transition(), "0s");
+  await reduced.check();
+  assert.equal(await transition(), "0s");
+  await page.reload();
+  await button("Notifications, 0 unread").click();
+  assert.ok(await reduced.isChecked());
+  assert.equal(await transition(), "0s");
+  await reduced.uncheck();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await transition(), "0s");
   const alerts = dialog.getByRole("switch", { name: "Desktop alerts" });
   assert.equal(await page.evaluate(() => window.requests), 0);
   await alerts.click();

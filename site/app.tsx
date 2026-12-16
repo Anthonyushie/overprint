@@ -101,6 +101,7 @@ function preference(key: string, fallback: boolean) {
   ] as const;
 }
 const [compact, setCompact] = preference("compact", false);
+const [reduced, setReduced] = preference("motion-reduced", false);
 const [paper, setPaper] = preference("paper", true);
 const [query, setQuery] = createSignal("");
 function App() {
@@ -130,6 +131,16 @@ function App() {
     location.hash = slug;
   };
   let entrance: Animation | undefined;
+  const systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  function cancelMotion() {
+    if (reduced() || systemMotion.matches) entrance?.cancel();
+  }
+  systemMotion.addEventListener("change", cancelMotion);
+  onCleanup(() => systemMotion.removeEventListener("change", cancelMotion));
+  createEffect(() => {
+    document.body.dataset.motion = reduced() ? "reduce" : "system";
+    cancelMotion();
+  });
   function navigate() {
     if (compare) setPress(layout() === "press");
     setCommands(false);
@@ -144,7 +155,7 @@ function App() {
     const main = document.querySelector("main");
     main?.focus({ preventScroll: true });
     entrance?.cancel();
-    if (main && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (main && !reduced() && !systemMotion.matches) {
       entrance = main.animate(
         [
           { opacity: 0.68, transform: "translateY(5px)" },
@@ -186,6 +197,12 @@ function App() {
       group: "View",
       keywords: "grain texture",
       run: () => setPaper(!paper()),
+    },
+    {
+      label: "Toggle reduced motion",
+      group: "View",
+      keywords: "animations accessibility",
+      run: () => setReduced(!reduced()),
     },
     {
       label: "Open notifications",
@@ -387,7 +404,7 @@ function App() {
           </Button>
         </footer>
       </Show>
-      <InboxDrawer inbox={inbox} />
+      <InboxDrawer inbox={inbox} reduced={reduced()} onReduce={setReduced} />
       <CommandPalette
         open={commands()}
         commands={actions()}

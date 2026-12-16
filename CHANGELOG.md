@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The notification drawer and command palette include a reduced motion preference. Switching it on stops the active page transition.
 - Surface accepts motion set to reduce across Solid, React and Vue. System reduced motion still takes precedence.
 - Offline readiness checks each file in the active build. A partially evicted copy can be downloaded again.
 - Use Notifications to enable or remove an offline copy. The copy includes built examples, typography and the guide. No jobs or notification history are persisted.

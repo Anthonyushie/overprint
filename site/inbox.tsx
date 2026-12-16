@@ -114,7 +114,11 @@ export function InboxButton(p: { inbox: Inbox }) {
     </Button>
   );
 }
-export function InboxDrawer(p: { inbox: Inbox }) {
+export function InboxDrawer(p: {
+  inbox: Inbox;
+  reduced: boolean;
+  onReduce: (v: boolean) => void;
+}) {
   const box = p.inbox;
   return (
     <>
@@ -140,6 +144,16 @@ export function InboxDrawer(p: { inbox: Inbox }) {
             </p>
           </div>
           <OfflineSetting />
+          <div>
+            <Switch
+              label="Reduce motion"
+              checked={p.reduced}
+              onChange={p.onReduce}
+            />
+            <p class="op-help">
+              The system’s reduced motion setting always takes priority.
+            </p>
+          </div>
           <NotificationList
             items={box.items()}
             onRead={box.markRead}
