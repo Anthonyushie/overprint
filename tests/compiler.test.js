@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  compileTokens,
+  compileSolid,
+  contrast,
+} from "../src/compiler/index.js";
+import tokens from "../src/tokens.json" with { type: "json" };
+test("shipped themes compile deterministically", () => {
+  assert.equal(compileTokens(), compileTokens(structuredClone(tokens)));
+  assert.equal(contrast("#000000", "#ffffff"), 21);
+});
+test("custom scopes and actionable colour diagnostics", () => {
+  const doc = structuredClone(tokens);
+  doc.themes["overprint-lake"] = structuredClone(doc.themes["overprint-night"]);
+  assert.match(compileTokens(doc), /\.overprint-lake\{/);
+  doc.themes["overprint-mono"].colors.blue = "#001122";
+  assert.throws(() => compileTokens(doc), /Chroma/);
+  delete doc.themes["overprint-mono"];
+  doc.themes["overprint-lake"].colors.ink = "#1a1b26";
+  assert.throws(() => compileTokens(doc), /low contrast ink/);
+  assert.throws(() => compileTokens({ ...tokens, scale: {} }), /scale space/);
+});
+test("Solid compiles reactive TSX to DOM instructions", () => {
+  const js = compileSolid(
+    "export const Count=(p:{n:number})=><span>{p.n}</span>",
+  );
+  assert.match(js, /solid-js\/web/);
+  assert.doesNotMatch(js, /p:\{|React\.createElement/);
+});

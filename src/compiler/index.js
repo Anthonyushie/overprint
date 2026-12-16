@@ -1,0 +1,105 @@
+import { readFileSync } from "node:fs";
+import { transformSync } from "@babel/core";
+import solid from "babel-preset-solid";
+import typescript from "@babel/preset-typescript";
+
+const base = JSON.parse(
+  readFileSync(new URL("../tokens.json", import.meta.url), "utf8"),
+);
+const roles = Object.keys(base.themes["overprint-pop"].colors);
+export function channels(hex) {
+  if (typeof hex !== "string" || !/^#[\da-f]{6}$/i.test(hex))
+    throw Error("Expected six-digit hex colour");
+  return hex
+    .slice(1)
+    .match(/../g)
+    .map((x) => parseInt(x, 16) / 255);
+}
+function luminance(hex) {
+  const [r, g, b] = channels(hex).map((x) =>
+    x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4,
+  );
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+export function contrast(a, b) {
+  const x = luminance(a),
+    y = luminance(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+export function compileTokens(source = base) {
+  const { themes, scale } = source;
+  const rules = [];
+  for (const [name, steps] of Object.entries(base.scale)) {
+    const values = scale?.[name];
+    if (
+      !Array.isArray(values) ||
+      values.length !== steps.length ||
+      values.some(
+        (x, i) => !Number.isFinite(x) || x < 0 || (i > 0 && x <= values[i - 1]),
+      )
+    )
+      throw Error("Invalid scale " + name);
+    values.forEach((n, i) =>
+      rules.push(
+        "--op-" + name + "-" + i + ":" + n + (name === "motion" ? "ms" : "px"),
+      ),
+    );
+  }
+  if (!themes || !Object.keys(themes).length) throw Error("No themes supplied");
+  const css = [":root{" + rules.join(";") + "}"];
+  for (const [name, theme] of Object.entries(themes)) {
+    if (
+      !/^overprint-[a-z][a-z0-9-]*$/.test(name) ||
+      !["light", "dark"].includes(theme?.scheme)
+    )
+      throw Error("Invalid theme " + name);
+    const c = theme.colors;
+    for (const key of roles) {
+      const value = c?.[key];
+      if (typeof value !== "string" || !/^#[\da-f]{6}$/i.test(value))
+        throw Error(name + " invalid colour " + key);
+      if (name === "overprint-mono" && new Set(channels(value)).size !== 1)
+        throw Error("Chroma in mono " + key);
+    }
+    if (Object.keys(c).length !== roles.length)
+      throw Error(name + " has unknown roles");
+    for (const surface of ["paper", "panel", "well"]) {
+      for (const key of ["ink", "muted", "danger", "good", "action", "edge"]) {
+        if (contrast(c[key], c[surface]) < (key === "edge" ? 3 : 4.5))
+          throw Error(name + " low contrast " + key + " on " + surface);
+      }
+    }
+    if (contrast(c["action"], c["on-action"]) < 4.5)
+      throw Error(name + " low contrast on-action");
+    const selector =
+      (name === "overprint-pop" ? ":root," : "") +
+      '[data-theme="' +
+      name +
+      '"],.' +
+      name;
+    css.push(
+      selector +
+        "{color-scheme:" +
+        theme.scheme +
+        ";" +
+        roles.map((k) => "--op-" + k + ":" + c[k]).join(";") +
+        "}",
+    );
+  }
+  return css.join("\n") + "\n";
+}
+export function compileSolid(source, filename = "entry.tsx") {
+  return (
+    transformSync(source, {
+      filename,
+      configFile: false,
+      babelrc: false,
+      presets: [
+        [solid, { generate: "dom" }],
+        [typescript, { allExtensions: true, isTSX: true }],
+      ],
+      comments: false,
+      sourceMaps: false,
+    }).code + "\n"
+  );
+}
