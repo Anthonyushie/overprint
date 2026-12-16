@@ -32,11 +32,19 @@ test("offline design harness builds all palette bindings, styles and instances o
       return s;
     },
     createComponent() {
-      const node = { resize() {}, appendChild() {} };
+      const node = {
+        resize(width, height) {
+          this.width = width;
+          this.height = height;
+        },
+        appendChild(text) {
+          this.text = text;
+        },
+      };
       nodes.push(node);
       return node;
     },
-    createText: () => ({}),
+    createText: () => ({ height: 18 }),
     loadFontAsync: async () => {},
     viewport: { scrollAndZoomIntoView() {} },
   };
@@ -51,6 +59,14 @@ test("offline design harness builds all palette bindings, styles and instances o
   assert.match(await run(), /already exists/);
   assert.equal(styles.length, tokens.scale.type.length);
   assert.equal(nodes.length, 9);
+  for (const node of nodes) {
+    assert.equal(node.text.x, 16);
+    if (node.name.endsWith("/Panel")) assert.equal(node.text.y, 16);
+    else {
+      assert.equal(node.height, 44);
+      assert.equal(node.text.y + node.text.height / 2, node.height / 2);
+    }
+  }
   assert.ok(nodes.every((n) => n.cornerRadius === 0));
   assert.equal(
     colors.length,
