@@ -226,5 +226,11 @@
     "group": "Feedback",
     "usage": "Mount before an action, then update the message. Keep routine changes polite. Reserve assertive alerts for urgent failures. Pair announcements with visible feedback.",
     "example": "<Row><Button onClick={()=>setCount(count()+1)}>Save revision</Button><span>Revision {count()}</span><LiveRegion message={count()?\"Saved revision \"+count():\"\"}/></Row>"
+  },
+  {
+    "name": "NotificationList",
+    "group": "Feedback",
+    "usage": "Show recent notices with explicit unread state. Mark them read or clear them. Keep the history in the host application.",
+    "example": "<Stack><Button onClick={()=>{setEnabled(false);setCount(count()+1)}}>Send sample notice</Button><NotificationList items={count()?[{id:count(),label:\"Proof \"+count()+\" is ready\",time:\"Just now\",read:enabled()}]:[]} onRead={()=>setEnabled(true)} onClear={()=>setCount(0)}/></Stack>"
   }
 ]

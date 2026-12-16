@@ -726,3 +726,35 @@ body.op[data-finish="paper"]::after {
   white-space: nowrap;
   border: 0;
 }
+
+.op-inbox .op-row {
+  flex-wrap: wrap;
+}
+.op-inbox .op-row strong {
+  margin-right: auto;
+  font-size: 14px;
+}
+.op-inbox ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.op-inbox li,
+.op-inbox > .op-help {
+  padding: var(--op-flow) 0;
+  border-top: 1px solid var(--op-rule);
+  overflow-wrap: anywhere;
+}
+.op-inbox li[data-unread="true"] {
+  border-inline-start: 3px solid var(--op-action);
+  padding-inline-start: 10px;
+}
+.op-inbox .op-meta {
+  color: var(--op-muted);
+  margin-bottom: 4px;
+}
+.op-inbox {
+  display: grid;
+  gap: var(--op-flow);
+  min-width: 0;
+}

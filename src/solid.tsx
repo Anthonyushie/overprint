@@ -65,6 +65,7 @@ const paths = {
   calendar: "M3 5h18v16H3zM7 3v4m10-4v4M3 10h18",
   clock: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 3",
   download: "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
+  bell: "M5 10a7 7 0 0 1 14 0v4l2 3H3l2-3zM10 20a2.3 2.3 0 0 0 4 0",
   menu: "M3 6h18M3 12h18M3 18h18",
   play: "M6 3v18l15-9Z",
   pause: "M8 4v16m8-16v16",
@@ -830,6 +831,55 @@ export function Breadcrumbs(p: {
       </For>
       <span aria-current="page">{p.current}</span>
     </nav>
+  );
+}
+export type NotificationItem = {
+  id: number;
+  label: string;
+  time: string;
+  read: boolean;
+};
+export function NotificationList(p: {
+  items: readonly NotificationItem[];
+  onRead: () => void;
+  onClear: () => void;
+}) {
+  const unread = () => p.items.filter((n) => !n.read).length;
+  return (
+    <section class="op-inbox" aria-label="Notification history">
+      <Row>
+        <strong role="status" aria-atomic="true">
+          {unread()} unread
+        </strong>
+        <Button disabled={!unread()} onClick={() => p.onRead()}>
+          Mark all read
+        </Button>
+        <Button
+          tone="quiet"
+          disabled={!p.items.length}
+          onClick={() => p.onClear()}
+        >
+          Clear all
+        </Button>
+      </Row>
+      <Show
+        when={p.items.length}
+        fallback={<p class="op-help">No notifications yet.</p>}
+      >
+        <ol>
+          <For each={p.items}>
+            {(item) => (
+              <li data-unread={!item.read}>
+                <div class="op-meta">
+                  {item.read ? "Read" : "Unread"} · {item.time}
+                </div>
+                {item.label}
+              </li>
+            )}
+          </For>
+        </ol>
+      </Show>
+    </section>
   );
 }
 export function Toast(p: Children & { open: boolean; onDismiss: () => void }) {
