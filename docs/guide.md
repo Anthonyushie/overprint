@@ -59,6 +59,24 @@ Write dates with a month name and year. Include a zone for times shared across r
 
 Use Button for actions and a link for navigation. Keep stable labels for toggles. Dialog and Drawer are controlled by the caller's open state. Update it in the close handler. Tabs support horizontal arrows, Home and End. Do not hide essential information inside a tooltip. Use the native date input for local dates.
 
+## Explore the proof room
+
+Open `?theme=night#proof` or use the command palette to find **Proof room**. Choose 14 or 28 days. Drag across Daily run, or focus it and use the arrow keys, Home and End. **Share** rescales each complete column to 100%. The legend highlights one series without changing totals. The ranked list follows the selected day and the intervals cover the full period.
+
+These seven components are available through the Solid entry point. Open `?group=charts#components` or `?group=conversation#components` to try each one and copy its source.
+
+| Component | Host contract |
+| --- | --- |
+| StackedChart | Use unique series names. Each ordered sample supplies one nonnegative count or null per series. A missing part leaves a gap. The data table retains measured counts, including zero, in both modes. Pass a zero-based `value` with `onChange` to link another view. |
+| RankedBars | Keep the input order stable for consistent colours. The chart sorts by current value, includes the previous count in its scale and uses each history for a small trend. |
+| RangePlot | Provide low, median and high in ascending order. Each row shares the same limits. A single repeated value centres the marker. |
+| ChatTranscript | Append attributed plain-text messages. The log follows new messages until the reader scrolls up. Use `pending` during work and append the complete reply once. |
+| ChatComposer | Suggestions fill the draft. Enter submits, Shift + Enter inserts a line and composition events leave text input alone. Return false from `onSend` to keep a draft. Supply `onStop` to cancel pending work. |
+| ToolCall | Provide a name, state and plain text for the input and output. Redact sensitive fields in the host. Retry is available only for errors with an `onRetry` handler. |
+| ApprovalPrompt | Describe the exact action and target. Use `pending` during review and supply `decision` once resolved. The host must check permissions and bind each decision to the original request. |
+
+Try **Check stock**, then **Send** and **Retry**. The first attempt simulates an unavailable count. Next try **Save proof**, move the chart and choose **Approve once**. The draft keeps the day you requested. **Decline** and **Stop** leave the drafts alone. The assistant uses local sample rules and makes no model calls. Drafts clear when you leave the page.
+
 ## Inspect a run
 
 Use `NetworkGraph` with a unique ID and a short label for each node. Edges use `from` and `to` IDs. Directed flows stack vertically in narrow views. A loop switches to Orbit. Select a node with the pointer or arrow keys and expand Connections for the names of its neighbours. Pair `value` with `onChange` to synchronise a graph with an inspector. Use small graphs with readable labels and group large datasets before rendering.
@@ -111,6 +129,7 @@ Use a real screen reader with the browser and input method your team supports. R
 3. Create a print job. Enter spaces in the title and leave the field. Confirm the error is associated with it. Save a valid title, then inspect the bell count and notification history.
 4. In Lab, select graph nodes and timeline rows with the keyboard. Check the selected step, the expanded connections list, timings and missing scores. Verify that replay does not announce each animation frame.
 5. In Components, find LiveRegion and save two revisions. Confirm each result is announced once without stealing focus. Repeat with reduced motion and enlarged text.
+6. In Proof room, inspect the selected day by keyboard. Listen to the readings, prompt and decision. Check that the message log announces a completed reply once and that the table gives the original counts in Share mode.
 
 Chromium accessibility tree assertions, contrast rules and keyboard tests complement this walkthrough. They cannot establish what a reader actually speaks or certify conformance.
 

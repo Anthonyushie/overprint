@@ -30,6 +30,8 @@ Open `?theme=night#admin` on the preview to start in Tokyo Night. Click a status
 
 Choose the bell or search for **Notifications** with ⌘K. Mark updates as read, opt into generic desktop alerts for this tab or choose **Keep available offline**. Wait for **Ready offline** before disconnecting. Reopen the same address in the same browser. Turn the switch off to remove the saved copy. The inbox, job edits and desktop alert switch reset on reload. The browser can remember your permission.
 
+Open `?theme=night#proof` for the **Proof room**. Explore stacked counts and shares, inspect a ranking, then ask the local assistant about the selected day. Try **Save proof** to review a draft or **Check stock** to practise retrying a failed tool. See the [component contracts](docs/guide.md#explore-the-proof-room) and the live examples in `?group=charts#components` and `?group=conversation#components`.
+
 Open `?group=ai#components` for the graph, trace waterfall, context meter and evaluation matrix. Open **Source** to copy Solid, React or Vue code. Select another group to change the examples or use ⌘K to jump straight to a component.
 
 In **Lab**, click any step on the graph or timeline. The inspector shows the input, output, timing and JSON for that step. Replay or scrub through parallel calls, then select an evaluation cell to compare the baseline and revised runs. These examples run locally on synthetic data. No API key or model connection is needed.
@@ -60,7 +62,7 @@ export function Proofs() {
 
 ### React and Vue
 
-Install the same private archive and Solid runtime, then use your host framework. Each adapter exposes `Surface`, `Button`, `NetworkGraph`, `TraceWaterfall`, `ContextMeter` and `EvalMatrix`. The Solid entry includes all 39 catalogue components. Import `@vincentkoc/overprint/css` once.
+Install the same private archive and Solid runtime, then use your host framework. Each adapter exposes `Surface`, `Button`, `NetworkGraph`, `TraceWaterfall`, `ContextMeter` and `EvalMatrix`. The Solid entry includes all 46 catalogue components. Import `@vincentkoc/overprint/css` once.
 
 | Host | Import | Working example |
 | --- | --- | --- |

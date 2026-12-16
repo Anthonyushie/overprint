@@ -1,4 +1,4 @@
-# Overprint 0.2 · design and implementation brief
+# Overprint 0.3 · design and implementation brief
 
 16 December 2026 · private · target branch main
 
@@ -40,6 +40,12 @@ Support scoped themes, compact and comfortable density, fluid layouts, keyboard 
 - Provide stable names, landmark focus, live results, invalid and busy states, keyboard operation, forced colours and reduced motion. Keep automated accessibility tree checks distinct from manual screen reader observations.
 - Exercise React and Vue adapters in real browser mounts. Keep the remaining catalogue available through Solid.
 - Offer local notifications, opt-in generic desktop alerts and removable offline preview storage. Store only named static assets. Keep application data in memory.
+
+## Version 0.3
+
+- Compare a time series by ordered contributions and percentage. Retain actual counts in a table and distinguish unmeasured samples from zero.
+- Link the selected period to ranked counts and intervals. Keep each series identifiable across views, with a numeric reading in every theme.
+- Use the local proof room to exercise chat drafts, cancellation, retry, tool inspection and one-time decisions. Keep data and permissions in the host. Every action has a visible outcome.
 
 ## Acceptance
 
