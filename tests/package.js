@@ -56,6 +56,9 @@ try {
     "--prefer-offline",
     "./" + archive.filename,
     "solid-js@" + version,
+    ...["react", "react-dom", "@types/react", "vue"].map(
+      (name) => name + "@" + manifest.devDependencies[name],
+    ),
   ]);
   const base = join(root, "node_modules", manifest.name);
   assert.ok((await realpath(base)).startsWith(root + "/"));
@@ -81,6 +84,11 @@ try {
       return path;
     }),
   );
+  for (const host of ["react", "vue"]) {
+    const file = host + ".ts";
+    await writeFile(join(root, file), await readFile("site/hosts/" + file));
+    modules.push(file);
+  }
   await writeFile(
     join(root, "tsconfig.json"),
     JSON.stringify({
@@ -154,7 +162,7 @@ try {
   console.log(
     "Installed private tarball, checked",
     display.length,
-    "examples and rendered linked Solid controls in Chromium",
+    "Solid examples plus both typed host guides and rendered linked Solid controls in Chromium",
     archive.files.length,
     "files",
   );
