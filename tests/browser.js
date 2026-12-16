@@ -108,6 +108,7 @@ try {
         "stock",
         "activity",
         "lab",
+        "proof",
       ].entries()) {
         await page.goto(url + "#" + slug);
         await ready();
@@ -119,7 +120,7 @@ try {
         await audit(label);
         const sample =
           i === j ||
-          (theme === "Night" && slug === "admin") ||
+          (theme === "Night" && (slug === "admin" || slug === "proof")) ||
           (theme === "Pop" && slug === "lab")
             ? (width === 390 ? "mobile-" : "") + slug
             : null;
@@ -287,11 +288,28 @@ try {
   await button("Bars").click();
   assert.equal(await page.locator(".op-column").count(), 4);
   await button("Line").click();
-  await page.locator(".op-chart summary").click();
-  await page
-    .locator(".op-chart")
-    .getByRole("cell", { name: "n/a", exact: true })
-    .waitFor();
+  const basicChart = page.locator('[data-name="Chart"]');
+  await basicChart.locator(".op-chart summary").click();
+  await basicChart.getByRole("cell", { name: "n/a", exact: true }).waitFor();
+  const stacked = page.locator('[data-name="StackedChart"]');
+  await stacked.locator(".op-chart summary").click();
+  const incomplete = stacked.getByRole("row", { name: /Jun 6 / });
+  assert.deepEqual(await incomplete.getByRole("cell").allTextContents(), [
+    "Jun 6",
+    "14",
+    "Missing",
+    "2",
+    "Missing",
+  ]);
+  await stacked.getByRole("button", { name: "Show shares" }).click();
+  assert.equal(
+    await stacked.locator(".op-scale span").first().textContent(),
+    "100%",
+  );
+  assert.equal(
+    await incomplete.getByRole("cell").last().textContent(),
+    "Missing",
+  );
   await button("Mark ready").click();
   await button("Dismiss").click();
   await button("Paper notes").click();
@@ -635,7 +653,7 @@ try {
   await audit("native");
   assert.deepEqual([...errors], []);
   console.log(
-    "66 default views, 6 Press views, layout comparison, native page, snapshots, scope, navigation, audio, focus and state passed",
+    "72 default views, 6 Press views, layout comparison, native page, snapshots, scope, navigation, audio, focus and state passed",
   );
 } finally {
   await browser?.close();
