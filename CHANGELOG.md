@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added Copy JSX to every source panel with keyboard selection when the clipboard is unavailable.
 - Generated formatted standalone Solid examples with the stylesheet, imports, state and a scoped Surface for every component.
 - NetworkGraph now fits the inner viewport and avoids a narrow strip of horizontal scroll on phones.
 - Fixed a missing node position when the entire graph is a single step with a retry loop.

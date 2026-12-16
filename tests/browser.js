@@ -333,6 +333,39 @@ try {
   await page.getByLabel("Find a component").fill("NetworkGraph");
   const net = page.locator(".op-network");
   assert.equal(await net.locator(".op-node").count(), 4);
+  const snippet = page.locator('[data-name="NetworkGraph"] .kit-code');
+  await snippet.locator("summary").click();
+  const code = await snippet.locator("code").textContent();
+  assert.match(code, /export default function NetworkGraphExample/);
+  assert.match(code, /createSignal\("a"\)/);
+  const copyButton = button("Copy JSX for NetworkGraph");
+  // Exercise success and permission refusal without touching the OS clipboard.
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async (text) => {
+          window.copied = text;
+        },
+      },
+    }),
+  );
+  await copyButton.click();
+  await snippet.getByText("Copied", { exact: true }).waitFor();
+  assert.equal(await page.evaluate(() => window.copied), code);
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => {
+      throw new Error("Denied");
+    };
+  });
+  await copyButton.click();
+  await snippet.getByText(/Ctrl\+C to copy/).waitFor();
+  assert.equal(
+    await page.evaluate(() => window.getSelection().getRangeAt(0).toString()),
+    code,
+  );
+  await page.evaluate(() => delete navigator.clipboard);
+  await snippet.locator("summary").click();
   await net.locator(".op-node").first().focus();
   await page.keyboard.press("ArrowRight");
   assert.match(

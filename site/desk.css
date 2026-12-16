@@ -887,6 +887,7 @@
 .kit-filter > .op-row {
   min-height: var(--op-hit);
 }
+.kit-code [role="status"],
 .kit-filter [role="status"] {
   font: 12px var(--op-mono);
   color: var(--op-muted);
@@ -935,4 +936,21 @@
   .kitchen .page-title .op-row {
     gap: 6px;
   }
+}
+
+.kit-code .bar {
+  padding: 10px 0;
+  flex-wrap: wrap;
+}
+.kit-code code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.kit-code pre {
+  max-height: 340px;
+  overflow: auto;
+}
+.kit-code summary {
+  width: fit-content;
+  min-height: 28px;
 }

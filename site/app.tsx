@@ -482,18 +482,47 @@ function Catalogue() {
                 <Panel>
                   <Demo />
                 </Panel>
-                <details>
-                  <summary>Source</summary>
-                  <pre tabIndex={0}>
-                    <code>{exampleSources[c.i]}</code>
-                  </pre>
-                </details>
+                <Source name={c.name} code={exampleSources[c.i]} />
               </Stack>
             </article>
           );
         }}
       </For>
     </section>
+  );
+}
+
+function Source(p: { name: string; code: string }) {
+  let block!: HTMLPreElement;
+  const [status, setStatus] = createSignal("");
+  let timer: number | undefined;
+  onCleanup(() => clearTimeout(timer));
+  async function copy() {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(p.code);
+      setStatus("Copied");
+    } catch {
+      block.focus();
+      const selection = window.getSelection();
+      selection?.selectAllChildren(block);
+      setStatus("Press ⌘C or Ctrl+C to copy.");
+    }
+    if (block.isConnected) timer = window.setTimeout(() => setStatus(""), 3500);
+  }
+  return (
+    <details class="kit-code">
+      <summary>Source</summary>
+      <div class="bar">
+        <Button onClick={copy} aria-label={"Copy JSX for " + p.name}>
+          <Icon name="copy" size={15} /> Copy JSX
+        </Button>
+        <span role="status">{status()}</span>
+      </div>
+      <pre ref={block} tabIndex={0}>
+        <code>{p.code}</code>
+      </pre>
+    </details>
   );
 }
 
