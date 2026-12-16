@@ -84,5 +84,6 @@ for (const path of [
   "site.css",
   "desk.css",
   "press.css",
+  "lab.css",
 ])
   await copyFile("site/" + path, "dist/" + path);

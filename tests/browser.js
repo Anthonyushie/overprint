@@ -107,6 +107,7 @@ try {
         "jobs",
         "stock",
         "activity",
+        "lab",
       ].entries()) {
         await page.goto(url + "#" + slug);
         await ready();
@@ -117,7 +118,9 @@ try {
         if (overflow > 1) errors.add(label + " overflow " + overflow);
         await audit(label);
         const sample =
-          i === j || (theme === "Night" && slug === "admin")
+          i === j ||
+          (theme === "Night" && slug === "admin") ||
+          (theme === "Pop" && slug === "lab")
             ? (width === 390 ? "mobile-" : "") + slug
             : null;
         if (sample || theme === "Mono")
@@ -233,14 +236,18 @@ try {
     ]);
   for (const width of [1200, 390]) {
     await page.setViewportSize({ width, height: 840 });
+    // NetworkGraph fits its canvas in a ResizeObserver after layout.
+    await ready();
     const roomy = await metrics();
     await density.check();
+    await ready();
     const compact = await metrics();
     assert.ok(
       compact.every((n, i) => n < roomy[i]) && compact[0] < roomy[0] * 0.82,
       JSON.stringify({ roomy, compact }),
     );
     await density.uncheck();
+    await ready();
     assert.deepEqual(await metrics(), roomy);
     await button("Add proof · 1").waitFor();
   }
@@ -439,6 +446,37 @@ try {
   await page.keyboard.press("Escape");
   await page.getByRole("dialog").waitFor({ state: "hidden" });
 
+  await page.setViewportSize({ width: 1240, height: 900 });
+  await page.goto(url + "#lab");
+  await page.locator(".lab").waitFor();
+  const inspect = page.locator(".lab-inspector h2");
+  const graphNodes = page.locator(".lab .op-node");
+  await graphNodes.nth(2).click();
+  assert.equal(await inspect.innerText(), "Search");
+  assert.equal(
+    await page
+      .locator(".lab .op-span[aria-pressed=true]")
+      .first()
+      .evaluate((el) => el.firstElementChild.innerText),
+    "Search",
+  );
+  await page.locator(".lab .op-span").nth(4).click();
+  assert.equal(await inspect.innerText(), "Caption");
+  await button("Replay").click();
+  await button("Pause").click();
+  const playhead = page.getByRole("slider", { name: "Run playhead" });
+  await playhead.press("Home");
+  assert.equal(await graphNodes.nth(4).getAttribute("data-state"), "idle");
+  await playhead.press("End");
+  assert.equal(await graphNodes.nth(4).getAttribute("data-state"), "done");
+  await page.locator(".lab .op-score").first().click();
+  assert.equal(await button("Baseline").getAttribute("aria-pressed"), "true");
+  assert.match(await page.locator(".step-copy").innerText(), /study of curves/);
+  await button("Revised").click();
+  assert.match(await page.locator(".step-copy").innerText(), /contour lines/);
+  await button("Orbit").click();
+  await button("Flow").click();
+
   const baseSettings = () =>
     page.evaluate(() => [
       localStorage.getItem("overprint"),
@@ -508,7 +546,7 @@ try {
   await audit("native");
   assert.deepEqual([...errors], []);
   console.log(
-    "60 default views, 6 Press views, layout comparison, native page, snapshots, scope, navigation, audio, focus and state passed",
+    "66 default views, 6 Press views, layout comparison, native page, snapshots, scope, navigation, audio, focus and state passed",
   );
 } finally {
   await browser?.close();

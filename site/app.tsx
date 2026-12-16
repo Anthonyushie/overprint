@@ -33,7 +33,8 @@ import { Workshop } from "./workshop";
 import { Desk, pages } from "./desk";
 import { createStudio } from "./studio";
 import { Dashboard } from "./dashboard";
-const names = ["Showcase", "Admin", "Components", "Tokens", "Guide"];
+import { Lab } from "./lab";
+const names = ["Showcase", "Lab", "Admin", "Components", "Tokens", "Guide"];
 function Themes() {
   return (
     <div class="themes" role="group" aria-label="Theme">
@@ -149,7 +150,7 @@ function App() {
     ...pages.slice(0, -1).map(({ slug, name }, i) => ({
       label: name,
       keywords: slug,
-      group: i < 4 ? "Workspace" : "Library",
+      group: i < 5 ? "Workspace" : "Library",
       run: () => go(slug),
     })),
     ...demos.map((label, i) => ({
@@ -277,6 +278,9 @@ function App() {
               <Dashboard studio={studio} page={page()} press={press()} />
             }
           >
+            <Match when={page() === "lab"}>
+              <Lab />
+            </Match>
             <Match when={page() === "components"}>
               <Catalogue />
             </Match>

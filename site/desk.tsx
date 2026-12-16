@@ -9,6 +9,7 @@ export const pages = [
   { slug: "jobs", name: "Print jobs", icon: "printer" },
   { slug: "stock", name: "Paper stock", icon: "layers" },
   { slug: "activity", name: "Activity", icon: "pulse" },
+  { slug: "lab", name: "Run explorer", icon: "layers" },
   { slug: "components", name: "Components", icon: "blocks" },
   { slug: "tokens", name: "Tokens", icon: "swatches" },
   { slug: "guide", name: "Guide", icon: "book" },
@@ -35,7 +36,7 @@ export function Desk(p: {
       <For each={pages}>
         {(item, i) => (
           <>
-            <Show when={i() === 0 || i() === 4}>
+            <Show when={i() === 0 || item.slug === "components"}>
               <span class="op-meta">
                 {i() === 0 ? "Workspace" : "Design system"}
               </span>

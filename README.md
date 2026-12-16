@@ -14,18 +14,21 @@ npm run build
 npm run preview
 ```
 
-Open the URL printed by `npm run preview` while the server is running. Choose **Admin** to open the sample print studio. Choose **Components** to try the components and inspect their JSX. **Tokens** shows the active colours and scales. **Guide** includes a page that works with JavaScript disabled. Press ⌘K or Ctrl+K to search for a component, switch pages, choose a theme or toggle Paper and Compact. The preview runs only on your machine.
+Open the URL printed by `npm run preview` while the server is running. Choose **Lab** for the run explorer, or **Admin** to open the sample print studio. Choose **Components** to try the components and inspect their JSX. **Tokens** shows the active colours and scales. **Guide** includes a page that works with JavaScript disabled. Press ⌘K or Ctrl+K to search for a component, switch pages, choose a theme or toggle Paper and Compact. The preview runs only on your machine.
 
 To compare two treatments of the same data, append `?layout=press&theme=pop#admin` to the local preview address. Choose **Press** for ruled sections, square controls and a job grid, or **Cards** for the existing dashboard. The switch keeps the selected period, queue and edits. The comparison leaves your saved preferences alone.
 
 | Example | Try this | Phone |
 | --- | --- | --- |
+| [Run explorer](docs/previews/lab.png) | Replay an image-caption trace, inspect a step and compare two evaluations. | [Pop](docs/previews/mobile-lab.png) |
 | [Print studio](docs/previews/admin.png) | Select a metric, compare periods, create a job and update the queue. | [Night](docs/previews/mobile-admin.png) |
 | [Paper Studies](docs/previews/showcase.png) | Inspect a print, save it and filter the collection. | [Pop](docs/previews/mobile-showcase.png) |
 | [Side B](docs/previews/records.png) | Pick a track and play a four-second synthesised preview. | [Mono](docs/previews/mobile-records.png) |
 | [Open Studio](docs/previews/workshops.png) | Filter workshops and add a session to your day. | [Night](docs/previews/mobile-workshops.png) |
 
 Open `?theme=night#admin` on the preview to start in Tokyo Night. Click a status under the ring to filter recent jobs. Pick a title to edit it or select rows to change their status together. CSV exports include every matching row. Paper stock tracks sample deliveries independently of the print queue. Jobs, deliveries and activity reset on reload. The browser remembers theme, finish and density.
+
+In **Lab**, click any step on the graph or timeline. The inspector shows the input, output, timing and JSON for that step. Replay or scrub through parallel calls, then select an evaluation cell to compare the baseline and revised runs. These examples run locally on synthetic data. No API key or model connection is needed.
 
 [![Side B, the monochrome listening room](docs/previews/records.png)](docs/previews/records.png)
 [![Open Studio, a workshop programme at night](docs/previews/workshops.png)](docs/previews/workshops.png)

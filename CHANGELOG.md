@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a run explorer with linked step selection, timeline playback and evaluation comparisons for two synthetic runs.
 - Kept graph nodes and timeline rows discoverable by their visible names and timings in voice control.
 - Reduced the strongest EvalMatrix tint to keep high scores legible on dark panels.
 - Added EvalMatrix to compare scores and select a case and criterion with the keyboard or pointer.

@@ -1,0 +1,156 @@
+.lab {
+  --lab-gap: clamp(20px, 2.4vw, 38px);
+  display: grid;
+  grid-template-columns: 100%;
+  gap: var(--lab-gap);
+}
+[data-density="compact"] .lab {
+  --lab-gap: 16px;
+}
+.lab .page-title > .op-row {
+  gap: 10px;
+}
+.lab .page-title .op-button {
+  min-width: 106px;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 27%);
+  gap: var(--lab-gap);
+  align-items: start;
+}
+.lab-grid > * {
+  min-width: 0;
+}
+.lab .op-network .op-net-bar strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.lab .op-net-viewport {
+  border-color: var(--op-edge);
+  background-color: var(--op-panel);
+}
+.lab .op-net-summary {
+  color: var(--op-muted);
+}
+.scrubber {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 12px var(--op-mono);
+  white-space: nowrap;
+}
+.scrubber input {
+  width: 100%;
+  min-width: 0;
+  cursor: ew-resize;
+  min-height: 30px;
+}
+.scrubber span {
+  min-width: 7ch;
+}
+.lab-inspector,
+.lab-note {
+  border: 1px solid var(--op-edge);
+  padding: var(--op-gutter);
+  background: var(--op-panel);
+  box-shadow: 4px 4px 0 var(--op-rule);
+}
+.lab-art {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: var(--op-flow);
+  border-bottom: 1px solid var(--op-ink);
+}
+.lab-art .print {
+  width: 34%;
+  max-width: 92px;
+  flex: none;
+}
+.lab-art .op-meta {
+  font-size: 10px;
+}
+.desk .lab-art h2 {
+  font-weight: 550;
+  font-size: clamp(24px, 2vw, 30px);
+  margin: 3px 0 6px;
+  letter-spacing: -0.04em;
+}
+.step-state {
+  font: 11px var(--op-mono);
+  color: var(--op-muted);
+}
+.step-state[data-state="done"] {
+  color: var(--op-good);
+}
+.step-state[data-state="running"] {
+  color: var(--op-action);
+}
+.step-copy {
+  margin: var(--op-flow) 0;
+  animation: op-lift var(--op-motion-1) ease-out;
+}
+.step-copy dt {
+  font: 11px var(--op-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--op-muted);
+  margin: var(--op-flow) 0 5px;
+}
+.step-copy dd {
+  margin: 0;
+}
+.lab-inspector summary {
+  font: 12px var(--op-mono);
+  cursor: pointer;
+  border-top: 1px solid var(--op-rule);
+  padding-top: 12px;
+}
+.lab-inspector pre {
+  font-size: 12px;
+}
+.lab .op-score-wrap {
+  padding: 0 4px 4px;
+}
+.lab-note {
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 961px) and (max-width: 1120px) {
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr) 238px;
+  }
+  .lab-art {
+    gap: 8px;
+  }
+  .lab-inspector {
+    padding: 12px;
+  }
+}
+@media (max-width: 780px) {
+  .lab-grid {
+    grid-template-columns: 100%;
+  }
+  .lab .page-title > .op-row {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .lab .op-net-bar {
+    gap: 10px;
+  }
+  .lab .op-net-viewport {
+    max-height: 54dvh;
+  }
+  .lab-inspector,
+  .lab-note {
+    padding: 14px;
+  }
+  .lab .op-span {
+    font-size: 12px;
+  }
+  .lab .op-span > span:last-child {
+    font-size: 11px;
+  }
+}

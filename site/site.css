@@ -679,11 +679,7 @@ nav,
   background: var(--op-selected);
   color: var(--op-on-selected);
 }
-.op .themes button {
-  transition:
-    color var(--op-motion-0),
-    background var(--op-motion-0);
-}
+
 .op [data-fade] {
   animation: op-lift var(--op-motion-1) ease-out;
 }
@@ -708,4 +704,22 @@ nav,
 .launch kbd {
   font: 500 12px var(--op-mono);
   white-space: nowrap;
+}
+
+.op .head nav a[href="#lab"] {
+  color: var(--op-action);
+  font-weight: 660;
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  .head nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 365px) {
+  .op .head nav a {
+    font-size: 11px;
+  }
+  .head nav {
+    gap: 3px;
+  }
 }
