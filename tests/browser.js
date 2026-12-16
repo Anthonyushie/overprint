@@ -182,6 +182,14 @@ try {
   await button("Search… ⌘ K · Open command palette").click();
   await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
   await audit("Command palette");
+  const backdrop = () =>
+    page
+      .locator("dialog[open]")
+      .evaluate((el) => getComputedStyle(el, "::backdrop").animationName);
+  assert.equal(await backdrop(), "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert.equal(await backdrop(), "op-fog");
+  await page.emulateMedia({ reducedMotion: "reduce" });
   assert.ok(await search.evaluate((n) => n === document.activeElement));
   await search.fill("xxxyyyzzz");
   await page.getByText(/No matches/).waitFor();

@@ -190,5 +190,11 @@
     "group": "Controls",
     "usage": "Reveal supporting context without covering the task.",
     "example": "<Disclosure label=\"Care instructions\">Store flat and away from direct sunlight.</Disclosure>"
+  },
+  {
+    "name": "FrostPanel",
+    "group": "Layout",
+    "usage": "Float a short summary above colour or graphics. Use a solid panel for long text. Reduced transparency and forced colours use a solid surface.",
+    "example": "<div style={{padding:\"24px\",background:\"repeating-linear-gradient(120deg,var(--op-blue) 0 16px,var(--op-lilac) 16px 32px,var(--op-yellow) 32px 48px)\"}}><FrostPanel blur={enabled()?0:10}><Row><strong>Run complete</strong><Switch label=\"Clear glass\" checked={enabled()} onChange={setEnabled}/></Row></FrostPanel></div>"
   }
 ]

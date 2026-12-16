@@ -966,3 +966,14 @@ export function CommandPalette(p: {
     </Dialog>
   );
 }
+
+export function FrostPanel(p: Children & { blur?: number }) {
+  return (
+    <div
+      class="op-frost"
+      style={{ "--op-blur": Math.min(24, Math.max(0, p.blur ?? 10)) + "px" }}
+    >
+      {p.children}
+    </div>
+  );
+}

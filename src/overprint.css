@@ -313,9 +313,6 @@
   max-height: 90dvh;
   box-shadow: 0 16px 56px var(--op-shadow);
 }
-.op-dialog::backdrop {
-  background: rgb(0 0 0/0.55);
-}
 .op .op-drawer {
   margin: 0 0 0 auto;
   height: 100dvh;
@@ -473,10 +470,48 @@ body.op[data-finish="paper"]::after {
 .op dialog[open] {
   animation: op-lift var(--op-motion-1) cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.op dialog[open]::backdrop {
-  background: rgb(0 0 0 / 0.38);
-  backdrop-filter: blur(5px);
+
+.op .op-frost {
+  background: var(--op-panel);
+  border: 1px solid var(--op-rule);
+  padding: var(--op-gutter);
+  isolation: isolate;
 }
+.op .op-dialog[open]::backdrop {
+  background: color-mix(in srgb, var(--op-rail) 42%, transparent);
+  animation: op-fog var(--op-motion-1) ease-out;
+}
+@supports (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .op .op-frost,
+  .op .op-dialog[open]::backdrop {
+    -webkit-backdrop-filter: blur(var(--op-blur, 10px)) saturate(0.8);
+    backdrop-filter: blur(var(--op-blur, 10px)) saturate(0.8);
+  }
+  .op .op-frost {
+    background: color-mix(in srgb, var(--op-panel) 80%, transparent);
+  }
+}
+@keyframes op-fog {
+  from {
+    opacity: 0.22;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op .op-dialog[open]::backdrop {
+    animation: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active), print {
+  .op .op-frost,
+  .op .op-dialog[open]::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--op-panel);
+  }
+}
+
 .op .op-drawer[open] {
   animation-name: op-enter;
 }
@@ -493,8 +528,8 @@ body.op[data-finish="paper"]::after {
 }
 @keyframes op-lift {
   from {
-    opacity: 0;
-    transform: translateY(9px) scale(0.99);
+    opacity: 0.55;
+    transform: translateY(7px) scale(0.992);
   }
 }
 @keyframes op-enter {
@@ -509,9 +544,6 @@ body.op[data-finish="paper"]::after {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .op dialog::backdrop {
-    backdrop-filter: none;
-  }
   .op .op-button:not(:disabled):active {
     transform: none;
   }

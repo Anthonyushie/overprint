@@ -206,9 +206,6 @@
   box-shadow: 7px 7px 0 var(--edge-print);
   border: var(--ink-rule);
 }
-.press .op-dialog::backdrop {
-  backdrop-filter: blur(2px);
-}
 .press .op-dialog h2 {
   font-size: 23px;
   font-weight: 530;
