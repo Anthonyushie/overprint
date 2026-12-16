@@ -154,7 +154,7 @@ try {
       await page
         .locator(".op")
         .evaluate((el) => getComputedStyle(el).backgroundColor),
-      "rgb(26, 27, 38)",
+      "rgb(16, 13, 22)",
     );
   } finally {
     await browser.close();

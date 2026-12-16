@@ -17,7 +17,8 @@ test("custom scopes and actionable colour diagnostics", () => {
   doc.themes["overprint-mono"].colors.blue = "#001122";
   assert.throws(() => compileTokens(doc), /Chroma/);
   delete doc.themes["overprint-mono"];
-  doc.themes["overprint-lake"].colors.ink = "#1a1b26";
+  doc.themes["overprint-lake"].colors.ink =
+    doc.themes["overprint-lake"].colors.paper;
   assert.throws(() => compileTokens(doc), /low contrast ink/);
   assert.throws(() => compileTokens({ ...tokens, scale: {} }), /scale space/);
 });
@@ -32,7 +33,7 @@ test("Solid compiles reactive TSX to DOM instructions", () => {
 test("Night has explicit selection and chart inks, with scoped defaults for custom themes", () => {
   const doc = structuredClone(tokens);
   const night = doc.themes["overprint-night"].colors;
-  assert.match(compileTokens(doc), /--op-cyan:#7dcfff/);
+  assert.match(compileTokens(doc), /--op-cyan:#85cdc7/);
   assert.notEqual(night.primary, night.ink);
   assert.notEqual(night.selected, night.primary);
   delete doc.themes["overprint-pop"].colors.primary;
