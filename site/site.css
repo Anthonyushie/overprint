@@ -103,9 +103,10 @@ nav,
   font-size: 13px;
   padding: 8px 12px;
 }
-.themes button[aria-pressed="true"] {
-  color: var(--op-paper);
-  background: var(--op-ink);
+.head .themes button {
+  min-height: var(--op-control-1);
+  padding-block: var(--op-space-1);
+  line-height: var(--op-space-5);
 }
 .themes i,
 .spot {
@@ -165,6 +166,7 @@ nav,
 .cover,
 .studio,
 .listening {
+  --example-inset: clamp(var(--op-space-6), 4vw, var(--op-space-10));
   display: grid;
   grid-template-columns: 1fr 1.1fr;
 }
@@ -175,12 +177,12 @@ nav,
 }
 .cover-text,
 .studio > div {
-  padding: clamp(28px, 4vw, 64px);
+  padding: var(--example-inset);
   display: flex;
   align-items: start;
   flex-direction: column;
   justify-content: center;
-  gap: 26px;
+  gap: var(--op-space-6);
 }
 .cover-text p,
 .studio p {
@@ -190,9 +192,9 @@ nav,
 }
 .cover-text .op-button,
 .studio .op-button {
-  min-height: 50px;
-  padding-inline: 22px;
-  gap: 22px;
+  min-height: var(--op-control-4);
+  padding-inline: var(--op-space-5);
+  gap: var(--op-space-5);
 }
 .op .hero-art {
   display: grid;
@@ -330,10 +332,10 @@ nav,
 }
 .listening section {
   min-width: 0;
-  padding: clamp(20px, 4vw, 68px);
+  padding: var(--example-inset);
 }
 .listening h1 {
-  margin-block: 22px 40px;
+  margin-block: var(--op-space-6) var(--op-space-8);
 }
 .op .track {
   display: grid;
@@ -498,8 +500,9 @@ nav,
   .example {
     gap: 22px;
   }
-  .cover-text {
-    gap: 20px;
+  .cover-text,
+  .studio > div {
+    gap: var(--op-space-5);
   }
   .studio .print {
     max-height: 300px;
@@ -528,6 +531,9 @@ nav,
   }
   .example-bar small {
     display: none;
+  }
+  .head .themes button {
+    min-height: var(--op-control-0);
   }
   .themes button {
     padding: 8px;

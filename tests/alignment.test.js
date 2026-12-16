@@ -130,3 +130,46 @@ test("shared alignment guides across themes, layouts and densities", async (t) =
     }
   }
 });
+
+test("example covers, navigation and footers share the same page edges", async (t) => {
+  const { server, url } = await preview();
+  t.after(() => server.close());
+  const b = await chromium.launch({ channel: "chromium" });
+  t.after(() => b.close());
+  const p = await b.newPage({ reducedMotion: "reduce" });
+  for (const [route, selector] of [
+    ["showcase", ".cover-text"],
+    ["records", ".listening section"],
+    ["workshops", ".studio > div"],
+  ]) {
+    await p.goto(url + "#" + route);
+    await p.locator(selector).waitFor();
+    await p.evaluate(() => document.fonts.ready);
+    for (const width of [320, 390, 1440, 2560]) {
+      await p.setViewportSize({ width, height: 850 });
+      const { edges, inset, action, theme } = await p.evaluate((s) => {
+        const copy = document.querySelector(s);
+        const rect = (e) => e.getBoundingClientRect();
+        return {
+          edges: [
+            ...document.querySelectorAll(".head,.example-bar,footer"),
+            copy.parentElement,
+          ].map((el) => [rect(el).left, rect(el).right]),
+          inset: rect(copy.querySelector("h1")).left - rect(copy).left,
+          action: copy.querySelector(".op-button")?.getBoundingClientRect()
+            .height,
+          theme: rect(document.querySelector(".head .themes")).height,
+        };
+      }, selector);
+      assert.equal(edges.length, 4);
+      const x = Math.max(16, (width - 1240) / 2);
+      for (const [left, right] of edges) {
+        near(left, x, route + " start");
+        near(right, width - x, route + " end");
+      }
+      near(inset, Math.max(24, Math.min(0.04 * width, 64)), route + " copy");
+      near(theme, width <= 740 ? 40 : 44, route + " theme control");
+      if (route !== "records") near(action, 52, route + " action");
+    }
+  }
+});
