@@ -201,3 +201,40 @@ test("phone legend keeps all four labels in aligned pairs in both modes", async 
     }
   }
 });
+
+test("trend markers keep their shape and follow the selected reading across resizes", async (t) => {
+  const { p } = await room(t, 390, "#admin");
+  const slider = p.getByRole("slider", { name: "Sheets sample" });
+  await slider.press("Home");
+  for (const width of [320, 1440]) {
+    await p.setViewportSize({ width, height: 840 });
+    for (const key of ["Home", "ArrowRight", "End"]) {
+      await slider.press(key);
+      const points = await p
+        .locator(".chart-panel .op-graph")
+        .evaluate((graph) => {
+          const svg = graph.querySelector("svg").getBoundingClientRect();
+          const fraction =
+            Number(graph.querySelector("input").value) /
+            Number(graph.querySelector("input").max);
+          return Array.from(graph.querySelectorAll("circle, rect"), (mark) => {
+            const box = mark.getBoundingClientRect();
+            return {
+              size: box.width,
+              height: box.height,
+              offset:
+                box.x +
+                box.width / 2 -
+                (svg.x + svg.width * (0.01 + 0.98 * fraction)),
+            };
+          });
+        });
+      assert.equal(points.length, 2);
+      for (const point of points) {
+        assert.ok(point.size >= 5);
+        assert.ok(Math.abs(point.size - point.height) < 1);
+        assert.ok(Math.abs(point.offset) < 1);
+      }
+    }
+  }
+});

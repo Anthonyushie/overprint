@@ -283,12 +283,6 @@
   margin: 0;
   min-width: 0;
 }
-.op-chart svg {
-  width: 100%;
-  display: block;
-  color: var(--op-action);
-  background: var(--op-panel);
-}
 .op-chart figcaption {
   display: flex;
   justify-content: space-between;
@@ -690,7 +684,27 @@ body.op[data-finish="paper"]::after {
   position: relative;
   min-width: 0;
 }
-.op-graph svg {
+.op-trend {
+  overflow: visible;
+}
+/* A normalised dash would end early when a fixed-weight stroke stretches. */
+.op-trace {
+  animation: op-reveal 0.55s ease-out;
+}
+@keyframes op-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.op-trend path[stroke] {
+  vector-effect: non-scaling-stroke;
+}
+.op-graph > svg {
+  width: 100%;
+  display: block;
   height: var(--plot-height);
   color: var(--op-cyan);
   background: none;
@@ -704,7 +718,7 @@ body.op[data-finish="paper"]::after {
   cursor: crosshair;
   opacity: 0;
 }
-.op-graph:has(input:focus-visible) svg {
+.op-graph:has(input:focus-visible) > svg {
   outline: 2px solid var(--op-action);
   outline-offset: 2px;
 }

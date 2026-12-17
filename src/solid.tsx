@@ -536,6 +536,12 @@ export function Chart(
     last() === 0 ? 300 : bars() ? (i + 0.5) * gap() : 6 + (588 * i) / last();
   const y = (n: number) =>
     168 - (158 * (n - limits().low)) / (limits().high - limits().low);
+  // Scale the traces to the plot, but draw the cursor in CSS pixels.
+  const cx = (i: number) => (100 * x(i)) / 600 + "%";
+  const cy = (value: number) => (100 * y(value)) / 178 + "%";
+  const mark = (i: number, key: "value" | "previous") =>
+    i === selected() ||
+    (p.points[i - 1]?.[key] == null && p.points[i + 1]?.[key] == null);
   const current = createMemo(() => p.points.map((a) => a.value));
   const read = (v: Sample) =>
     v == null ? "n/a" : v.toLocaleString("en-US", { maximumFractionDigits: 3 });
@@ -579,122 +585,106 @@ export function Chart(
             <span>{read(limits().low)}</span>
           </div>
           <div class="op-graph">
-            <svg
-              viewBox="0 0 600 178"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
-                  <stop stop-color="currentColor" stop-opacity=".3" />
-                  <stop
-                    offset="1"
-                    stop-color="currentColor"
-                    stop-opacity=".015"
-                  />
-                </linearGradient>
-              </defs>
-              <For each={[10, 49.5, 89, 128.5, 168]}>
-                {(v) => (
-                  <path
-                    d={"M0 " + v + "h600"}
-                    stroke="var(--op-rule)"
-                    stroke-dasharray="3 4"
-                  />
-                )}
-              </For>
-              <path d={"M0 " + y(0) + "h600"} stroke="var(--op-edge)" />
-              <Show when={!bars()}>
-                <path
-                  d={trace(current(), x, y, true)}
-                  fill={"url(#" + gradient + ")"}
-                />
-                <path
-                  class="op-stroke"
-                  pathLength="1"
-                  d={trace(current(), x, y)}
-                  stroke="currentColor"
-                  stroke-width="2.8"
-                  stroke-linejoin="round"
-                  fill="none"
-                />
-              </Show>
-              <For each={p.points}>
-                {(a, i) => (
-                  <Show when={a.value !== null}>
-                    <Show
-                      when={bars()}
-                      fallback={
-                        <Show
-                          when={
-                            last() < 15 ||
-                            selected() === i() ||
-                            p.points[i() - 1]?.value == null ||
-                            p.points[i() + 1]?.value == null
-                          }
-                        >
-                          <circle
-                            cx={x(i())}
-                            cy={y(a.value!)}
-                            r={selected() === i() ? 5 : 3}
-                            fill="var(--op-panel)"
-                            stroke="currentColor"
-                            stroke-width="2"
-                          />
-                        </Show>
-                      }
-                    >
-                      <rect
-                        class="op-column"
-                        x={x(i()) - gap() * 0.34}
-                        y={Math.min(y(a.value!), y(0))}
-                        width={gap() * 0.68}
-                        height={Math.max(1, Math.abs(y(a.value!) - y(0)))}
-                        fill="currentColor"
-                        opacity={selected() === i() ? 1 : 0.78}
-                      />
-                    </Show>
-                  </Show>
-                )}
-              </For>
-              <Show when={compare()}>
-                <path
-                  d={trace(
-                    p.points.map((a) => a.previous),
-                    x,
-                    y,
-                  )}
-                  stroke="var(--op-violet)"
-                  stroke-width="2"
-                  stroke-dasharray="5 4"
-                  fill="none"
-                />
-                <For each={p.points}>
-                  {(a, i) => (
-                    <Show
-                      when={
-                        a.previous != null &&
-                        (selected() === i() ||
-                          p.points[i() - 1]?.previous == null ||
-                          p.points[i() + 1]?.previous == null)
-                      }
-                    >
-                      <rect
-                        x={x(i()) - 3}
-                        y={y(a.previous!) - 3}
-                        width="6"
-                        height="6"
-                        fill="var(--op-violet)"
-                      />
-                    </Show>
+            <svg class="op-trend" aria-hidden="true">
+              <svg viewBox="0 0 600 178" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="currentColor" stop-opacity=".3" />
+                    <stop
+                      offset="1"
+                      stop-color="currentColor"
+                      stop-opacity=".015"
+                    />
+                  </linearGradient>
+                </defs>
+                <For each={[10, 49.5, 89, 128.5, 168]}>
+                  {(v) => (
+                    <path
+                      d={"M0 " + v + "h600"}
+                      stroke="var(--op-rule)"
+                      stroke-dasharray="3 4"
+                    />
                   )}
                 </For>
-              </Show>
-              <path
-                d={"M" + x(selected()) + " 6v164"}
-                stroke="var(--op-ink)"
-                stroke-dasharray="3 4"
-              />
+                <path d={"M0 " + y(0) + "h600"} stroke="var(--op-edge)" />
+                <Show when={!bars()}>
+                  <path
+                    d={trace(current(), x, y, true)}
+                    fill={"url(#" + gradient + ")"}
+                  />
+                  <path
+                    class="op-trace"
+                    d={trace(current(), x, y)}
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </Show>
+                <Show when={bars()}>
+                  <For each={p.points}>
+                    {(a, i) => (
+                      <Show when={a.value !== null}>
+                        <rect
+                          class="op-column"
+                          x={x(i()) - gap() * 0.34}
+                          y={Math.min(y(a.value!), y(0))}
+                          width={gap() * 0.68}
+                          height={Math.max(1, Math.abs(y(a.value!) - y(0)))}
+                          fill="currentColor"
+                          opacity={selected() === i() ? 1 : 0.78}
+                        />
+                      </Show>
+                    )}
+                  </For>
+                </Show>
+                <Show when={compare()}>
+                  <path
+                    d={trace(
+                      p.points.map((a) => a.previous),
+                      x,
+                      y,
+                    )}
+                    stroke="var(--op-comparison, var(--op-violet))"
+                    stroke-width="1.75"
+                    stroke-dasharray="5 4"
+                    fill="none"
+                  />
+                </Show>
+                <path
+                  d={"M" + x(selected()) + " 6v164"}
+                  stroke="var(--op-muted)"
+                  stroke-dasharray="3 4"
+                />
+              </svg>
+              <For each={p.points}>
+                {(a, i) => (
+                  <>
+                    <Show when={a.previous != null && mark(i(), "previous")}>
+                      <rect
+                        x={cx(i())}
+                        y={cy(a.previous!)}
+                        transform="translate(-3 -3)"
+                        width="6"
+                        height="6"
+                        fill="var(--op-comparison, var(--op-violet))"
+                      />
+                    </Show>
+                    <Show
+                      when={!bars() && a.value !== null && mark(i(), "value")}
+                    >
+                      <circle
+                        cx={cx(i())}
+                        cy={cy(a.value!)}
+                        r="4"
+                        fill="var(--op-panel)"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                      />
+                    </Show>
+                  </>
+                )}
+              </For>
             </svg>
             <Show when={last() > 0}>
               <input

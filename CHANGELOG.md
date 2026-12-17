@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Chart keeps the selected point round, comparison markers square and line weights steady from phone to desktop. Isolated readings remain visible across gaps.
 - Softened the paper texture across themes and dialogs to keep small type and fine lines clear.
 
 ## 0.3.0 · 16 December 2026
