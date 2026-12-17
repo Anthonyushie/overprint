@@ -96,6 +96,8 @@ try {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 995 });
     for (const [i, theme] of ["Pop", "Mono", "Night"].entries()) {
       await button(theme).click();
+      // A route switch moves a different control under the previous theme click.
+      await page.mouse.move(0, 0);
       for (const [j, slug] of [
         "showcase",
         "records",
