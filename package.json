@@ -40,7 +40,7 @@
   },
   "scripts": {
     "build": "node tools/build.js",
-    "test": "node --test tests/*.test.js",
+    "test": "node --test --test-concurrency=4 tests/*.test.js",
     "typecheck": "tsc --noEmit && tsc -p design",
     "preview": "node tools/preview.js",
     "browser": "node tests/browser.js",
