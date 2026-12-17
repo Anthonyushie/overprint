@@ -479,6 +479,9 @@
   display: inline-block;
   position: relative;
 }
+.op-tip [role="tooltip"]:not([hidden]) {
+  animation: op-fog var(--op-motion-0) ease-out;
+}
 .op-tip [role="tooltip"] {
   position: absolute;
   z-index: 1;

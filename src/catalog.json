@@ -182,7 +182,7 @@
   {
     "name": "Tooltip",
     "group": "Overlays",
-    "usage": "Give extra context on focus or hover. Keep required information visible.",
+    "usage": "Pause over the button for a hint, or focus it for an immediate explanation. Escape dismisses the hint.",
     "example": "<Tooltip label=\"What is gsm?\" hint=\"Paper weight in grams per square metre.\"/>"
   },
   {

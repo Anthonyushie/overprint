@@ -944,22 +944,45 @@ export function Popover(p: Children & { label: string }) {
 export function Tooltip(p: { label: string; hint: string }) {
   const id = createUniqueId();
   const [visible, setVisible] = createSignal(false);
+  let pending: number | undefined;
+  function escape(event: KeyboardEvent) {
+    if (event.key === "Escape") hide();
+  }
+  function hide() {
+    window.clearTimeout(pending);
+    window.removeEventListener("keydown", escape);
+    setVisible(false);
+  }
+  function show() {
+    window.clearTimeout(pending);
+    window.addEventListener("keydown", escape);
+    setVisible(true);
+  }
+  onCleanup(hide);
   return (
     <span
       class="op-tip"
-      onMouseEnter={() => setVisible(true)}
-      onMouseLeave={() => setVisible(false)}
-      onFocusIn={() => setVisible(true)}
-      onFocusOut={() => setVisible(false)}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") setVisible(false);
+      onPointerEnter={(event) => {
+        if (event.pointerType === "touch" || visible()) return;
+        // Hover can start without keyboard focus. Escape also cancels the wait.
+        window.addEventListener("keydown", escape);
+        window.clearTimeout(pending);
+        pending = window.setTimeout(show, 280);
       }}
+      onPointerLeave={(event) => {
+        if (!event.currentTarget.matches(":focus-within")) hide();
+      }}
+      onFocusIn={show}
+      onFocusOut={hide}
     >
       <button
         type="button"
         aria-describedby={id}
         class="op-button"
-        onClick={() => setVisible(true)}
+        onClick={(event) => {
+          event.currentTarget.focus({ preventScroll: true });
+          show();
+        }}
       >
         {p.label}
       </button>
