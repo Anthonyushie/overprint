@@ -559,15 +559,12 @@ export function Chart(
       (compare() ? " · Previous " + read(item.previous) : "")
     );
   };
-  const ticks = createMemo(() =>
-    p.points.flatMap((a, i) =>
-      i === last() ||
-      (i % Math.ceil(p.points.length / 4) === 0 &&
-        i < last() - Math.floor(last() / 8))
-        ? [a.label]
-        : [],
-    ),
-  );
+  const ticks = createMemo(() => {
+    const count = Math.min(p.points.length, p.points.length < 7 ? 3 : 4);
+    return Array.from({ length: count }, (_, i) =>
+      Math.round((i * last()) / Math.max(1, count - 1)),
+    );
+  });
   return (
     <figure class="op-chart">
       <figcaption>
@@ -719,7 +716,11 @@ export function Chart(
               />
             </Show>
             <div class="op-ticks" aria-hidden="true">
-              <For each={ticks()}>{(label) => <span>{label}</span>}</For>
+              <For each={ticks()}>
+                {(i) => (
+                  <span style={{ "--tick": cx(i) }}>{p.points[i]?.label}</span>
+                )}
+              </For>
             </div>
           </div>
         </div>

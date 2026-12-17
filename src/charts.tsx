@@ -198,7 +198,13 @@ export function StackedChart(p: {
             <div class="op-ticks" aria-hidden="true">
               <span>{rows()[0]?.label}</span>
               <Show when={last() > 4}>
-                <span>{rows()[Math.floor(last() / 2)]?.label}</span>
+                <span
+                  style={{
+                    "--tick": (Math.floor(last() / 2) + 0.5) * step() + "%",
+                  }}
+                >
+                  {rows()[Math.floor(last() / 2)]?.label}
+                </span>
               </Show>
               <Show when={last() > 0}>
                 <span>{rows()[last()]?.label}</span>

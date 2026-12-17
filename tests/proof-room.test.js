@@ -238,3 +238,34 @@ test("trend markers keep their shape and follow the selected reading across resi
     }
   }
 });
+
+test("interior date labels sit under their readings in line, bar and stack views", async (t) => {
+  const { p, button } = await room(t, 1440, "#admin");
+  for (const mode of ["Line", "Bars", "Counts"]) {
+    if (mode === "Counts") await p.goto(url + "#proof");
+    await button(mode).click();
+    const chart = p.locator(".op-graph");
+    const tick = chart.locator(".op-ticks span").nth(1);
+    const date = await tick.innerText();
+    const slider = chart.getByRole("slider");
+    await slider.press("Home");
+    const selectedDate = async () =>
+      (await slider.getAttribute("aria-valuetext")).split(/[·,]/, 1)[0].trim();
+    const max = Number(await slider.getAttribute("max"));
+    for (let i = 0; i < max && (await selectedDate()) !== date; i++)
+      await slider.press("ArrowRight");
+    assert.equal(await selectedDate(), date);
+    const x = async (locator) => {
+      const box = await locator.boundingBox();
+      return box.x + box.width / 2;
+    };
+    const sample = chart.locator(
+      mode === "Counts"
+        ? "line[y1='0'][y2='100%']"
+        : mode === "Bars"
+          ? ".op-column[opacity='1']"
+          : "circle",
+    );
+    assert.ok(Math.abs((await x(sample)) - (await x(tick))) < 1, mode);
+  }
+});
