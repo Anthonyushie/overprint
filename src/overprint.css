@@ -241,9 +241,14 @@
 .op-scroll {
   overflow-x: auto;
   max-width: 100%;
+  isolation: isolate;
+}
+.op-chart .op-scroll {
+  max-block-size: min(52dvh, 26rem);
 }
 .op-table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   width: 100%;
   text-align: left;
   font-size: var(--op-type-1);
@@ -255,10 +260,33 @@
 }
 .op-table .op-number {
   text-align: end;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.op-table th {
+.op-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--op-well);
+  border-bottom-color: var(--op-edge);
   color: var(--op-muted);
+  font-size: var(--op-type-0);
+  font-weight: 580;
+}
+.op-table .op-key {
+  position: sticky;
+  inset-inline-start: 0;
+  min-width: 6rem;
+  max-width: min(14rem, 35vw);
+  overflow-wrap: anywhere;
+  border-inline-end: 1px solid var(--op-rule);
+}
+.op-table thead .op-key {
+  z-index: 3;
+}
+.op-table tbody .op-key {
+  z-index: 1;
+  background: inherit;
   font-weight: 550;
 }
 .op-table caption {
@@ -266,7 +294,10 @@
   padding: var(--op-cell);
   font-weight: 600;
 }
-.op-table tbody tr:hover {
+.op-table tbody tr {
+  background: var(--op-panel);
+}
+.op-table tbody tr:is(:hover, :focus-within) {
   background: var(--op-well);
 }
 .op-meter {

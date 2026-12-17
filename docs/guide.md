@@ -61,6 +61,8 @@ Write dates with a month name and year. Include a zone for times shared across r
 
 Use Button for actions and a link for navigation. Keep stable labels for toggles. Dialog and Drawer are controlled by the caller's open state. Update it in the close handler. Tabs support horizontal arrows, Home and End. Do not hide essential information inside a tooltip. Use the native date input for local dates.
 
+Use `<Table rowHeaders numericColumns={[1, 2]} … />` when the first column names each row and the next two show quantities. Column indexes start at zero. Row names stay visible during horizontal scrolling. Use short names, put units in the heading or caption and explain missing readings. A null cell displays an em dash. Zero stays visible.
+
 ## Explore the proof room
 
 Open `?theme=night#proof` or use the command palette to find **Proof room**. Choose 14 or 28 days. Drag across Daily run, or focus it and use the arrow keys, Home and End. **Share** rescales each complete column to 100%. The legend highlights one series without changing totals. The ranked list and the date beside the composer follow the selected day. The intervals cover the full period.

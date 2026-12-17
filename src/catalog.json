@@ -116,8 +116,8 @@
   {
     "name": "Table",
     "group": "Data",
-    "usage": "Provide a caption, explicit headers and a useful empty state. Allow horizontal scrolling.",
-    "example": "<Table caption=\"Paper supply\" columns={[\"Paper\",\"Sheets\"]} rows={[[\"Cotton\",30],[\"Linen\",0],[\"Vellum\",\"Unknown\"]]}/>"
+    "usage": "Keep row names in view as the table scrolls. Align quantities on the right and distinguish zero from a missing count.",
+    "example": "<Stack><Table caption=\"Paper supply · sheets\" rowHeaders numericColumns={[1,2,3]} columns={[\"Stock\",\"On hand\",\"Reserved\",\"Available\"]} rows={enabled() ? [] : [[\"Cotton 300\",\"1,640\",390,\"1,250\"],[\"Linen 250\",420,420,0],[\"Kraft 180\",680,120,560],[\"Vellum\",null,80,\"Unknown\"]]} empty=\"No stock matches. Clear the filter to see all paper.\"/><Switch label=\"Show empty results\" checked={enabled()} onChange={setEnabled}/></Stack>"
   },
   {
     "name": "Meter",

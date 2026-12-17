@@ -392,15 +392,27 @@ export function Table(p: {
   caption: string;
   columns: string[];
   rows: JSX.Element[][];
+  rowHeaders?: boolean;
+  numericColumns?: readonly number[];
   empty?: string;
 }) {
+  const cellClass = (index: number) => ({
+    "op-key": p.rowHeaders && index === 0,
+    "op-number": p.numericColumns?.includes(index),
+  });
   return (
     <div class="op-scroll" role="region" tabIndex={0} aria-label={p.caption}>
       <table class="op-table">
         <caption>{p.caption}</caption>
         <thead>
           <tr>
-            <For each={p.columns}>{(c) => <th scope="col">{c}</th>}</For>
+            <For each={p.columns}>
+              {(c, i) => (
+                <th scope="col" classList={cellClass(i())}>
+                  {c}
+                </th>
+              )}
+            </For>
           </tr>
         </thead>
         <tbody>
@@ -416,7 +428,20 @@ export function Table(p: {
           >
             {(row) => (
               <tr>
-                <For each={row}>{(cell) => <td>{cell ?? "—"}</td>}</For>
+                <For each={row}>
+                  {(cell, i) => (
+                    <Show
+                      when={p.rowHeaders && i() === 0}
+                      fallback={
+                        <td classList={cellClass(i())}>{cell ?? "—"}</td>
+                      }
+                    >
+                      <th scope="row" classList={cellClass(i())}>
+                        {cell ?? "—"}
+                      </th>
+                    </Show>
+                  )}
+                </For>
               </tr>
             )}
           </For>
@@ -729,6 +754,8 @@ export function Chart(
         <summary>Data table · {p.unit}</summary>
         <Table
           caption={p.label}
+          rowHeaders
+          numericColumns={compare() ? [1, 2] : [1]}
           columns={
             compare() ? ["Sample", "Current", "Previous"] : ["Sample", "Value"]
           }

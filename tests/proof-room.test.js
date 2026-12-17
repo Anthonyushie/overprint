@@ -300,3 +300,66 @@ test("the initial assistant shares the chart row without stretching the input in
     assert.equal(new Set(bounds.prompts).size, 1);
   }
 });
+
+test("phone tables keep the sample, column and total together while scrolling", async (t) => {
+  const { p } = await room(t);
+  await p.locator(".op-composition summary").tap();
+  await p.evaluate(() => document.fonts.ready);
+  const view = p.locator(".op-composition .op-scroll");
+  const geometry = await view.evaluate((el) => {
+    const last = el.querySelector("tbody tr:last-child");
+    const name = last.querySelector('th[scope="row"]');
+    const total = last.lastElementChild;
+    const label = el.querySelector("thead th:last-child");
+    el.scrollTo(el.scrollWidth, el.scrollHeight);
+    const box = el.getBoundingClientRect();
+    const lines = [...el.querySelectorAll("tbody :is(th,td)")].map((cell) => {
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      return range.getClientRects().length;
+    });
+    return {
+      scrolled: el.scrollLeft > 0 && el.scrollTop > 0,
+      keyOffset: name.getBoundingClientRect().left - box.left,
+      headerOffset: label.getBoundingClientRect().top - box.top,
+      endOffset: box.right - total.getBoundingClientRect().right,
+      lines: Math.max(...lines),
+      total: total.textContent,
+      heading: label.textContent,
+      date: name.textContent,
+    };
+  });
+  assert.equal(geometry.scrolled, true);
+  assert.ok(Math.abs(geometry.keyOffset) <= 1);
+  assert.ok(Math.abs(geometry.headerOffset) <= 1);
+  assert.ok(Math.abs(geometry.endOffset) <= 1);
+  assert.equal(geometry.lines, 1);
+  assert.equal(geometry.heading, "Total");
+  assert.equal(geometry.date, "Jun 28");
+  assert.equal(geometry.total, "210");
+});
+
+test("Table names rows, aligns quantities and distinguishes zero, missing and empty", async (t) => {
+  const { p } = await room(t, 390, "?group=data#components");
+  const table = p.getByRole("table", { name: "Paper supply · sheets" });
+  await table.waitFor();
+  assert.equal(await table.getByRole("rowheader").count(), 4);
+  assert.deepEqual(
+    await table.getByRole("row").last().getByRole("cell").allTextContents(),
+    ["—", "80", "Unknown"],
+  );
+  assert.equal(
+    await table.getByRole("cell", { name: "0", exact: true }).count(),
+    1,
+  );
+  assert.ok(
+    await table
+      .locator("td, thead th:not(:first-child)")
+      .evaluateAll((cells) =>
+        cells.every((cell) => getComputedStyle(cell).textAlign === "end"),
+      ),
+  );
+  await p.getByRole("switch", { name: "Show empty results" }).tap();
+  assert.equal(await table.getByRole("cell").getAttribute("colspan"), "4");
+  assert.match(await table.innerText(), /No stock matches/);
+});

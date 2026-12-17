@@ -216,6 +216,11 @@ export function StackedChart(p: {
           <summary>Data table · {p.unit}</summary>
           <Table
             caption={p.label}
+            rowHeaders
+            numericColumns={Array.from(
+              { length: p.series.length + 1 },
+              (_, i) => i + 1,
+            )}
             columns={["Sample", ...p.series, "Total"]}
             rows={rows().map((r) => [
               r.label,
