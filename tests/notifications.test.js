@@ -74,5 +74,9 @@ test("notifications reflect real actions, keep read state and preserve the activ
   assert.equal(await dialog.getByRole("listitem").count(), 0);
   await page.keyboard.press("Escape");
   await page.getByRole("link", { name: "Activity" }).click();
-  assert.match(await page.getByRole("main").innerText(), /Received 500/);
+  const activity = page.getByRole("list", { name: "Recent activity" });
+  assert.match(
+    await activity.getByRole("listitem").first().innerText(),
+    /Received 500 sheets of Cotton 300/,
+  );
 });
