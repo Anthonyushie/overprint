@@ -321,3 +321,40 @@ test("kitchen sink keeps its guides across short and scrolling groups", async (t
     }
   }
 });
+
+test("batch actions preserve the queue and return focus even when the last result leaves", async (t) => {
+  const { server, url } = await preview();
+  t.after(() => server.close());
+  const browser = await chromium.launch({ channel: "chromium" });
+  t.after(() => browser.close());
+  const p = await browser.newPage({ reducedMotion: "reduce" });
+  const select = p.getByLabel("Select page");
+  const first = p.getByLabel(/^Select job /).first();
+  const search = p.getByLabel("Search jobs");
+  const status = p.getByLabel("Filter by status");
+  for (const layout of ["cards", "press"]) {
+    await p.goto(url + "?layout=" + layout + "#jobs");
+    await select.waitFor();
+    await p.evaluate(() => document.fonts.ready);
+    for (const width of [1440, 860, 390, 320]) {
+      await p.setViewportSize({ width, height: 900 });
+      const start = await first.boundingBox();
+      assert.equal(
+        (await search.boundingBox()).y,
+        (await status.boundingBox()).y,
+      );
+      await first.check();
+      assert.deepEqual(await first.boundingBox(), start);
+      await p.getByRole("button", { name: "Cancel" }).click();
+      assert.ok(await select.evaluate((e) => e === document.activeElement));
+      assert.deepEqual(await first.boundingBox(), start);
+    }
+    await status.selectOption("Printing");
+    await search.fill("#4349");
+    await select.check();
+    await p.getByLabel("Move selected jobs to").selectOption("Complete");
+    await p.getByRole("button", { name: "Apply" }).click();
+    assert.equal(await first.count(), 0);
+    assert.ok(await search.evaluate((e) => e === document.activeElement));
+  }
+});

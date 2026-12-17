@@ -292,7 +292,6 @@
 .band,
 .key-list button,
 .filters,
-.batch,
 .job-name,
 .job-print,
 .stage,
@@ -561,20 +560,43 @@
 }
 
 .queue {
+  container-type: inline-size;
   padding: 0;
   scroll-margin-top: calc(var(--top) + 12px);
 }
-.queue .bar,
-.batch {
+.queue .bar {
   padding: var(--gap) var(--pad);
   flex-wrap: wrap;
 }
-.filters,
-.batch {
-  flex-wrap: wrap;
+.queue-heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
 }
-.batch {
-  background: var(--op-highlight);
+.queue-heading h2 span {
+  margin-inline-start: var(--op-space-1);
+  font: 500 12px var(--op-mono);
+  color: var(--op-muted);
+  letter-spacing: normal;
+}
+.queue-heading[data-selecting="true"] h2 span {
+  color: var(--op-action);
+}
+@container (max-width: 39rem) {
+  .queue-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .queue .filters input,
+  .queue .batch select {
+    flex: 1;
+  }
+}
+@container (max-width: 22rem) {
+  .filters .export {
+    min-width: var(--utility);
+  }
+  .filters .export span {
+    display: none;
+  }
 }
 .queue :is(.op-button, .op-input) {
   width: auto;
@@ -824,10 +846,6 @@
   }
   .queue th button {
     min-height: 32px;
-  }
-  .queue .filters input[type="search"] {
-    flex: 1;
-    min-width: 100px;
   }
   .queue .filters :is(.op-button, .op-input) {
     font-size: 12px;

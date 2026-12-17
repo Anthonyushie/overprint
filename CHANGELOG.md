@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kept the print queue still when selecting jobs. Batch actions use the filter row and return keyboard focus after Apply or Cancel.
 - Added row headers and numeric columns to Table. Chart tables keep labels in view and numbers intact when you scroll.
 - Preserved the full preview width in browsers with hidden scrollbars.
 - Kept the kitchen sink toolbar, group buttons and first example aligned when switching between short and scrolling groups.

@@ -143,11 +143,14 @@ mobile(
     const all = page.getByLabel("Select page"),
       first = page.getByLabel(/^Select job /).first();
     for (const box of [all, first]) await target(box, 28, 28);
+    const before = await first.boundingBox();
     await first.tap({ position: { x: 3, y: 4 } });
     assert.ok(await first.isChecked());
+    assert.deepEqual(await first.boundingBox(), before);
     assert.ok(await all.evaluate((el) => el.indeterminate));
     await all.tap();
     assert.ok(await all.isChecked());
+    assert.deepEqual(await first.boundingBox(), before);
     await all.tap();
     assert.equal(await first.isChecked(), false);
     assert.equal(await page.locator("dialog[open]").count(), 0);

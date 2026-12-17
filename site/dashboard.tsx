@@ -318,6 +318,15 @@ function Queue(p: { studio: Studio; recent: boolean }) {
   const [page, setPage] = createSignal(1);
   const [selected, setSelected] = createSignal<number[]>([]);
   const [move, setMove] = createSignal<string>(stages[1]);
+  let queue!: HTMLElement;
+  function finishSelection() {
+    setSelected([]);
+    // Moving the last matching job out of a filter removes the table.
+    const target =
+      queue.querySelector<HTMLInputElement>("thead input") ??
+      queue.querySelector<HTMLInputElement>('input[type="search"]');
+    target?.focus({ preventScroll: true });
+  }
   const filtered = createMemo(() =>
     s
       .jobs()
@@ -371,7 +380,7 @@ function Queue(p: { studio: Studio; recent: boolean }) {
     </th>
   );
   return (
-    <section class="sheet queue" id="queue" tabIndex={-1}>
+    <section ref={queue} class="sheet queue" id="queue" tabIndex={-1}>
       <LiveRegion
         message={
           filtered().length +
@@ -380,64 +389,81 @@ function Queue(p: { studio: Studio; recent: boolean }) {
           " selected."
         }
       />
-      <div class="bar queue-heading">
+      <div class="bar queue-heading" data-selecting={selected().length > 0}>
         <h2>
-          {p.recent ? "Recent jobs" : "All jobs"} <sup>{filtered().length}</sup>
+          {p.recent ? "Recent jobs" : "All jobs"}{" "}
+          <span>
+            {selected().length
+              ? selected().length + " selected"
+              : filtered().length}
+          </span>
         </h2>
-        <div class="filters">
-          <input
-            class="op-input"
-            type="search"
-            aria-label="Search jobs"
-            placeholder="Search jobs…"
-            value={s.search()}
-            onInput={(e) => s.setSearch(e.currentTarget.value)}
-          />
-          <select
-            class="op-input"
-            aria-label="Filter by status"
-            onChange={(e) => s.setStage(e.currentTarget.value)}
-          >
-            <option value="" selected={!s.stage()}>
-              All statuses
-            </option>
-            <For each={stages}>
-              {(stage) => (
-                <option selected={stage === s.stage()}>{stage}</option>
-              )}
-            </For>
-          </select>
-          <Button
-            aria-label="Export matching jobs as CSV"
-            title="Export matching jobs as CSV"
-            disabled={!filtered().length}
-            onClick={() => download(filtered())}
-          >
-            <Icon name="download" size={16} />
-            CSV
-          </Button>
-        </div>
+        <Show
+          when={selected().length}
+          fallback={
+            <div class="filters">
+              <input
+                class="op-input"
+                type="search"
+                aria-label="Search jobs"
+                placeholder="Search…"
+                value={s.search()}
+                onInput={(e) => s.setSearch(e.currentTarget.value)}
+              />
+              <select
+                class="op-input"
+                aria-label="Filter by status"
+                onChange={(e) => s.setStage(e.currentTarget.value)}
+              >
+                <option value="" selected={!s.stage()}>
+                  All statuses
+                </option>
+                <For each={stages}>
+                  {(stage) => (
+                    <option selected={stage === s.stage()}>{stage}</option>
+                  )}
+                </For>
+              </select>
+              <Button
+                class="export"
+                aria-label="Export matching jobs as CSV"
+                title="Export matching jobs as CSV"
+                disabled={!filtered().length}
+                onClick={() => download(filtered())}
+              >
+                <Icon name="download" size={16} />
+                <span>CSV</span>
+              </Button>
+            </div>
+          }
+        >
+          <div class="filters batch">
+            <select
+              class="op-input"
+              aria-label="Move selected jobs to"
+              onChange={(e) => setMove(e.currentTarget.value)}
+            >
+              <For each={stages}>
+                {(stage) => (
+                  <option selected={stage === move()}>{stage}</option>
+                )}
+              </For>
+            </select>
+            <Button
+              tone="primary"
+              onClick={() => {
+                s.update(selected(), move());
+                finishSelection();
+              }}
+            >
+              Apply
+            </Button>
+            <Button tone="quiet" onClick={finishSelection}>
+              Cancel
+            </Button>
+          </div>
+        </Show>
       </div>
-      <Show when={selected().length}>
-        <div class="batch">
-          <span>{selected().length} selected</span>
-          <select
-            class="op-input"
-            aria-label="Move selected jobs to"
-            onChange={(e) => setMove(e.currentTarget.value)}
-          >
-            <For each={stages}>
-              {(stage) => <option selected={stage === move()}>{stage}</option>}
-            </For>
-          </select>
-          <Button tone="primary" onClick={() => s.update(selected(), move())}>
-            Apply
-          </Button>
-          <Button tone="quiet" onClick={() => setSelected([])}>
-            Cancel
-          </Button>
-        </div>
-      </Show>
       <Show
         when={filtered().length}
         fallback={
