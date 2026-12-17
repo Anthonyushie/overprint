@@ -694,8 +694,7 @@
 }
 @container (max-width: 41rem) {
   .queue .op-scroll {
-    /* Reserve the last two columns beside the pinned name at the end of a pan. */
-    --job-width: clamp(104px, 100cqi - 180px, 176px);
+    --job-width: 176px;
     scroll-padding-inline-start: var(--job-width);
   }
   .queue .op-table {
@@ -721,6 +720,37 @@
   }
   .queue .job-name .print {
     width: 28px;
+  }
+}
+.pan-columns {
+  display: none;
+}
+@container (width < 586px) {
+  .queue-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .queue .pan-columns {
+    display: inline-flex;
+    gap: var(--op-space-1);
+    align-items: center;
+    min-height: 32px;
+    font-size: 12px;
+    font-weight: 550;
+    border: none;
+    padding: 0;
+    color: var(--op-action);
+    background: none;
+  }
+  .pan-columns[data-back="true"] {
+    flex-direction: row-reverse;
+  }
+  .pan-columns[data-back="true"] svg {
+    transform: rotate(180deg);
+  }
+  .queue .op-scroll {
+    scroll-behavior: smooth;
   }
 }
 @container (max-width: 26rem) {

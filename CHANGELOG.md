@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a More columns control alongside touch scrolling in narrow print queues. It steps through hidden columns and returns to the start.
 - Kept job names visible while panning on phones and stopped columns from shifting during sorting, filtering and paging.
 - Made every print queue column sortable. Booked follows calendar order and Status follows the production sequence. The active column shows and announces its direction.
 - Kept the print queue still when selecting jobs. Batch actions use the filter row and return keyboard focus after Apply or Cancel.

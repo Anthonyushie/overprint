@@ -7,6 +7,7 @@ import {
   Index,
   Show,
   Match,
+  onCleanup,
   Switch,
 } from "solid-js";
 import {
@@ -331,6 +332,21 @@ function Queue(p: { studio: Studio; recent: boolean }) {
   const [selected, setSelected] = createSignal<number[]>([]);
   const [move, setMove] = createSignal<string>(stages[1]);
   let queue!: HTMLElement;
+  let viewport!: HTMLDivElement;
+  const [atEnd, setAtEnd] = createSignal(false);
+  function measureColumns() {
+    setAtEnd(
+      viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 1,
+    );
+  }
+  function panColumns() {
+    const key = viewport.querySelector<HTMLElement>(".op-key")!;
+    viewport.scrollTo({
+      left: atEnd()
+        ? 0
+        : viewport.scrollLeft + viewport.clientWidth - key.offsetWidth,
+    });
+  }
   function finishSelection() {
     setSelected([]);
     // Moving the last matching job out of a filter removes the table.
@@ -427,14 +443,27 @@ function Queue(p: { studio: Studio; recent: boolean }) {
         }
       />
       <div class="bar queue-heading" data-selecting={selected().length > 0}>
-        <h2>
-          {p.recent ? "Recent jobs" : "All jobs"}{" "}
-          <span>
-            {selected().length
-              ? selected().length + " selected"
-              : filtered().length}
-          </span>
-        </h2>
+        <div class="queue-title">
+          <h2>
+            {p.recent ? "Recent jobs" : "All jobs"}{" "}
+            <span>
+              {selected().length
+                ? selected().length + " selected"
+                : filtered().length}
+            </span>
+          </h2>
+          <Show when={filtered().length}>
+            <button
+              class="pan-columns"
+              data-back={atEnd()}
+              aria-controls="job-columns"
+              onClick={panColumns}
+            >
+              {atEnd() ? "First columns" : "More columns"}
+              <Icon name="arrow" size={15} />
+            </button>
+          </Show>
+        </div>
         <Show
           when={selected().length}
           fallback={
@@ -511,6 +540,14 @@ function Queue(p: { studio: Studio; recent: boolean }) {
       >
         <div
           class="op-scroll"
+          id="job-columns"
+          ref={(node) => {
+            viewport = node;
+            const observer = new ResizeObserver(measureColumns);
+            observer.observe(node);
+            onCleanup(() => observer.disconnect());
+          }}
+          onScroll={measureColumns}
           tabIndex={0}
           role="region"
           aria-label="Print jobs"

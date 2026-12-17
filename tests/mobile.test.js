@@ -468,8 +468,15 @@ mobile(
             .getByRole("switch", { name: "Compact" })
             .setChecked(compact);
           const view = page.locator(".queue .op-scroll");
+          await button("More columns").tap();
+          if (width === 320) {
+            const booked = await button("Booked").boundingBox();
+            const job = await view.locator(".op-key").first().boundingBox();
+            assert.ok(booked.x >= job.x + job.width - 1);
+            await button("More columns").tap();
+          }
+          await button("First columns").waitFor();
           const bounds = await view.evaluate((el) => {
-            el.scrollLeft = el.scrollWidth;
             const box = el.getBoundingClientRect();
             return Array.from(el.querySelectorAll("tr"), (row) => {
               const key = row.querySelector(".op-key").getBoundingClientRect();
@@ -496,7 +503,8 @@ mobile(
           assert.ok(
             await page.locator("th[aria-sort]").getByText("Status").isVisible(),
           );
-          await view.evaluate((el) => (el.scrollLeft = 0));
+          await button("First columns").tap();
+          assert.equal(await view.evaluate((el) => el.scrollLeft), 0);
         }
       }
     }
