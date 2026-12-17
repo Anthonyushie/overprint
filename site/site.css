@@ -50,7 +50,7 @@ nav,
   gap: 12px;
 }
 .head {
-  height: 80px;
+  height: 68px;
 }
 .op .head a,
 .op .example-bar a {
@@ -63,9 +63,13 @@ nav,
 .op .head .logo {
   color: var(--op-ink);
   gap: 9px;
-  letter-spacing: -0.055em;
-  font-size: 25px;
-  font-weight: 670;
+  letter-spacing: -0.04em;
+  font-size: 22px;
+  font-weight: 630;
+}
+.head .logo svg {
+  width: 24px;
+  color: var(--op-action);
 }
 .head nav,
 .example-bar nav {
@@ -83,8 +87,7 @@ nav,
   text-underline-offset: 6px;
 }
 .themes {
-  padding: 3px;
-  border: 1px solid var(--op-rule);
+  padding: var(--op-space-1);
   background: var(--op-well);
 }
 .themes button,
@@ -116,6 +119,10 @@ nav,
   background: var(--op-lilac);
   border: 1px solid currentColor;
 }
+.themes button:not([aria-pressed="true"]):hover {
+  background: var(--op-panel);
+  color: var(--op-action);
+}
 .themes button:nth-child(2) i {
   background: linear-gradient(90deg, currentColor 50%, transparent 50%);
 }
@@ -129,7 +136,7 @@ nav,
   vertical-align: -1px;
 }
 .example-bar {
-  min-height: 78px;
+  min-height: 68px;
   flex-wrap: wrap;
 }
 .example-bar small {
@@ -140,16 +147,16 @@ nav,
   min-height: 36px;
 }
 .op h1 {
-  font-size: clamp(66px, 8vw, 116px);
-  line-height: 0.94;
-  letter-spacing: -0.052em;
-  font-weight: 570;
+  font-size: clamp(60px, 7.3vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 540;
   padding-right: 0.09em;
 }
 .op h2 {
-  font-size: clamp(24px, 2.65vw, 40px);
+  font-size: clamp(24px, 2.5vw, 36px);
   font-weight: 560;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   line-height: 1.2;
 }
 .op h2 sup {
@@ -709,10 +716,6 @@ nav,
   white-space: nowrap;
 }
 
-.op .head nav a[href="#lab"] {
-  color: var(--op-action);
-  font-weight: 660;
-}
 @media (min-width: 961px) and (max-width: 1100px) {
   .head nav {
     gap: 16px;
