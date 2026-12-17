@@ -742,6 +742,7 @@
 }
 @container (width < 586px) {
   .queue-title {
+    min-height: 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -787,6 +788,7 @@
   .queue thead th:nth-child(4) {
     width: var(--middle);
   }
+  .pan-columns .suffix,
   .queue .job-name .print {
     display: none;
   }

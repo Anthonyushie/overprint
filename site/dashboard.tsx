@@ -456,10 +456,14 @@ function Queue(p: { studio: Studio; recent: boolean }) {
             <button
               class="pan-columns"
               data-back={atEnd()}
+              aria-label={atEnd() ? "First columns" : "More columns"}
               aria-controls="job-columns"
               onClick={panColumns}
             >
-              {atEnd() ? "First columns" : "More columns"}
+              <span>
+                {atEnd() ? "First" : "More"}
+                <span class="suffix"> columns</span>
+              </span>
               <Icon name="arrow" size={15} />
             </button>
           </Show>

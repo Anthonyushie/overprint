@@ -158,6 +158,31 @@ mobile(
 );
 
 mobile(
+  "overview filters hold their position during selection and empty searches",
+  async ({ go, page }) => {
+    await go("#admin");
+    const queue = page.locator(".queue");
+    const top = () =>
+      queue.evaluate(
+        (el) =>
+          el.querySelector(".filters").getBoundingClientRect().top -
+          el.getBoundingClientRect().top,
+      );
+    const start = await top();
+    const select = page.getByLabel("Select page");
+    await select.tap();
+    assert.equal(await top(), start);
+    await select.tap();
+    await page.getByLabel("Search jobs").fill("no matching title");
+    assert.equal(
+      await page.getByRole("button", { name: "More columns" }).count(),
+      0,
+    );
+    assert.equal(await top(), start);
+  },
+);
+
+mobile(
   "mobile job filters and editor use readable fields and save a draft",
   async ({ go, page, button }) => {
     await go("#jobs");
