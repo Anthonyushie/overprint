@@ -18,9 +18,9 @@ Choose new output paths. The CLI refuses to replace an existing file. The same o
 
 Copy [the token document](../src/tokens.json). Retain the scales and clone a theme under a fresh key such as `overprint-lake`. Each role takes a six-digit hex value. Keep every scale ascending and preserve its length. Run the token compiler. Load the generated sheet after the core stylesheet and set `data-theme="overprint-lake"` on the section with class `op`. The bundled theme names also work as classes. Choose one theme per element.
 
-Body text and secondary text use ink and muted. Use edge for control boundaries, rule for decorative dividers and action for interactive emphasis. Use the five spot colours for graphics. Never assume a spot is a legible text colour. Mono has zero chroma. Night uses a near-black plum ground. Rail, panel and well get progressively lighter. Set ordinary text in neutral ink, reserve lilac and orchid for actions and selection, and use teal and violet to compare series. Keep illustration and status colours separate. Use primary with on-primary, and selected with on-selected. Existing custom palettes derive these pairs from ink and paper until you set them explicitly.
+Body text and secondary text use ink and muted. Use edge for control boundaries, rule for decorative dividers and action for interactive emphasis. Use the five spot colours for graphics. Never assume a spot is a legible text colour. Mono has zero chroma. Night uses a near-black plum ground. Rail, panel and well get progressively lighter. Set ordinary text in neutral ink, reserve lilac and orchid for actions and selection, and use teal and violet to compare two equally important series. Keep illustration and status colours separate. Use primary with on-primary, and selected with on-selected. Existing custom palettes derive these pairs from ink and paper until you set them explicitly.
 
-Set `finish="paper"` on Surface or `data-finish="paper"` on the outer .op element for a fine grain. It uses a local monochrome tile, ignores pointer events and disappears in print and forced colours. Use one paper layer per page. Motion follows the reduced motion preference. The compiler checks text, action pairs and essential boundaries. Check the final composition in the browser as well.
+Set `finish="paper"` on Surface or `data-finish="paper"` on the outer .op element for a fine grain. A local monochrome tile darkens light paper and lifts dark paper. It ignores pointer events and disappears in print and forced colours. Use one paper layer per page. Motion follows the reduced motion preference. The compiler checks text, action pairs and essential boundaries. Check the final composition in the browser as well.
 
 Space, type, radius, layout and depth steps use pixels. Motion uses milliseconds. Reference the scale with `var(--op-space-4)` or `var(--op-motion-0)`. Choose compact density for repeated rows with `data-density="compact"`. Keep the more generous default for touch-heavy views. Use wrapping rows and the responsive grid. An overflowing table should scroll inside its labelled region.
 
@@ -41,7 +41,9 @@ Use a 4px spacing rhythm and a 20px line box for field and button labels. Centre
 
 - Centre example navigation, covers and footers on the 1240px measure (`--op-measure-0`). Reserve 3vw on each side, clamped to 16–48px. Cover text uses a 24–64px inset and a 52px action. The theme group is 44px high, or 40px through 740px.
 - Centre the workspace on the 1600px measure (`--op-measure-1`) **after** reserving the rail. Use the same outer gutter for the toolbar and main grid. Compact uses 16px on desktop. At phone widths use 16px for comfortable and 12px for compact. Put metadata above the title row and centre the action on the heading itself.
-- From 1200px, use four metric columns. Align the chart and Lab canvas to the first three and start the adjacent panel on the fourth. Centre a sparkline beside its value. Match the first and last ticks to the plot edges. Supply a `legend` to the Solid `Chart` to pair the key with the live reading. They wrap together below the plot. Keep `label` meaningful for assistive technology.
+- From 1200px, use four metric columns. Align the chart and Lab canvas to the first three and start the adjacent panel on the fourth. Centre each sparkline beside its value. In Cards, mark the selected metric with a top rule and give its sparkline the same ink as the main series.
+- Use a dashed line for the previous period. For a quieter comparison, set `--op-comparison: var(--op-muted)` on the chart container and use that colour in the legend too. Pair the key and live reading above the plot with the Solid `Chart` prop `legend`. Keep `label` meaningful for assistive technology.
+- Keep date labels short. The first and last labels sit at the plot edges. Interior labels follow the actual readings. When a chart grows to fill a row, end the pointer target above the dates.
 - Align the first checkbox to the section heading. Apply `op-number` to the header and cells of a numeric column. Put the sort arrow before the label so the last digit stays on the right guide. At small widths let the labelled table scroll independently.
 
 ## Compose a workflow
@@ -61,7 +63,7 @@ Use Button for actions and a link for navigation. Keep stable labels for toggles
 
 ## Explore the proof room
 
-Open `?theme=night#proof` or use the command palette to find **Proof room**. Choose 14 or 28 days. Drag across Daily run, or focus it and use the arrow keys, Home and End. **Share** rescales each complete column to 100%. The legend highlights one series without changing totals. The ranked list follows the selected day and the intervals cover the full period.
+Open `?theme=night#proof` or use the command palette to find **Proof room**. Choose 14 or 28 days. Drag across Daily run, or focus it and use the arrow keys, Home and End. **Share** rescales each complete column to 100%. The legend highlights one series without changing totals. The ranked list and the date beside the composer follow the selected day. The intervals cover the full period.
 
 These seven components are available through the Solid entry point. Open `?group=charts#components` or `?group=conversation#components` to try each one and copy its source.
 
