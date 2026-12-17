@@ -296,8 +296,8 @@ try {
   const stacked = page.locator('[data-name="StackedChart"]');
   await stacked.locator(".op-chart summary").click();
   const incomplete = stacked.getByRole("row", { name: /Jun 6 / });
+  assert.equal(await incomplete.getByRole("rowheader").textContent(), "Jun 6");
   assert.deepEqual(await incomplete.getByRole("cell").allTextContents(), [
-    "Jun 6",
     "14",
     "Missing",
     "2",
