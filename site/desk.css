@@ -1,12 +1,12 @@
 .desk {
-  --rim: var(--page-inset);
+  --rim: clamp(var(--op-space-4), 2.4vw, 36px);
   --content-inset: calc(
     var(--rim) + max(0px, (100% - var(--op-measure-1)) / 2)
   );
   --pad: var(--op-gutter);
   --gap: var(--op-flow);
   --rail-width: 212px;
-  --top: 72px;
+  --top: 60px;
   --utility: var(--op-control-1);
   --title-hit: var(--op-hit);
   --group-frame: var(--op-space-2);
@@ -42,34 +42,34 @@
   flex-shrink: 0;
   gap: 8px;
   color: var(--op-ink);
-  font-size: 23px;
-  letter-spacing: -0.05em;
-  font-weight: 660;
+  font-size: 20px;
+  letter-spacing: -0.04em;
+  font-weight: 630;
   text-decoration: none;
   padding: 0 9px;
 }
 .desk .logo svg {
-  width: 27px;
+  width: 22px;
   flex-shrink: 0;
   color: var(--op-action);
 }
 .desk nav[aria-label="Workspace"] {
   display: grid;
-  gap: 4px;
+  gap: 2px;
 }
 .desk nav[aria-label="Workspace"] .op-meta {
   font-size: 11px;
   color: var(--op-muted);
-  margin: 28px 10px 6px;
+  margin: var(--op-space-6) 10px 6px;
   letter-spacing: 0.1em;
 }
 .desk nav[aria-label="Workspace"] a {
   display: flex;
   align-items: center;
   gap: 11px;
-  min-height: var(--op-hit);
+  min-height: min(var(--op-hit), var(--op-control-2));
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 460;
   color: var(--op-muted);
   padding: 6px 11px;
   white-space: nowrap;
@@ -81,7 +81,8 @@
 .desk nav[aria-label="Workspace"] a[aria-current] {
   background: var(--op-highlight);
   color: var(--op-action);
-  font-weight: 610;
+  font-weight: 580;
+  box-shadow: inset 3px 0 var(--op-action);
 }
 .desk nav small {
   font: 11px var(--op-mono);
@@ -111,7 +112,7 @@
 .desk[data-fold="true"] .rail a {
   justify-content: center;
 }
-.desk[data-fold="true"] .rail a:nth-of-type(5) {
+.desk[data-fold="true"] .rail nav .op-meta:not(:first-child) + a {
   margin-top: 22px;
 }
 .workspace {
@@ -124,7 +125,7 @@
   align-items: center;
 }
 .tools {
-  gap: clamp(12px, 1.7vw, 30px);
+  gap: var(--op-space-4);
   padding: var(--op-space-2) var(--content-inset);
   background: var(--op-rail);
   min-height: var(--top);
@@ -134,12 +135,12 @@
   z-index: 4;
 }
 .crumb {
-  gap: 10px;
-  color: var(--op-muted);
+  gap: 6px;
   font-size: 13px;
   white-space: nowrap;
 }
 .crumb strong {
+  padding-inline: var(--op-space-3);
   font-weight: 520;
   color: var(--op-ink);
 }
@@ -154,10 +155,10 @@
 }
 .desk .launch {
   min-height: var(--utility);
-  margin-left: auto;
+  margin-right: auto;
   min-width: 150px;
   flex: 1;
-  max-width: 300px;
+  max-width: 328px;
   background: var(--op-paper);
   font-size: 13px;
 }
@@ -186,6 +187,19 @@
   font-size: 13px;
   gap: 6px;
 }
+@media (forced-colors: none) {
+  .view-options .op-check input[role="switch"] {
+    width: 30px;
+    height: 16px;
+  }
+  .view-options .op-check input[role="switch"]::before {
+    width: 10px;
+    height: 10px;
+  }
+  .view-options .op-check input[role="switch"]:checked::before {
+    transform: translateX(14px);
+  }
+}
 .desk main {
   max-width: var(--op-measure-1);
   margin: auto;
@@ -205,17 +219,18 @@
 }
 .desk h1,
 .desk .manual h1 {
-  font-size: clamp(32px, 3.5vw, 52px);
-  font-weight: 590;
-  line-height: 1.06;
+  font-size: clamp(30px, 2.8vw, 42px);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 [data-density="compact"] .desk h1 {
   font-size: 30px;
 }
 .desk h2,
 .desk .bar h2 {
-  font-size: 18px;
-  letter-spacing: -0.035em;
+  font-size: 17px;
+  letter-spacing: -0.02em;
   font-weight: 600;
 }
 .desk .bar {
@@ -234,7 +249,7 @@
   grid-column: 1 / -1;
   line-height: var(--op-space-4);
   font-size: 11px;
-  color: var(--op-action);
+  color: var(--op-muted);
 }
 .desk .manual .example h2 {
   font-size: clamp(20px, 2vw, 29px);
@@ -285,9 +300,8 @@
   gap: 8px;
 }
 .band {
-  padding: 3px;
+  padding: var(--op-space-1);
   gap: 2px;
-  border: 1px solid var(--op-rule);
   background: var(--op-well);
 }
 .band button,
@@ -307,12 +321,21 @@
   color: var(--op-action);
 }
 .band button[aria-pressed="true"] {
+  box-shadow: 0 1px 2px var(--op-shadow);
   background: var(--op-panel);
   color: var(--op-ink);
 }
 [data-theme="overprint-night"] .band button[aria-pressed="true"] {
   background: var(--op-selected);
   color: var(--op-on-selected);
+}
+@media (forced-colors: active) {
+  :is(.band, .themes) button[aria-pressed="true"],
+  .stat[aria-pressed="true"] > span,
+  .kit-groups button[aria-pressed="true"] {
+    text-decoration: underline 2px;
+    text-underline-offset: 3px;
+  }
 }
 .metrics,
 .visuals,
@@ -624,7 +647,6 @@
     --pad: var(--op-space-4);
     --gap: 12px;
   }
-  .crumb span,
   .desk .themes i {
     display: none;
   }
@@ -642,8 +664,7 @@
     flex: none;
     white-space: nowrap;
   }
-  .desk .launch span,
-  .crumb span {
+  .desk .launch span {
     display: none;
   }
   .desk .themes i {
@@ -684,7 +705,15 @@
     padding-block: 6px;
     min-height: 0;
   }
-  .desk .tools .launch span {
+  .desk .tools:not(:has(.layout-choice)) .launch {
+    width: min(100%, 176px);
+    min-width: 0;
+    gap: 6px;
+  }
+  .desk .tools:not(:has(.layout-choice)) .launch span {
+    display: inline;
+  }
+  .desk .tools:not(:has(.layout-choice)) .launch kbd {
     display: none;
   }
   .desk .tools .launch {
@@ -724,7 +753,7 @@
     padding-top: 20px;
   }
   .desk .page-title h1 {
-    font-size: clamp(24px, 5vw, 32px);
+    font-size: clamp(26px, 7vw, 32px);
   }
   .page-title .op-meta {
     font-size: 10px;
@@ -816,7 +845,6 @@
   }
 }
 @media (max-width: 365px) {
-  .desk .crumb strong,
   .desk .stat small span,
   .desk .launch svg {
     display: none;
@@ -859,11 +887,6 @@
     column-gap: 6px;
   }
 }
-@media (min-width: 781px) and (max-width: 999px) {
-  .desk .crumb strong {
-    display: none;
-  }
-}
 @media (max-width: 780px) {
   .desk,
   [data-density="compact"] .desk {
@@ -880,7 +903,7 @@
   }
   .page-title .band {
     --group-frame: var(--op-space-1);
-    padding: 1px;
+    padding: 2px;
   }
   .page-title .band button {
     min-width: var(--op-control-1);
@@ -1008,7 +1031,7 @@
   font: 11px var(--op-mono);
 }
 @media (max-width: 1150px) {
-  .desk .tools .crumb :is(span, strong) {
+  .desk .tools .crumb strong {
     display: none;
   }
 }

@@ -11,8 +11,8 @@ export const pages = [
   { slug: "jobs", name: "Print jobs", icon: "printer" },
   { slug: "stock", name: "Paper stock", icon: "layers" },
   { slug: "activity", name: "Activity", icon: "pulse" },
-  { slug: "lab", name: "Run explorer", icon: "layers" },
-  { slug: "proof", name: "Proof room", icon: "pulse" },
+  { slug: "lab", name: "Run explorer", icon: "flow" },
+  { slug: "proof", name: "Proof room", icon: "conversation" },
   { slug: "components", name: "Components", icon: "blocks" },
   { slug: "tokens", name: "Tokens", icon: "swatches" },
   { slug: "guide", name: "Guide", icon: "book" },
@@ -125,8 +125,6 @@ export function Desk(p: {
               <Icon name="menu" />
             </Button>
             {p.notifications}
-            <span>Overprint</span>
-            <span>/</span>
             <strong>{current()}</strong>
           </div>
           <button

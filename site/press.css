@@ -1,11 +1,6 @@
 /* The comparison lives entirely in the preview. Keep both layouts on the same data. */
-.tools:has(.layout-choice) .crumb span,
 .tools:has(.layout-choice) .crumb strong {
   display: none;
-}
-.tools:has(.layout-choice) .launch {
-  margin-left: 0;
-  margin-right: auto;
 }
 .tools .layout-choice {
   flex: none;
@@ -136,6 +131,7 @@
 .press .desk nav[aria-label="Workspace"] a:is([aria-current], :hover) {
   background: var(--op-selected);
   color: var(--op-on-selected);
+  box-shadow: none;
 }
 .press .desk nav small {
   background: none;

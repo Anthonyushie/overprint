@@ -51,6 +51,8 @@ const paths = {
   grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   printer: "M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 10h1",
   pulse: "M2 12h5l3-9 4 18 3-9h5",
+  flow: "M2 9h6v6H2zM16 3h6v6h-6zM16 15h6v6h-6zM8 12h4M16 6h-4v12h4",
+  conversation: "M3 4h18v13H9l-6 4zM7 9h10M7 13h6",
   layers: "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
   blocks:
     "M3 4h7v7H3zM14 7l4-4 4 4-4 4zM3 15h7v6H3zM21 18a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z",
