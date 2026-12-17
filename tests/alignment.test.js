@@ -358,3 +358,37 @@ test("batch actions preserve the queue and return focus even when the last resul
     assert.ok(await search.evaluate((e) => e === document.activeElement));
   }
 });
+
+test("job headings sort the full result set and expose one active direction", async (t) => {
+  const { server, url } = await preview();
+  t.after(() => server.close());
+  const b = await chromium.launch({ channel: "chromium" });
+  t.after(() => b.close());
+  const p = await b.newPage({ reducedMotion: "reduce" });
+  await p.goto(url + "#jobs");
+  const queue = p.locator(".queue");
+  const active = queue.locator("th[aria-sort]");
+  const first = queue.locator("tbody tr").first();
+  for (const [name, initial, other] of [
+    ["Job", "#4100", "#4349"],
+    ["Booked", "12 Jun", "14 Apr"],
+    ["Paper", "Cotton 300", "Linen 250"],
+    ["Status", "Queued", "Complete"],
+    ["Sheets", "750", "150"],
+  ]) {
+    const control = queue.getByRole("button", { name, exact: true });
+    const ascending = ["Job", "Paper", "Status"].includes(name);
+    for (const [value, up] of [
+      [initial, ascending],
+      [other, !ascending],
+    ]) {
+      await control.click();
+      assert.equal(await active.innerText(), name);
+      assert.equal(
+        await active.getAttribute("aria-sort"),
+        up ? "ascending" : "descending",
+      );
+      assert.ok((await first.innerText()).includes(value), name + " " + value);
+    }
+  }
+});

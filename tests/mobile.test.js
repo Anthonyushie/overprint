@@ -362,10 +362,7 @@ mobile(
     );
     assert.equal(await button("Baseline").getAttribute("aria-pressed"), "true");
     await go("#jobs");
-    await reveal(
-      page.locator(".queue .op-scroll"),
-      page.locator("th button").last(),
-    );
+    await reveal(page.locator(".queue .op-scroll"), button("Sheets"));
     assert.match(
       await page.locator('th[aria-sort="descending"]').innerText(),
       /^Sheets/,

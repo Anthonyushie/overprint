@@ -311,10 +311,22 @@ function download(rows: Job[]) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+const stageOrder = (j: Job) => stages.findIndex((stage) => stage === j.stage);
+const byColumn = {
+  id: (a: Job, b: Job) => a.id - b.id,
+  paper: (a: Job, b: Job) => a.paper.localeCompare(b.paper, "en"),
+  age: (a: Job, b: Job) => b.age - a.age,
+  sheets: (a: Job, b: Job) => a.sheets - b.sheets,
+  stage: (a: Job, b: Job) => stageOrder(a) - stageOrder(b),
+};
+type Column = keyof typeof byColumn;
+
 function Queue(p: { studio: Studio; recent: boolean }) {
   const s = p.studio;
-  const [sort, setSort] = createSignal<"id" | "sheets">("id");
-  const [reverse, setReverse] = createSignal(true);
+  const [sort, setSort] = createSignal<{ key: Column; descending: boolean }>({
+    key: "id",
+    descending: true,
+  });
   const [page, setPage] = createSignal(1);
   const [selected, setSelected] = createSignal<number[]>([]);
   const [move, setMove] = createSignal<string>(stages[1]);
@@ -327,8 +339,10 @@ function Queue(p: { studio: Studio; recent: boolean }) {
       queue.querySelector<HTMLInputElement>('input[type="search"]');
     target?.focus({ preventScroll: true });
   }
-  const filtered = createMemo(() =>
-    s
+  const filtered = createMemo(() => {
+    const { key, descending } = sort();
+    const query = s.search().trim().toLowerCase();
+    return s
       .jobs()
       .filter(
         (j) =>
@@ -337,10 +351,10 @@ function Queue(p: { studio: Studio; recent: boolean }) {
           [j.title, "#" + j.id, j.paper]
             .join(" ")
             .toLowerCase()
-            .includes(s.search().trim().toLowerCase()),
+            .includes(query),
       )
-      .sort((a, b) => (a[sort()] - b[sort()]) * (reverse() ? -1 : 1)),
-  );
+      .sort((a, b) => byColumn[key](a, b) * (descending ? -1 : 1));
+  });
   const limit = () => (p.recent ? 6 : 12);
   const pages = () => Math.ceil(filtered().length / limit());
   const rows = createMemo(() =>
@@ -358,24 +372,47 @@ function Queue(p: { studio: Studio; recent: boolean }) {
     s.setSearch("");
     s.setStage("");
   };
-  const heading = (key: "id" | "sheets", label: string) => (
+  const heading = (key: Column, label: string) => (
     <th
       scope="col"
       class={key === "sheets" ? "op-number" : undefined}
       aria-sort={
-        sort() === key ? (reverse() ? "descending" : "ascending") : "none"
+        sort().key === key
+          ? sort().descending
+            ? "descending"
+            : "ascending"
+          : undefined
       }
     >
       <button
         onClick={() => {
-          setReverse(sort() !== key || !reverse());
-          setSort(key);
+          setSort({
+            key,
+            descending:
+              sort().key === key
+                ? !sort().descending
+                : key !== "paper" && key !== "stage",
+          });
         }}
       >
-        {label}{" "}
-        <span aria-hidden="true">
-          {sort() === key ? (reverse() ? "↓" : "↑") : "↕"}
-        </span>
+        {label}
+        <svg
+          aria-hidden="true"
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path
+            d={
+              sort().key === key
+                ? "M8 2v12m-5-5 5 5 5-5"
+                : "m5 6 3-3 3 3M5 10l3 3 3-3"
+            }
+          />
+        </svg>
       </button>
     </th>
   );
@@ -501,10 +538,10 @@ function Queue(p: { studio: Studio; recent: boolean }) {
                   />
                 </th>
                 {heading("id", "Job")}
-                <th scope="col">Paper</th>
-                <th scope="col">Booked</th>
+                {heading("paper", "Paper")}
+                {heading("age", "Booked")}
                 {heading("sheets", "Sheets")}
-                <th scope="col">Status</th>
+                {heading("stage", "Status")}
               </tr>
             </thead>
             <tbody>
@@ -544,7 +581,7 @@ function Queue(p: { studio: Studio; recent: boolean }) {
                       <span
                         class="stage"
                         style={{
-                          "--dot": ink(stages.findIndex((t) => t === j.stage)),
+                          "--dot": ink(stageOrder(j)),
                         }}
                       >
                         {j.stage}

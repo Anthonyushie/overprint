@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Made every print queue column sortable. Booked follows calendar order and Status follows the production sequence. The active column shows and announces its direction.
 - Kept the print queue still when selecting jobs. Batch actions use the filter row and return keyboard focus after Apply or Cancel.
 - Added row headers and numeric columns to Table. Chart tables keep labels in view and numbers intact when you scroll.
 - Preserved the full preview width in browsers with hidden scrollbars.

@@ -616,14 +616,24 @@
   background: var(--op-paper);
   font-size: 12px;
 }
-.queue th.op-number button {
+.queue th button {
   display: inline-flex;
-  flex-direction: row-reverse;
   align-items: center;
   gap: var(--op-space-1);
-}
-.queue th button {
   min-height: 24px;
+}
+.queue th.op-number button {
+  flex-direction: row-reverse;
+}
+.queue th:not([aria-sort]) svg {
+  color: var(--op-edge);
+}
+.queue .op-table th[aria-sort] {
+  color: var(--op-action);
+  box-shadow: inset 0 -2px currentColor;
+}
+.queue th[aria-sort="ascending"] svg {
+  transform: rotate(180deg);
 }
 .queue .op-table :is(th, td) {
   white-space: nowrap;
