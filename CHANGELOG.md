@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Preserved the full preview width in browsers with hidden scrollbars.
 - Kept the kitchen sink toolbar, group buttons and first example aligned when switching between short and scrolling groups.
 - Aligned the opening Proof room panels and kept the chart selection beside the composer so the date stays visible on phones.
 - Reduced the visual weight of component filters and paired the result count with the search field.

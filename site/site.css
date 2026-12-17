@@ -1,5 +1,6 @@
 html {
-  scrollbar-gutter: stable;
+  /* Keep the native track on short pages without reserving space for hidden scrollbars. */
+  overflow-y: scroll;
 }
 body {
   --page-inset: clamp(var(--op-space-4), 3vw, var(--op-space-9));
