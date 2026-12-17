@@ -416,7 +416,7 @@ nav,
   display: grid;
   grid-template-columns: 1fr 1.7fr;
   gap: 6%;
-  padding-block: 32px;
+  padding-block: var(--op-space-6);
   border-top: 1px solid var(--op-rule);
 }
 .example > div {
