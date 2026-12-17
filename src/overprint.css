@@ -467,14 +467,21 @@
   padding-block: var(--op-space-2);
   font-weight: 550;
 }
-.op {
+:where(
+  :root,
+  [data-theme="overprint-pop"],
+  [data-theme="overprint-mono"],
+  .overprint-pop,
+  .overprint-mono
+) {
   --op-shadow: rgb(0 0 0 / 0.14);
+  --op-grain-opacity: 0.026;
+  --op-grain-blend: multiply;
 }
-.op[data-theme="overprint-night"],
-[data-theme="overprint-night"] > .op,
-.op.overprint-night {
+:where([data-theme="overprint-night"], .overprint-night) {
   --op-shadow: rgb(6 3 9 / 0.56);
-  --op-grain-opacity: 0.024;
+  --op-grain-opacity: 0.012;
+  --op-grain-blend: screen;
 }
 .op[data-finish="paper"] {
   position: relative;
@@ -488,7 +495,9 @@
   pointer-events: none;
   z-index: 50;
   background-image: var(--op-grain);
-  opacity: var(--op-grain-opacity, 0.065);
+  /* Darken light paper and lift dark paper without washing out the ink. */
+  mix-blend-mode: var(--op-grain-blend, multiply);
+  opacity: var(--op-grain-opacity, 0.026);
 }
 body.op[data-finish="paper"]::after {
   position: fixed;

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Softened the paper texture across themes and dialogs to keep small type and fine lines clear.
+
 ## 0.3.0 · 16 December 2026
 
 - Fixed keyboard inspection after expanding a reporting period. Both charts now set the slider limit before its value.
