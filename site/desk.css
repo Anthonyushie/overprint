@@ -352,9 +352,10 @@
 }
 .op .stat {
   text-align: left;
+  padding-block: min(var(--pad), var(--op-space-4));
   display: grid;
   grid-template-columns: minmax(max-content, 1fr) minmax(0, 32%);
-  gap: var(--op-space-1);
+  gap: 6px var(--op-space-1);
   align-items: center;
   align-content: start;
   transition:
@@ -368,9 +369,19 @@
   border-color: var(--op-edge);
 }
 .stat[aria-pressed="true"] {
-  background: var(--op-highlight);
-  border-color: var(--op-action);
-  box-shadow: inset 0 0 0 1px var(--op-action);
+  box-shadow: inset 0 3px var(--op-action);
+}
+:where(.op:not(.press)) .stat[aria-pressed="true"] > span {
+  color: var(--op-action);
+  font-weight: 610;
+}
+:where(.op:not(.press)) .stat[aria-pressed="true"] .op-spark {
+  color: var(--op-cyan);
+}
+:where(.op:not(.press))
+  .stat[aria-pressed="false"]:not(:hover, :focus-visible)
+  .op-spark {
+  color: var(--op-muted);
 }
 .stat > :is(span, small) {
   grid-column: 1 / -1;
@@ -383,9 +394,9 @@
   grid-area: 2/1;
   justify-self: start;
   font-variant-numeric: tabular-nums;
-  font-size: clamp(24px, 2.4vw, 40px);
-  font-weight: 590;
-  letter-spacing: -0.05em;
+  font-size: clamp(24px, 2.25vw, 34px);
+  font-weight: 560;
+  letter-spacing: -0.038em;
   line-height: 1.2;
 }
 .stat small {
@@ -410,6 +421,9 @@
   grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
   align-items: stretch;
 }
+.chart-panel {
+  --op-comparison: var(--op-muted);
+}
 .chart-key {
   gap: 16px;
   color: var(--op-muted);
@@ -423,7 +437,7 @@
   border-top: 3px solid var(--op-cyan);
 }
 .chart-key span + span::before {
-  border-top: 2px dashed var(--op-violet);
+  border-top: 2px dashed var(--op-comparison);
 }
 .chart-panel .op-chart figcaption {
   margin-block: var(--gap);
@@ -433,8 +447,36 @@
   width: fit-content;
   min-height: 26px;
 }
+.chart-panel .op-reading {
+  color: var(--op-ink);
+}
+.chart-panel,
+.chart-panel .op-chart {
+  display: flex;
+  flex-direction: column;
+}
+.chart-panel .op-chart,
 .chart-panel .op-plot {
-  --plot-height: clamp(154px, 13vw, 214px);
+  flex: 1;
+}
+.chart-panel .op-plot {
+  --plot-height: clamp(156px, 15vw, 228px);
+  grid-template-rows: minmax(var(--plot-height), 1fr) auto;
+  row-gap: 0;
+}
+/* The plotted area and its input stretch with the status panel. Ticks stay below both. */
+.chart-panel .op-graph {
+  display: grid;
+  grid-area: 1 / 2 / 3 / 3;
+  grid-template-rows: subgrid;
+}
+.chart-panel .op-graph > :is(svg, input) {
+  grid-area: 1 / 1 / 2 / 2;
+  height: 100%;
+  min-height: 0;
+}
+.chart-panel .op-scale {
+  height: auto;
 }
 [data-density="compact"] .chart-panel .op-plot {
   --plot-height: 140px;
@@ -445,7 +487,6 @@
   min-height: var(--utility);
 }
 .breakdown {
-  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--gap);
@@ -454,7 +495,7 @@
   display: grid;
   place-items: center;
   margin: auto;
-  width: clamp(128px, 13vw, 190px);
+  width: clamp(112px, 10vw, 148px);
   position: relative;
 }
 .donut svg {
@@ -486,15 +527,13 @@
 }
 .key-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 18px;
-  row-gap: 4px;
 }
 .key-list button {
   font-size: 13px;
-  min-height: 31px;
+  min-height: var(--op-control-0);
+  border-top: 1px solid var(--op-rule);
   text-align: left;
-  padding: 4px;
+  padding-block: 4px;
   gap: 6px;
 }
 .key-list i,
@@ -636,11 +675,6 @@
     grid-column: span 3;
   }
 }
-@container (max-width:240px) {
-  .breakdown .key-list {
-    grid-template-columns: 1fr;
-  }
-}
 @media (min-width: 961px) and (max-width: 1240px) {
   .desk {
     --rim: var(--op-space-5);
@@ -770,9 +804,6 @@
   .breakdown h2 {
     grid-column: 1/-1;
   }
-  .key-list {
-    grid-template-columns: 1fr;
-  }
   .desk .stat small {
     font-size: 11px;
   }
@@ -880,11 +911,6 @@
   .desk .launch {
     max-width: 200px;
     min-width: 110px;
-  }
-}
-@media (max-width: 1160px) {
-  .desk .key-list {
-    column-gap: 6px;
   }
 }
 @media (max-width: 780px) {

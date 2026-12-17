@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Gave the selected metric a leading rule and matched its sparkline to the main series. The chart now fills its row with the comparison in a quieter dashed stroke.
 - Reduced the workspace header, clarified the current page and gave mobile search a text label in place of the desktop shortcut.
 - Opened up letter spacing on the showcase covers and removed the competing active colour on the Lab link.
 - Chart keeps the selected point round, comparison markers square and line weights steady from phone to desktop. Isolated readings remain visible across gaps.

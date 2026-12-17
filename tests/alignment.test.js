@@ -84,6 +84,14 @@ test("shared alignment guides across themes, layouts and densities", async (t) =
             chartTitle: textRect(document.querySelector(".chart-panel h2")),
             statusTitle: textRect(document.querySelector(".breakdown h2")),
             plot: box(".op-graph"),
+            stroke: box(".op-graph > svg"),
+            slider: box(".op-graph input"),
+            scale: box(".op-scale"),
+            details: box(".chart-panel details"),
+            inset: parseFloat(
+              getComputedStyle(document.querySelector(".chart-panel"))
+                .paddingBottom,
+            ),
             ticks: box(".op-ticks"),
             readout: box(".op-reading"),
             key: box(".chart-key"),
@@ -120,6 +128,12 @@ test("shared alignment guides across themes, layouts and densities", async (t) =
             assert.ok(v.r <= spark.x, label + " number hits spark");
           }
         }
+        near(g.stroke.h, g.scale.h, label + " vertical scale");
+        near(g.stroke.h, g.slider.h, label + " active area");
+        near(g.stroke.y, g.slider.y, label + " active origin");
+        assert.ok(g.stroke.b <= g.ticks.y + 1, label + " ticks inside plot");
+        if (layout === "cards")
+          near(g.chart.b - g.details.b, g.inset + 1, label + " chart footer");
         near(g.plot.x, g.ticks.x, label + " axis");
         near(g.plot.r, g.ticks.r, label + " ticks");
         if (width >= 1200) {
