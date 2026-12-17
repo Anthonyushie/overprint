@@ -1,3 +1,6 @@
+html {
+  scrollbar-gutter: stable;
+}
 body {
   --page-inset: clamp(var(--op-space-4), 3vw, var(--op-space-9));
   margin: 0;

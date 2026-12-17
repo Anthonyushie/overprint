@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kept the kitchen sink toolbar, group buttons and first example aligned when switching between short and scrolling groups.
 - Aligned the opening Proof room panels and kept the chart selection beside the composer so the date stays visible on phones.
 - Reduced the visual weight of component filters and paired the result count with the search field.
 - Placed interior date labels directly under their samples in line, bar and stacked charts.

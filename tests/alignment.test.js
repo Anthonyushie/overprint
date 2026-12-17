@@ -243,3 +243,81 @@ test("narrow reflow and pinch zoom keep the workspace keyboard operable", async 
     }
   }
 });
+
+test("kitchen sink keeps its guides across short and scrolling groups", async (t) => {
+  const { server, url } = await preview();
+  t.after(() => server.close());
+  // Headless Chromium normally hides the gutter that appears on long pages.
+  const b = await chromium.launch({
+    channel: "chromium",
+    ignoreDefaultArgs: ["--hide-scrollbars"],
+  });
+  t.after(() => b.close());
+  const p = await b.newPage({ reducedMotion: "reduce" });
+  const groups = p.getByRole("group", { name: "Component groups" });
+  async function guides(name, direct) {
+    const button = groups.getByRole("button", { name, exact: true });
+    if (direct) {
+      await p.goto(url + "?group=" + name.toLowerCase() + "#components");
+      await groups.waitFor();
+      await p.addStyleTag({
+        content: "html::-webkit-scrollbar { width: 17px }",
+      });
+      await p.evaluate(() => document.fonts.ready);
+    } else {
+      await button.click();
+    }
+    assert.equal(await button.getAttribute("aria-pressed"), "true");
+    return p.evaluate(() => {
+      const boxes = {};
+      for (const selector of [
+        ".view-options",
+        "h1",
+        ".kit-filter input",
+        ".kit-filter [role=status]",
+        ".kit-groups",
+        ".example .op-panel",
+        ".kit-code",
+      ]) {
+        const { x, y, width } = document
+          .querySelector(selector)
+          .getBoundingClientRect();
+        boxes[selector] = { x, y, width };
+      }
+      for (const button of document.querySelectorAll(".kit-groups button")) {
+        const { x, y } = button.getBoundingClientRect();
+        boxes[button.textContent] = { x, y };
+      }
+      return {
+        boxes,
+        scrolls: document.documentElement.scrollHeight > innerHeight,
+      };
+    });
+  }
+  await p.goto(url + "#components");
+  for (const compact of [false, true]) {
+    await p.getByRole("switch", { name: "Compact" }).setChecked(compact);
+    for (const width of [1440, 1140, 740, 620, 390, 320]) {
+      await p.setViewportSize({ width, height: 950 });
+      const baseline = await guides("Layout", true);
+      for (const [name, direct] of [
+        ["Foundations", true],
+        ["Layout", false],
+        ["Foundations", false],
+        ["All", false],
+      ]) {
+        const state = await guides(name, direct);
+        if (width === 1440) assert.equal(state.scrolls, name !== "Foundations");
+        for (const [key, box] of Object.entries(baseline.boxes)) {
+          for (const [edge, value] of Object.entries(box)) {
+            near(
+              state.boxes[key][edge],
+              value,
+              [width, compact, name, direct, key, edge].join(" "),
+            );
+          }
+        }
+      }
+    }
+  }
+});

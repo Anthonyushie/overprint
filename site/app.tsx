@@ -498,11 +498,13 @@ function Catalogue() {
           <span role="status">
             {visible().length} of {catalog.length}
           </span>
-          <Show when={query() || group() !== "All"}>
-            <Button tone="quiet" onClick={() => showGroup("All")}>
-              Clear filters
-            </Button>
-          </Show>
+          <Button
+            tone="quiet"
+            disabled={!query() && group() === "All"}
+            onClick={() => showGroup("All")}
+          >
+            Clear filters
+          </Button>
         </div>
       </div>
       <div class="kit-groups" role="group" aria-label="Component groups">

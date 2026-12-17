@@ -2,7 +2,7 @@
   {
     "name": "Surface",
     "group": "Layout",
-    "usage": "Set a scoped theme, density or tactile paper finish. Keep text and background together.",
+    "usage": "Set the theme, density or paper finish for one part of a page.",
     "example": "<Surface finish=\"paper\"><Panel>Paper surface</Panel></Surface>"
   },
   {
@@ -32,7 +32,7 @@
   {
     "name": "Icon",
     "group": "Foundations",
-    "usage": "Use a visible label or name the parent button. Symbols are decorative.",
+    "usage": "Give the parent button a clear label. Icons are decorative.",
     "example": "<Row><Icon name=\"heart\"/><Icon name=\"clock\"/><Icon name=\"download\"/><Icon name=\"search\"/><Icon name=\"calendar\"/><Icon name=\"copy\"/><Icon name=\"arrow\"/></Row>"
   },
   {

@@ -728,6 +728,9 @@
   .desk .manual .example {
     grid-template-columns: 100%;
   }
+  .kitchen .example > div:first-child p {
+    min-block-size: 2lh;
+  }
   .desk .bar {
     flex-wrap: wrap;
   }
@@ -909,6 +912,8 @@
   white-space: nowrap;
 }
 .desk .manual .example > .op-stack > .op-panel {
+  min-block-size: calc(4 * var(--op-gutter) + var(--op-control-0));
+  align-content: center;
   overflow-wrap: anywhere;
 }
 @media (min-width: 1081px) and (max-width: 1200px) {
@@ -976,8 +981,11 @@
   flex: 1 1 300px;
   max-width: 40rem;
 }
-.kit-filter > .op-row {
-  min-height: var(--op-hit);
+.kit-filter [role="status"] {
+  min-width: 8ch;
+}
+.kit-filter button:disabled {
+  visibility: hidden;
 }
 .kit-code [role="status"],
 .kit-filter [role="status"] {
@@ -1026,9 +1034,6 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
     gap: var(--op-space-1);
-  }
-  .kit-filter > .op-row {
-    min-height: 24px;
   }
   .op .kit-groups button {
     font-size: 12px;
