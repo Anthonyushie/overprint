@@ -375,7 +375,7 @@ function Queue(p: { studio: Studio; recent: boolean }) {
   const heading = (key: Column, label: string) => (
     <th
       scope="col"
-      class={key === "sheets" ? "op-number" : undefined}
+      classList={{ "op-number": key === "sheets", "op-key": key === "id" }}
       aria-sort={
         sort().key === key
           ? sort().descending
@@ -562,7 +562,7 @@ function Queue(p: { studio: Studio; recent: boolean }) {
                         }
                       />
                     </td>
-                    <td>
+                    <th scope="row" class="op-key">
                       <button
                         class="job-name"
                         {...dialogTrigger(() => s.edit(j))}
@@ -573,7 +573,7 @@ function Queue(p: { studio: Studio; recent: boolean }) {
                           <small>#{j.id}</small>
                         </span>
                       </button>
-                    </td>
+                    </th>
                     <td>{j.paper}</td>
                     <td>{jobDate(j.age)}</td>
                     <td class="op-number">{fmt(j.sheets)}</td>

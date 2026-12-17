@@ -455,3 +455,50 @@ mobile(
     assert.equal(await button("Night").getAttribute("aria-pressed"), "true");
   },
 );
+
+mobile(
+  "panning a queue keeps each job next to its count and status",
+  async ({ go, page, button }) => {
+    for (const layout of ["cards", "press"]) {
+      await go("?layout=" + layout + "#jobs");
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 768 });
+        for (const compact of [false, true]) {
+          await page
+            .getByRole("switch", { name: "Compact" })
+            .setChecked(compact);
+          const view = page.locator(".queue .op-scroll");
+          const bounds = await view.evaluate((el) => {
+            el.scrollLeft = el.scrollWidth;
+            const box = el.getBoundingClientRect();
+            return Array.from(el.querySelectorAll("tr"), (row) => {
+              const key = row.querySelector(".op-key").getBoundingClientRect();
+              const count = row
+                .querySelector(".op-number")
+                .getBoundingClientRect();
+              const stage = row
+                .querySelector(".stage,th:last-child button")
+                .getBoundingClientRect();
+              return {
+                start: key.left - box.left,
+                gap: count.left - key.right,
+                end: box.right - stage.right,
+              };
+            });
+          });
+          for (const { start, gap, end } of bounds) {
+            assert.ok(
+              Math.abs(start) <= 1 && Math.abs(gap) <= 1 && end >= -1,
+              JSON.stringify({ layout, width, compact, start, gap, end }),
+            );
+          }
+          await button("Status").tap();
+          assert.ok(
+            await page.locator("th[aria-sort]").getByText("Status").isVisible(),
+          );
+          await view.evaluate((el) => (el.scrollLeft = 0));
+        }
+      }
+    }
+  },
+);

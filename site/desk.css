@@ -554,7 +554,7 @@
 }
 .key-list button:hover,
 .key-list button[aria-pressed="true"],
-.queue tr[data-picked="true"] {
+.queue .op-table tr[data-picked="true"] {
   background: var(--op-highlight);
   color: var(--op-action);
 }
@@ -609,9 +609,10 @@
   width: clamp(120px, 15vw, 260px);
 }
 .queue .op-table {
+  table-layout: fixed;
   font-size: 13px;
 }
-.queue .op-table th {
+.queue .op-table thead th {
   border-top: 1px solid var(--op-rule);
   background: var(--op-paper);
   font-size: 12px;
@@ -637,6 +638,24 @@
 }
 .queue .op-table :is(th, td) {
   white-space: nowrap;
+  padding-block: min(var(--op-cell), 9px);
+}
+.queue .op-table .op-key {
+  width: 30%;
+  border-inline-end: 0;
+}
+.queue th.op-number {
+  width: 14%;
+}
+.queue td.op-number {
+  font: 500 13px var(--op-mono);
+}
+.queue .op-table tr > :last-child {
+  width: 20%;
+  padding-inline-start: 3%;
+}
+.queue tbody tr[data-picked="true"] td:first-child {
+  box-shadow: inset 3px 0 var(--op-action);
 }
 .queue .op-table :is(th, td):first-child {
   width: 42px;
@@ -655,7 +674,7 @@
   gap: 12px;
   text-align: left;
   white-space: normal;
-  min-width: 148px;
+  max-width: 100%;
   overflow-wrap: anywhere;
 }
 .job-name .print {
@@ -672,6 +691,60 @@
 }
 .queue button:hover:not(.op-button) {
   color: var(--op-action);
+}
+@container (max-width: 41rem) {
+  .queue .op-scroll {
+    /* Reserve the last two columns beside the pinned name at the end of a pan. */
+    --job-width: clamp(104px, 100cqi - 180px, 176px);
+    scroll-padding-inline-start: var(--job-width);
+  }
+  .queue .op-table {
+    width: max(100%, var(--job-width) + 410px);
+  }
+  .queue .op-table .op-key {
+    width: var(--job-width);
+    max-width: none;
+    border-inline-end: 1px solid var(--op-rule);
+  }
+  .queue .op-table :is(th, td) {
+    padding-inline: 8px;
+  }
+  .queue th.op-number {
+    width: 74px;
+  }
+  .queue .op-table tr > :last-child {
+    width: 106px;
+    padding-inline-start: 8px;
+  }
+  .queue .job-name {
+    gap: 8px;
+  }
+  .queue .job-name .print {
+    width: 28px;
+  }
+}
+@container (max-width: 26rem) {
+  .queue .op-scroll {
+    --job-width: clamp(104px, 100cqi - 220px, 176px);
+  }
+  .queue .op-table {
+    /* Two complete views share the same pinned job. */
+    width: calc(200cqi - var(--job-width) + var(--middle, 0px));
+  }
+  .queue th.op-number {
+    width: calc(100cqi - var(--job-width) - 106px);
+  }
+}
+@container (max-width: 20.5rem) {
+  .queue .op-table {
+    --middle: 94px;
+  }
+  .queue thead th:nth-child(4) {
+    width: var(--middle);
+  }
+  .queue .job-name .print {
+    display: none;
+  }
 }
 .job-print .print {
   width: 88px;

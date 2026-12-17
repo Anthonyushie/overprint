@@ -399,8 +399,8 @@
   padding-block: 8px;
   padding-inline: 6px;
 }
-.press .queue .op-table th {
-  background: none;
+.press .queue .op-table thead th {
+  background: var(--op-panel);
   border-top: none;
 }
 .press .queue .op-table :is(th, td):first-child {
