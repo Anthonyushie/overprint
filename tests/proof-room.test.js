@@ -46,9 +46,14 @@ test("sample selection links count, share, rank and interval views", async (t) =
   );
   await slider.press("Home");
   assert.match(await p.locator(".op-ranks figcaption").innerText(), /Jun 1/);
+  assert.match(
+    await p.locator(".proof-context").innerText(),
+    /Jun 1 · 86 sheets/,
+  );
   await button("14 days").tap();
   assert.equal(await slider.getAttribute("max"), "13");
   assert.match(await slider.getAttribute("aria-valuetext"), /Jun 15/);
+  assert.match(await p.locator(".proof-context").innerText(), /Jun 15 ·/);
   await button("Share").tap();
   assert.match(await slider.getAttribute("aria-valuetext"), /%/);
   const legend = p.locator(".op-series button").first();
@@ -267,5 +272,31 @@ test("interior date labels sit under their readings in line, bar and stack views
           : "circle",
     );
     assert.ok(Math.abs((await x(sample)) - (await x(tick))) < 1, mode);
+  }
+});
+
+test("the initial assistant shares the chart row without stretching the input into its dates", async (t) => {
+  const { p } = await room(t, 1240);
+  await p.evaluate(() => document.fonts.ready);
+  for (const width of [1221, 1320, 1440, 1920]) {
+    await p.setViewportSize({ width, height: 940 });
+    const bounds = await p.evaluate(() => {
+      const at = (s) => document.querySelector(s).getBoundingClientRect();
+      return {
+        chart: at(".proof-volume").bottom,
+        assistant: at(".proof-assistant").bottom,
+        selection: at(".op-graph input").bottom,
+        plot: at(".op-graph > svg").bottom,
+        dates: at(".op-ticks").top,
+        prompts: Array.from(
+          document.querySelectorAll(".op-composer .op-row button"),
+          (b) => b.getBoundingClientRect().top,
+        ),
+      };
+    });
+    assert.equal(bounds.chart, bounds.assistant);
+    assert.ok(Math.abs(bounds.selection - bounds.plot) < 1);
+    assert.ok(bounds.selection <= bounds.dates);
+    assert.equal(new Set(bounds.prompts).size, 1);
   }
 });

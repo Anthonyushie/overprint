@@ -453,32 +453,33 @@
 .chart-panel .op-reading {
   color: var(--op-ink);
 }
-.chart-panel,
-.chart-panel .op-chart {
+:is(.chart-panel, .proof-volume),
+:is(.chart-panel, .proof-volume) .op-chart {
   display: flex;
   flex-direction: column;
 }
-.chart-panel .op-chart,
-.chart-panel .op-plot {
+:is(.chart-panel, .proof-volume) :is(.op-chart, .op-plot) {
   flex: 1;
 }
 .chart-panel .op-plot {
   --plot-height: clamp(156px, 15vw, 228px);
+}
+:is(.chart-panel, .proof-volume) .op-plot {
   grid-template-rows: minmax(var(--plot-height), 1fr) auto;
   row-gap: 0;
 }
-/* The plotted area and its input stretch with the status panel. Ticks stay below both. */
-.chart-panel .op-graph {
+/* The plot and its input fill the shared row. Ticks stay below both. */
+:is(.chart-panel, .proof-volume) .op-graph {
   display: grid;
   grid-area: 1 / 2 / 3 / 3;
   grid-template-rows: subgrid;
 }
-.chart-panel .op-graph > :is(svg, input) {
+:is(.chart-panel, .proof-volume) .op-graph > :is(svg, input) {
   grid-area: 1 / 1 / 2 / 2;
   height: 100%;
   min-height: 0;
 }
-.chart-panel .op-scale {
+:is(.chart-panel, .proof-volume) .op-scale {
   height: auto;
 }
 [data-density="compact"] .chart-panel .op-plot {

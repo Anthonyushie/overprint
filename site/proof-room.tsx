@@ -163,6 +163,12 @@ function Assistant(p: { day: Day }) {
           </>
         )}
       </Show>
+      <div class="proof-context">
+        <span>Selected day</span>
+        <strong>
+          {p.day.label} · {total(p.day)} sheets
+        </strong>
+      </div>
       <ChatComposer
         label="Message Folio"
         suggestions={prompts}
