@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added short transitions for table highlights, sorting, new results, batch controls, popovers, toasts, chart tables and replies. Reduced motion skips these effects.
 - Tooltips wait 280 ms on pointer hover, open immediately on focus or activation and dismiss on Escape even before the delay finishes.
 - Added a More columns control alongside touch scrolling in narrow print queues. It steps through hidden columns and returns to the start.
 - Kept job names visible while panning on phones and stopped columns from shifting during sorting, filtering and paging.

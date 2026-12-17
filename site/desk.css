@@ -581,6 +581,9 @@
 .queue-heading[data-selecting="true"] h2 span {
   color: var(--op-action);
 }
+.queue .batch {
+  animation: op-settle var(--op-motion-1) ease-out 40ms backwards;
+}
 @container (max-width: 39rem) {
   .queue-heading {
     grid-template-columns: minmax(0, 1fr);
@@ -626,6 +629,9 @@
 .queue th.op-number button {
   flex-direction: row-reverse;
 }
+.queue th svg {
+  transition: transform var(--op-motion-1) ease-out;
+}
 .queue th:not([aria-sort]) svg {
   color: var(--op-edge);
 }
@@ -653,6 +659,15 @@
 .queue .op-table tr > :last-child {
   width: 20%;
   padding-inline-start: 3%;
+}
+.queue tbody tr {
+  transition-property: background-color, opacity;
+  transition-duration: var(--op-motion-0), var(--op-motion-1);
+}
+@starting-style {
+  .queue:not(:has(input[type="search"]:focus)) tbody tr {
+    opacity: 0.68;
+  }
 }
 .queue tbody tr[data-picked="true"] td:first-child {
   box-shadow: inset 3px 0 var(--op-action);

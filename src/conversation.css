@@ -16,6 +16,10 @@
   border-inline-start: 3px solid var(--stripe);
   margin-block-end: var(--op-flow);
 }
+.op-message:last-child,
+.op-tool[open] dl {
+  animation: op-settle var(--op-motion-1) ease-out 40ms backwards;
+}
 .op-message[data-role="agent"] {
   --stripe: var(--op-action);
   background: var(--op-highlight);

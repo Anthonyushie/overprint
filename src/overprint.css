@@ -296,6 +296,12 @@
 }
 .op-table tbody tr {
   background: var(--op-panel);
+  transition: background-color var(--op-motion-0) ease-out;
+}
+@media (hover: hover) {
+  .op-table tbody tr:hover:not(:focus-within, [data-picked="true"]) {
+    transition-delay: 45ms;
+  }
 }
 .op-table tbody tr:is(:hover, :focus-within) {
   background: var(--op-well);
@@ -471,6 +477,11 @@
 .op-toast {
   justify-content: space-between;
 }
+.op-toast,
+.op-popover:popover-open,
+.op-chart details[open] > .op-scroll {
+  animation: op-settle var(--op-motion-1) ease-out 40ms backwards;
+}
 .op-popover {
   max-width: min(24rem, 90vw);
   margin: auto;
@@ -588,6 +599,12 @@ body.op[data-finish="paper"]::after {
 }
 .op-check input[role="switch"]::before {
   transition: transform var(--op-motion-0) ease-out;
+}
+@keyframes op-settle {
+  from {
+    opacity: 0.68;
+    translate: 0 3px;
+  }
 }
 @keyframes op-lift {
   from {
