@@ -1,7 +1,7 @@
 import { dialogTrigger } from "./dialog-trigger";
 import { createSignal, For, Show } from "solid-js";
 import { Print } from "./art";
-import { Button, Icon, Drawer, Row, Stack } from "../src/solid";
+import { Button, Icon, Drawer, Row, Stack } from "../src/core";
 const works = [
   "Afterimage",
   "Daybreak",

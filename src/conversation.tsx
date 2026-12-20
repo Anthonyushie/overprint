@@ -1,5 +1,5 @@
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
-import { Button, Icon } from "./solid.js";
+import { Button, Icon } from "./core.js";
 
 export type ChatMessage = {
   role: "user" | "agent" | "system";

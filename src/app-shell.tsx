@@ -7,7 +7,7 @@ import {
   onCleanup,
   type JSX,
 } from "solid-js";
-import { Drawer, Icon } from "./solid.js";
+import { Drawer, Icon } from "./core.js";
 
 export type ShellItem = {
   id: string;

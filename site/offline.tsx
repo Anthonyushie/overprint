@@ -1,5 +1,5 @@
 import { createSignal, onCleanup, onMount, Show } from "solid-js";
-import { Switch } from "../src/solid";
+import { Switch } from "../src/core";
 
 const scope = new URL("./", location.href).href;
 const script = new URL("offline-worker.js", scope).href;

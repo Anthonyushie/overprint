@@ -25,7 +25,7 @@ import {
   Sparkline,
   Stack,
   Timeline,
-} from "../src/solid";
+} from "../src/core";
 import { Print } from "./art";
 import {
   jobDate,

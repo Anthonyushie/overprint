@@ -9,43 +9,6 @@ import {
   type JSX,
 } from "solid-js";
 
-export type IdentityProps = {
-  label: string;
-  subtitle?: string;
-  avatar?: string;
-  image?: string;
-};
-export function Identity(p: IdentityProps) {
-  return (
-    <span class="op-identity">
-      <Show when={p.avatar || p.image}>
-        <span
-          class="op-initials"
-          aria-hidden="true"
-          data-mark={p.avatar ?? p.label.slice(0, 2)}
-        >
-          <Show when={p.image} keyed>
-            {(src) => (
-              <img
-                src={src}
-                alt=""
-                loading="lazy"
-                onError={(e) => (e.currentTarget.hidden = true)}
-              />
-            )}
-          </Show>
-        </span>
-      </Show>
-      <span>
-        {p.label}
-        <Show when={p.subtitle}>
-          <small>{p.subtitle}</small>
-        </Show>
-      </span>
-    </span>
-  );
-}
-
 export type DataColumn<T> = {
   label: string;
   cell: (record: T) => JSX.Element;

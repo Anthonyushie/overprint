@@ -27,7 +27,7 @@ import {
   type Command,
   type Theme,
   type Density,
-} from "../src/solid";
+} from "../src/core";
 import {
   group,
   initialGroup,

@@ -8,7 +8,7 @@ import {
   Show,
   type JSX,
 } from "solid-js";
-import { Button, Drawer, Icon } from "../src/solid";
+import { Button, Drawer, Icon } from "../src/core";
 import { Stamp } from "./art";
 import type { Studio } from "./studio";
 import { catalog } from "virtual:catalog";

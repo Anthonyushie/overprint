@@ -60,7 +60,7 @@ test("preview negotiates gzip for text and keeps fonts and identity responses in
   assert.equal((await get("app.js", "*;q=0")).status, 406);
 });
 
-test("cold mobile Lab loads its heading, styles and fonts within 150 KiB", async (t) => {
+test("cold mobile Lab loads its heading, styles and fonts within 134 KiB", async (t) => {
   const { page, url } = await mobile(t);
   await page.goto(url + "#lab");
   await page.getByRole("heading", { name: "Run explorer." }).waitFor();
@@ -85,7 +85,7 @@ test("cold mobile Lab loads its heading, styles and fonts within 150 KiB", async
     );
   assert.ok(!resources.some(([name]) => name === "/catalogue.js"));
   const bytes = resources.reduce((sum, [, n]) => sum + n, 0);
-  assert.ok(bytes <= 150 * 1024, JSON.stringify({ bytes, resources }));
+  assert.ok(bytes <= 134 * 1024, JSON.stringify({ bytes, resources }));
 });
 
 test("closed preview controls leave the first page free of inactive dialogs and status messages", async (t) => {

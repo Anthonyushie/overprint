@@ -1,5 +1,5 @@
 import { createSignal, For, onCleanup, Show } from "solid-js";
-import { Button, Icon, Notice, Row } from "../src/solid";
+import { Button, Icon, Notice, Row } from "../src/core";
 import { Print } from "./art";
 const tracks = [
   {

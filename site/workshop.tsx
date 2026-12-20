@@ -1,6 +1,6 @@
 import { dialogTrigger } from "./dialog-trigger";
 import { createSignal, For, Show } from "solid-js";
-import { Button, Icon, Row, Chart, Dialog, Stack, Notice } from "../src/solid";
+import { Button, Icon, Row, Chart, Dialog, Stack, Notice } from "../src/core";
 import { Print } from "./art";
 const events = [
   ["09:30", "Shape and countershape", "Cut paper", "Form"],

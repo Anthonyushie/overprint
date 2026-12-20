@@ -1,18 +1,15 @@
 import { createMemo, createSignal, For, onCleanup, Show } from "solid-js";
 import {
   ApprovalPrompt,
-  Button,
   ChatComposer,
   ChatTranscript,
-  Icon,
-  RangePlot,
-  RankedBars,
-  StackedChart,
   ToolCall,
   type ChatMessage,
   type Decision,
   type ToolState,
-} from "../src/solid";
+} from "../src/conversation";
+import { Button, Icon } from "../src/core";
+import { RangePlot, RankedBars, StackedChart } from "../src/charts";
 
 const labels = ["Editions", "Books", "Posters", "Cards"];
 const days = [

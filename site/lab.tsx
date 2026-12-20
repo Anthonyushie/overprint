@@ -1,15 +1,12 @@
 import { createMemo, createSignal, For, onCleanup, Show } from "solid-js";
+import { Button, Icon, FrostPanel } from "../src/core";
+import { NetworkGraph, type GraphNode } from "../src/graph";
 import {
-  Button,
-  Icon,
-  NetworkGraph,
-  FrostPanel,
   TraceWaterfall,
   ContextMeter,
   EvalMatrix,
-  type GraphNode,
   type TraceSpan,
-} from "../src/solid";
+} from "../src/telemetry";
 import { Print } from "./art";
 
 type Step = TraceSpan & { input: string; output: string; parents: string[] };

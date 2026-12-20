@@ -1,5 +1,5 @@
 import { For, Show, createMemo, createSignal } from "solid-js";
-import { Identity, type IdentityProps } from "./workspace.js";
+import { Identity, type IdentityProps } from "./core.js";
 
 export type Entity = IdentityProps & { id: string };
 export type Relationship = {

@@ -10,7 +10,7 @@ import {
   Stack,
   Switch,
   type NotificationItem,
-} from "../src/solid";
+} from "../src/core";
 function desktopAlerts() {
   const available = typeof Notification !== "undefined";
   const [enabled, setEnabled] = createSignal(false);

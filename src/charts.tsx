@@ -2,7 +2,7 @@ import { ChartData, chartNumber } from "./chart-data.js";
 import { bindRange } from "./chart-range.js";
 import { createMemo, createSelector, createSignal, For, Show } from "solid-js";
 import { stacks, type StackSample } from "./composition.js";
-import { Table, Sparkline } from "./solid.js";
+import { Table, Sparkline } from "./core.js";
 export type { StackSample };
 
 const percent = /* @__PURE__ */ new Intl.NumberFormat("en-US", {

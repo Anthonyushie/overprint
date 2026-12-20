@@ -1,5 +1,5 @@
 import { createSignal, For, onCleanup, Show } from "solid-js";
-import { Button, Icon } from "../src/solid";
+import { Button, Icon } from "../src/core";
 type SourceProps = { name: string; hosts?: boolean; summary?: string };
 export function Source(p: SourceProps) {
   const [snippets, setSnippets] = createSignal<Record<string, string>>();
