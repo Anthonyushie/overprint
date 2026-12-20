@@ -72,7 +72,20 @@ try {
     const target = "docs/previews/" + name + ".png";
     if (update) {
       await mkdir("docs/previews", { recursive: true });
-      await writeFile(target, bytes);
+      // The grain compresses better without PNG's adaptive row filters.
+      const encode = (filterType) =>
+        PNG.sync.write(
+          { width, height, data },
+          { colorType: mono ? 0 : 2, deflateStrategy: 0, filterType },
+        );
+      const plain = encode(0);
+      const sub = mono ? encode(1) : plain;
+      const compact = sub.length < plain.length ? sub : plain;
+      assert.ok(
+        PNG.sync.read(compact).data.equals(data),
+        "Changed pixels in " + name,
+      );
+      await writeFile(target, compact.length < bytes.length ? compact : bytes);
       return;
     }
     const prev = PNG.sync.read(await readFile(target));
