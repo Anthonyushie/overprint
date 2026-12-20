@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Skip layout and painting of distant kitchen sink examples until they approach the viewport. Keep all component headings and controls in document order.
 - Preload both local typefaces and combine the four gallery stylesheets into one request.
 - Open the preview palette, artwork dialogs, inbox and source status messages on demand. Notification announcements remain available from startup.
 - Mount a single workspace navigation for the current screen size and build the mobile menu when it opens.

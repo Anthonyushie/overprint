@@ -89,3 +89,29 @@ test("workspace navigation mounts only where needed and survives a breakpoint ch
   await menu.waitFor();
   assert.equal(await workspace.count(), 0);
 });
+
+test("distant examples remain searchable and keyboard accessible before scrolling", async (t) => {
+  const { page, url } = await mobile(t);
+  await page.goto(url + "#components");
+  const examples = page.locator(".example");
+  await examples.first().waitFor();
+  const last = examples.last();
+  const name = await last.getAttribute("data-name");
+  assert.equal(
+    await last.getByRole("heading", { name, exact: true }).count(),
+    1,
+  );
+  assert.ok((await last.boundingBox()).y > page.viewportSize().height);
+  const summary = last.locator(".kit-code summary");
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  const code = last.locator(".kit-code code");
+  assert.ok((await code.textContent()).includes(name + "Example"));
+  await page.getByLabel("Find a component").fill(name);
+  await code.waitFor();
+  assert.ok(
+    await summary.evaluate(
+      (el) => el.getBoundingClientRect().top < innerHeight,
+    ),
+  );
+});

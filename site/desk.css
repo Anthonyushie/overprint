@@ -263,6 +263,20 @@
   gap: var(--op-grid-gap);
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
 }
+/* Let the browser skip offscreen examples while keeping their controls in
+   document order. Remember measured heights after the first visit. */
+@media screen {
+  .kitchen .example {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto calc(6 * var(--op-gutter) + 7rem);
+    overflow-clip-margin: 6px;
+  }
+}
+@media screen and (max-width: 960px) {
+  .kitchen .example {
+    contain-intrinsic-block-size: auto calc(8 * var(--op-gutter) + 13rem);
+  }
+}
 .desk .manual .example > div:first-child > .op-meta {
   color: var(--op-muted);
 }
