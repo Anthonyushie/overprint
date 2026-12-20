@@ -8,7 +8,7 @@ Créez des interfaces riches en données avec la typographie d’un atelier d’
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-Utilisez Overprint en HTML et CSS sans framework, avec les 46 composants SolidJS ou avec les six composants proposés par chacun des adaptateurs React et Vue. Les titres se composent en Geist et les chiffres s’alignent grâce à Geist Mono. Utilisez les mêmes échelles typographiques et d’espacement pour un catalogue d’affiches, une file d’attente d’impression ou une trace d’appels d’outils en parallèle. Appliquez le thème **Night** à un seul panneau sans modifier le reste de la page.
+Utilisez Overprint en HTML et CSS sans framework, avec les 52 composants SolidJS ou avec les six composants proposés par chacun des adaptateurs React et Vue. Les titres se composent en Geist et les chiffres s’alignent grâce à Geist Mono. Utilisez les mêmes échelles typographiques et d’espacement pour un catalogue d’affiches, une file d’attente d’impression ou une trace d’appels d’outils en parallèle. Appliquez le thème **Night** à un seul panneau sans modifier le reste de la page.
 
 [Guide d’intégration](../../docs/guide.md) · [Catalogue des composants](../../src/catalog.json) · [Note de conception](../../docs/spec.md) · [Journal des modifications](../../CHANGELOG.md)
 
@@ -56,7 +56,7 @@ Dans **Notifications**, choisissez **Keep available offline**. Attendez que **Re
 
 **HTML et CSS.** Copiez `dist/library/overprint.css` avec les deux polices et leurs fichiers de licence. Chargez la feuille de style et ajoutez `class="op overprint-pop"` à un conteneur. Utilisez `overprint-mono` pour les niveaux de gris ou `overprint-night` pour les tons prune foncé. L’[exemple HTML](../../site/native.html) fonctionne sans JavaScript.
 
-**SolidJS.** Exécutez `npm pack` dans ce dépôt. Dans votre application, installez l’archive locale et `solid-js@^1.9`. Le point d’entrée Solid comprend les 46 composants compilés pour le navigateur. Dans cet exemple, 17 épreuves sur 24 ont été approuvées.
+**SolidJS.** Exécutez `npm pack` dans ce dépôt. Dans votre application, installez l’archive locale et `solid-js@^1.9`. Le point d’entrée Solid comprend les 52 composants compilés pour le navigateur. Dans cet exemple, 17 épreuves sur 24 ont été approuvées.
 
 ```tsx
 import "@vincentkoc/overprint/css"

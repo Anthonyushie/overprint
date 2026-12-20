@@ -8,7 +8,7 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-Overprint는 HTML과 CSS만으로도 사용할 수 있습니다. SolidJS에서는 46개 컴포넌트를 모두 사용할 수 있고, React와 Vue 어댑터는 각각 6개를 제공합니다. 제목에는 Geist를 쓰고 숫자는 Geist Mono로 자릿수를 맞춥니다. 포스터 카탈로그부터 인쇄 대기열, 병렬 도구 호출 추적 화면까지 같은 글자 크기와 간격 기준을 적용할 수 있습니다. 페이지의 다른 부분은 그대로 두고 패널 하나만 **Night** 테마로 바꿀 수도 있습니다.
+Overprint는 HTML과 CSS만으로도 사용할 수 있습니다. SolidJS에서는 52개 컴포넌트를 모두 사용할 수 있고, React와 Vue 어댑터는 각각 6개를 제공합니다. 제목에는 Geist를 쓰고 숫자는 Geist Mono로 자릿수를 맞춥니다. 포스터 카탈로그부터 인쇄 대기열, 병렬 도구 호출 추적 화면까지 같은 글자 크기와 간격 기준을 적용할 수 있습니다. 페이지의 다른 부분은 그대로 두고 패널 하나만 **Night** 테마로 바꿀 수도 있습니다.
 
 [통합 가이드](../../docs/guide.md) · [컴포넌트 카탈로그](../../src/catalog.json) · [디자인 개요](../../docs/spec.md) · [변경 내역](../../CHANGELOG.md)
 
@@ -56,7 +56,7 @@ npm run preview
 
 **HTML과 CSS.** `dist/library/overprint.css`와 글꼴 두 개, 각 글꼴의 라이선스 파일을 함께 복사하세요. 스타일시트를 불러온 뒤 컨테이너에 `class="op overprint-pop"`을 추가하세요. 회색조에는 `overprint-mono`를, 짙은 자주색에는 `overprint-night`를 사용하세요. [HTML 예제](../../site/native.html)는 JavaScript 없이도 동작합니다.
 
-**SolidJS.** 이 저장소에서 `npm pack`을 실행하세요. 생성된 로컬 압축 파일과 `solid-js@^1.9`를 앱에 설치하세요. Solid 진입점에는 브라우저용으로 컴파일된 컴포넌트 46개가 모두 포함되어 있습니다. 다음 예제는 교정쇄 24건 중 17건이 승인된 상태를 보여 줍니다.
+**SolidJS.** 이 저장소에서 `npm pack`을 실행하세요. 생성된 로컬 압축 파일과 `solid-js@^1.9`를 앱에 설치하세요. Solid 진입점에는 브라우저용으로 컴파일된 컴포넌트 52개가 모두 포함되어 있습니다. 다음 예제는 교정쇄 24건 중 17건이 승인된 상태를 보여 줍니다.
 
 ```tsx
 import "@vincentkoc/overprint/css"

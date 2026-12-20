@@ -8,7 +8,7 @@ Gestalte datenreiche Benutzeroberflächen mit der Typografie einer Druckwerkstat
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch** · [Русский](README.ru.md)
 
-Nutze Overprint mit reinem HTML und CSS, allen 46 SolidJS-Komponenten oder den jeweils sechs Komponenten der Adapter für React und Vue. Überschriften sind in Geist gesetzt. Geist Mono sorgt dafür, dass die Ziffern bündig untereinanderstehen. Für einen Plakatkatalog, eine Druckwarteschlange oder die Ablaufansicht paralleler Tool-Aufrufe kannst du dieselben Abstufungen für Schriftgrößen und Abstände verwenden. Du kannst auch ein einzelnes Panel auf **Night** umstellen, ohne den Rest der Seite zu verändern.
+Nutze Overprint mit reinem HTML und CSS, allen 52 SolidJS-Komponenten oder den jeweils sechs Komponenten der Adapter für React und Vue. Überschriften sind in Geist gesetzt. Geist Mono sorgt dafür, dass die Ziffern bündig untereinanderstehen. Für einen Plakatkatalog, eine Druckwarteschlange oder die Ablaufansicht paralleler Tool-Aufrufe kannst du dieselben Abstufungen für Schriftgrößen und Abstände verwenden. Du kannst auch ein einzelnes Panel auf **Night** umstellen, ohne den Rest der Seite zu verändern.
 
 [Integrationsleitfaden](../../docs/guide.md) · [Komponentenkatalog](../../src/catalog.json) · [Designkonzept](../../docs/spec.md) · [Änderungen](../../CHANGELOG.md)
 
@@ -56,7 +56,7 @@ Wähle unter **Notifications** die Option **Keep available offline**. Warte, bis
 
 **HTML und CSS.** Kopiere `dist/library/overprint.css` zusammen mit beiden Schriftarten und den zugehörigen Lizenzdateien. Binde das Stylesheet ein und füge einem Container `class="op overprint-pop"` hinzu. Verwende `overprint-mono` für Graustufen oder `overprint-night` für einen dunklen Pflaumenton. Das [HTML-Beispiel](../../site/native.html) funktioniert ohne JavaScript.
 
-**SolidJS.** Führe in diesem Repository `npm pack` aus. Installiere in deiner App das lokale Archiv und `solid-js@^1.9`. Der Einstiegspunkt für Solid enthält alle 46 Komponenten, die bereits für den Browser kompiliert sind. In diesem Beispiel sind 17 von 24 Probedrucken freigegeben.
+**SolidJS.** Führe in diesem Repository `npm pack` aus. Installiere in deiner App das lokale Archiv und `solid-js@^1.9`. Der Einstiegspunkt für Solid enthält alle 52 Komponenten, die bereits für den Browser kompiliert sind. In diesem Beispiel sind 17 von 24 Probedrucken freigegeben.
 
 ```tsx
 import "@vincentkoc/overprint/css"

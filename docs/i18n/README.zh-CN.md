@@ -8,7 +8,7 @@
 
 [English](../../README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-Overprint 可以只用 HTML 和 CSS，也可以搭配框架使用。SolidJS 提供全部 46 个组件，React 和 Vue 适配器各提供 6 个组件。标题用 Geist，数字用 Geist Mono 对齐。无论是海报目录、印刷队列，还是并行工具调用的追踪视图，都可以沿用同一套字号和间距规范。你还可以单独将一个面板切换到 **Night** 主题，页面其余部分保持不变。
+Overprint 可以只用 HTML 和 CSS，也可以搭配框架使用。SolidJS 提供全部 52 个组件，React 和 Vue 适配器各提供 6 个组件。标题用 Geist，数字用 Geist Mono 对齐。无论是海报目录、印刷队列，还是并行工具调用的追踪视图，都可以沿用同一套字号和间距规范。你还可以单独将一个面板切换到 **Night** 主题，页面其余部分保持不变。
 
 [集成指南](../../docs/guide.md) · [组件目录](../../src/catalog.json) · [设计概要](../../docs/spec.md) · [更新日志](../../CHANGELOG.md)
 
@@ -56,7 +56,7 @@ npm run preview
 
 **HTML 和 CSS。** 将 `dist/library/overprint.css`、两款字体及其许可文件一起复制到应用中。加载样式表，然后为容器添加 `class="op overprint-pop"`。灰度主题用 `overprint-mono`，深梅紫色主题用 `overprint-night`。[HTML 示例](../../site/native.html)无需 JavaScript 即可运行。
 
-**SolidJS。** 在本仓库中运行 `npm pack`，然后在应用中安装生成的本地压缩包和 `solid-js@^1.9`。Solid 入口包含全部 46 个组件，均已编译为浏览器可用的代码。下面的示例显示，24 份校样中有 17 份已获批准。
+**SolidJS。** 在本仓库中运行 `npm pack`，然后在应用中安装生成的本地压缩包和 `solid-js@^1.9`。Solid 入口包含全部 52 个组件，均已编译为浏览器可用的代码。下面的示例显示，24 份校样中有 17 份已获批准。
 
 ```tsx
 import "@vincentkoc/overprint/css"

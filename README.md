@@ -8,7 +8,7 @@ Build data-rich interfaces with the typography of a print studio.
 
 **English** · [简体中文](docs/i18n/README.zh-CN.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Русский](docs/i18n/README.ru.md)
 
-Use Overprint with plain HTML and CSS, all 46 SolidJS components, or the six components available in each React and Vue adapter. Geist sets the headlines. Geist Mono lines up the figures. Use the same type and spacing scales for a poster catalogue, a print queue or a trace of parallel tool calls. Switch a single panel to **Night** without changing the rest of the page.
+Use Overprint with plain HTML and CSS, all 52 SolidJS components, or the six components available in each React and Vue adapter. Geist sets the headlines. Geist Mono lines up the figures. Use the same type and spacing scales for a poster catalogue, a print queue or a trace of parallel tool calls. Switch a single panel to **Night** without changing the rest of the page.
 
 [Integration guide](docs/guide.md) · [Component catalogue](src/catalog.json) · [Design brief](docs/spec.md) · [Changes](CHANGELOG.md)
 
@@ -27,6 +27,8 @@ Open the printed URL and append `?theme=night#proof`. The demos use fictional da
 **Which print category used the most paper?** In **Proof room**, select a day in **Production mix**. The ranking below the chart and the date beside Folio change together. Switch from **Counts** to **Share** to compare the mix on busy and quiet days. Choose **Summarise day** → **Send** to see the total sheet count and the leading category, then **Save proof** → **Send** to review a draft.
 
 Press **⌘K** or **Ctrl+K** to jump between examples, switch themes or toggle **Paper** and **Compact**. In **Components**, open **Source** to see the code. **Tokens** shows the active palette and scales.
+
+Choose **Components → Workspace** for the Record club demo. Try **Ink** and **Editorial** together, filter the sales table and use **Find artist** to open a network of shared credits. [Build your own catalogue](docs/guide.md#build-a-record-catalogue).
 
 ## Six working examples
 
@@ -56,7 +58,7 @@ In **Notifications**, choose **Keep available offline**. Wait for **Ready offlin
 
 **HTML and CSS.** Copy `dist/library/overprint.css`, both fonts and their licence files together. Load the stylesheet and add `class="op overprint-pop"` to a container. Use `overprint-mono` for greyscale or `overprint-night` for dark plum. The [HTML example](site/native.html) works without JavaScript.
 
-**SolidJS.** Run `npm pack` in this repository. In your app, install the local archive and `solid-js@^1.9`. The Solid entry includes all 46 components, compiled for the browser. This example shows 17 approved proofs out of 24.
+**SolidJS.** Run `npm pack` in this repository. In your app, install the local archive and `solid-js@^1.9`. The Solid entry includes all 52 components, compiled for the browser. This example shows 17 approved proofs out of 24.
 
 ```tsx
 import "@vincentkoc/overprint/css"

@@ -1,6 +1,6 @@
 # Overprint 0.3 · design and implementation brief
 
-16 December 2026 · private · target branch main
+16 December 2026 · target branch main
 
 ## Outcome
 
@@ -8,7 +8,7 @@ Design a typographic system for reading, comparing and acting on information. A 
 
 ## Boundaries
 
-- Keep the repository private. Never publish packages, a site, assets, design files or releases without separate approval.
+- Keep the package private. Never publish packages, a site, assets, design files or releases without separate approval.
 - Author every layout, illustration, name, fixture, interaction and example from scratch. Use invented records and generated geometry. Never import private application designs, datasets, screenshots, brand assets, topology, identifiers, URLs or operations. No tracking, device queries, remote fonts or live integrations in the gallery.
 - Only the designated colour values and the type choice carry over. Acquire fonts independently from their licensed distribution. Include notices. Inspect staged files and packaged output before each delivery.
 - Write small signed commits and fast-forward main after each coherent change. Keep source and generated outputs separate.
@@ -24,14 +24,14 @@ Type carries hierarchy. Set large editorial titles against precise labels. Use G
 | overprint-night | Ink plum, soft neutral type and orchid interaction states | #100d16 #1b1722 #f4f0f5 #d3a4ff #dfbbfb #8c609f #85cdc7 #c59ce7 |
 | overprint-ink | Neutral charcoal surfaces, powder blue selection and bright data inks | #171717 #222222 #f6f6f6 #a9caff #b2cdff |
 
-Support scoped themes, compact and comfortable density, fluid layouts, keyboard operation, visible focus, reduced motion and forced colours. Human labels, units, full dates, missing readings and zeroes must stay distinct. Use short verb-led actions. State what failed and give a next action.
+Support scoped themes, comfortable, compact and editorial density, fluid layouts, keyboard operation, visible focus, reduced motion and forced colours. Human labels, units, full dates, missing readings and zeroes must stay distinct. Use short verb-led actions. State what failed and give a next action.
 
 ## System contract
 
 1. One token source owns semantic roles, type, spacing, radii, motion, depth and layout. A deterministic CLI validates themes, contrast and mono, and emits scoped CSS, machine-readable tokens and design-tool inputs. Support consumer-authored themes with actionable errors. Never rewrite source during a build.
 2. Ship private, versioned, installable outputs. Native HTML and CSS stand alone. SolidJS consumers get typed, reactive components, compiled by the official Solid JSX transform with the runtime external. Provide a compiler entry for a consumer TSX file, and exercise a real downstream build. No framework dependency for the CSS path.
 3. Build reusable controls, field labels and help, selection, navigation, tabs, search, buttons, tables, badges, meters, charts, feedback, overlays, keyboard shortcuts and responsive layouts. Define empty, pending, error, disabled, selected and focus states. Include SVG icons, a labelled time series, text equivalents, legends and a heatmap. Document composition for status, activity, logs, usage, inspection and settings with synthetic creative examples.
-4. Provide an interactive catalogue with theme selection, live examples, implementation snippets, usage, accessibility notes, tokens, content guidance and migration instructions. Compose three distinct original mockups around printed editions, a listening programme and a workshop. They must work on small and large screens, respond to input and run without outside requests. Keep polished sample images in the private repository.
+4. Provide an interactive catalogue with theme selection, live examples, implementation snippets, usage, accessibility notes, tokens, content guidance and migration instructions. Compose three distinct original mockups around printed editions, a listening programme and a workshop. They must work on small and large screens, respond to input and run without outside requests. Keep sample images limited to fictional mockups.
 5. Deliver a local design-tool bridge with generated Figma variables, styles and sample components, a machine-readable component catalogue, an agent skill and a read-only stdio MCP tool for discovery. Never connect to a design account or install globally. Clearly separate host testing from local contract testing.
 6. Maintain a changelog, component contribution rules and a compatibility policy. Changes to names, role meaning, keyboard behavior or markup require migration notes.
 

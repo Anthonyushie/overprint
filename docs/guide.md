@@ -18,7 +18,7 @@ Choose new output paths. The CLI refuses to replace an existing file. The same o
 
 Copy [the token document](../src/tokens.json). Retain the scales and clone a theme under a fresh key such as `overprint-lake`. Each role takes a six-digit hex value. Keep every scale ascending and preserve its length. Run the token compiler. Load the generated sheet after the core stylesheet and set `data-theme="overprint-lake"` on the section with class `op`. The bundled theme names also work as classes. Choose one theme per element.
 
-Body text and secondary text use ink and muted. Use edge for control boundaries, rule for decorative dividers and action for interactive emphasis. Use the five spot colours for graphics. Never assume a spot is a legible text colour. Mono has zero chroma. Night uses a near-black plum ground. Rail, panel and well get progressively lighter. Set ordinary text in neutral ink, reserve lilac and orchid for actions and selection, and use teal and violet to compare two equally important series. Keep illustration and status colours separate. Use primary with on-primary, and selected with on-selected. Existing custom palettes derive these pairs from ink and paper until you set them explicitly.
+Body text and secondary text use ink and muted. Use edge for control boundaries, rule for decorative dividers and action for interactive emphasis. Use the five spot colours for graphics. Never assume a spot is a legible text colour. Mono has zero chroma. Ink uses charcoal surfaces and blue selection. Night uses a near-black plum ground. Rail, panel and well get progressively lighter. Set ordinary text in neutral ink, reserve lilac and orchid for actions and selection, and use teal and violet to compare two equally important series. Keep illustration and status colours separate. Use primary with on-primary, and selected with on-selected. Existing custom palettes derive these pairs from ink and paper until you set them explicitly.
 
 Set `finish="paper"` on Surface or `data-finish="paper"` on the outer .op element for a fine grain. A local monochrome tile darkens light paper and lifts dark paper. It ignores pointer events and disappears in print and forced colours. Use one paper layer per page. Motion follows the reduced motion preference. The compiler checks text, action pairs and essential boundaries. Check the final composition in the browser as well.
 
@@ -62,6 +62,20 @@ Write dates with a month name and year. Include a zone for times shared across r
 Use Button for actions and a link for navigation. Keep stable labels for toggles. Dialog and Drawer are controlled by the caller's open state. Update it in the close handler. Tabs support horizontal arrows, Home and End. Do not hide essential information inside a tooltip. Use the native date input for local dates.
 
 Use `<Table rowHeaders numericColumns={[1, 2]} … />` when the first column names each row and the next two show quantities. Column indexes start at zero. Row names stay visible during horizontal scrolling. Use short names, put units in the heading or caption and explain missing readings. A null cell displays an em dash. Zero stays visible.
+
+## Build a record catalogue
+
+Open `?theme=ink&group=workspace#components` and try **Record club**. Choose **EP** to update the sales total, trend and table together. Under **Find artist**, type *Slipstream* and press Enter to explore the credits for Lattice. Switch to **Matrix** to compare weights. On a phone, **More** opens the full list of destinations.
+
+The six Workspace components use the Solid entry point. Open **Source** below each example for a complete module. Each control works under any theme. The sample sets `data-density="editorial"` locally for 13px table text and 32px controls. Coarse pointers and screens up to 600px get 36px controls. To try this spacing across the preview, choose **Editorial** in Tokens or search for *editorial spacing* with ⌘K or Ctrl+K.
+
+- **AppShell** takes an array of destinations with unique IDs, optional counts and nested children. Update `value` in `onChange` and supply the current view as children. Below 720px of available width the first three destinations appear in the dock.
+- **DataTable** keeps the first column as a sticky row header. Render **Identity** with a meaningful label, an optional subtitle and a short avatar mark. Give sortable columns a `sortBy` function returning a number, string or null. Missing values sort last. Mark optional columns `secondary` to let readers reveal them on demand in narrow panels.
+- **Combobox** searches labels and keywords. Arrow keys move through results. Enter commits the active choice. Escape closes the list and keeps the previous value. **FilterBar** maps one value per facet key. Use the resulting object to filter your own data and pass the remaining count back as `resultCount`.
+- **RelationshipGraph** shows a small undirected network. Supply unique node IDs and one edge per pair. The first edge wins. Unknown endpoints and self-links are skipped. Missing weights default to one. A zero is a measured link and a dash means there is no link. Share `value` and `onChange` with an inspector, or omit both for local selection. The matrix builds one cell per pair when opened.
+- **CommandPalette** accepts `grouped` to collect related commands in first-seen order. Subtitles participate in search. Keep a visible trigger for every palette.
+
+Existing tables, directed graphs and ungrouped commands keep their current APIs. Custom theme pickers with an exhaustive list should add `overprint-ink`. Include `editorial` when mapping every density.
 
 ## Explore the proof room
 

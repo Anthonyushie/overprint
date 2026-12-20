@@ -8,7 +8,7 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-Overprint は HTML と CSS だけでも使えます。SolidJS では全 46 種類のコンポーネントを、React と Vue では各アダプターを通じてそれぞれ 6 種類を利用できます。見出しには Geist を使い、数値の桁は Geist Mono で揃えます。ポスターのカタログにも、印刷キューにも、並列ツール呼び出しのトレースにも、同じ文字サイズと余白のスケールを使えます。ページのほかの部分はそのままに、パネルを 1 つだけ **Night** に切り替えることもできます。
+Overprint は HTML と CSS だけでも使えます。SolidJS では全 52 種類のコンポーネントを、React と Vue では各アダプターを通じてそれぞれ 6 種類を利用できます。見出しには Geist を使い、数値の桁は Geist Mono で揃えます。ポスターのカタログにも、印刷キューにも、並列ツール呼び出しのトレースにも、同じ文字サイズと余白のスケールを使えます。ページのほかの部分はそのままに、パネルを 1 つだけ **Night** に切り替えることもできます。
 
 [導入ガイド](../../docs/guide.md) · [コンポーネント一覧](../../src/catalog.json) · [デザイン概要](../../docs/spec.md) · [変更履歴](../../CHANGELOG.md)
 
@@ -56,7 +56,7 @@ npm run preview
 
 **HTML と CSS。** `dist/library/overprint.css` と 2 種類のフォント、それぞれのライセンスファイルをまとめてコピーします。スタイルシートを読み込み、コンテナに `class="op overprint-pop"` を追加します。グレースケールには `overprint-mono`、深いプラム色には `overprint-night` を使います。[HTML のサンプル](../../site/native.html)は JavaScript なしで動作します。
 
-**SolidJS。** このリポジトリで `npm pack` を実行します。生成されたローカルアーカイブと `solid-js@^1.9` をアプリにインストールします。Solid のエントリーポイントには、ブラウザー向けにコンパイル済みの全 46 コンポーネントが含まれます。次の例では、校正刷り 24 件のうち 17 件が承認済みであることを示します。
+**SolidJS。** このリポジトリで `npm pack` を実行します。生成されたローカルアーカイブと `solid-js@^1.9` をアプリにインストールします。Solid のエントリーポイントには、ブラウザー向けにコンパイル済みの全 52 コンポーネントが含まれます。次の例では、校正刷り 24 件のうち 17 件が承認済みであることを示します。
 
 ```tsx
 import "@vincentkoc/overprint/css"
