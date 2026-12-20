@@ -36,3 +36,27 @@ test("package exports and CLI work for a separate consumer", async () => {
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test("importing a button leaves unrelated component templates out of each host", async () => {
+  for (const host of ["solid", "react", "vue"]) {
+    const { outputFiles } = await build({
+      stdin: {
+        contents: 'export { Button } from "@vincentkoc/overprint/' + host + '"',
+        resolveDir: process.cwd(),
+      },
+      platform: "browser",
+      format: "esm",
+      bundle: true,
+      minify: true,
+      write: false,
+      external: ["solid-js", "react", "vue"],
+    });
+    const js = outputFiles[0].text;
+    assert.match(js, /op-button/);
+    assert.doesNotMatch(
+      js,
+      /op-network|op-trace|op-chart|op-dialog|op-toast|op-table/,
+      host,
+    );
+  }
+});

@@ -8,13 +8,13 @@ import {
 import type { Component } from "solid-js";
 import * as views from "./solid.js";
 import { mount, surfaceProps, type SurfaceProps } from "./interop.js";
-export const Surface = defineComponent<SurfaceProps>(
+export const Surface = /* @__PURE__ */ defineComponent<SurfaceProps>(
   (props, { slots }) =>
     () =>
       h("div", { class: "op", ...surfaceProps(props) }, slots.default?.()),
   { props: ["theme", "density", "finish", "motion"] },
 );
-export const Button = defineComponent({
+export const Button = /* @__PURE__ */ defineComponent({
   props: { tone: String, pending: Boolean, disabled: Boolean },
   setup(props, { slots }) {
     return () =>
@@ -48,7 +48,7 @@ function adapt<P extends object>(view: Component<P>, keys: (keyof P)[]) {
     { props: keys },
   );
 }
-export const NetworkGraph = adapt(views.NetworkGraph, [
+export const NetworkGraph = /* @__PURE__ */ adapt(views.NetworkGraph, [
   "label",
   "nodes",
   "edges",
@@ -56,19 +56,19 @@ export const NetworkGraph = adapt(views.NetworkGraph, [
   "value",
   "onChange",
 ]);
-export const TraceWaterfall = adapt(views.TraceWaterfall, [
+export const TraceWaterfall = /* @__PURE__ */ adapt(views.TraceWaterfall, [
   "label",
   "spans",
   "value",
   "onChange",
   "elapsed",
 ]);
-export const ContextMeter = adapt(views.ContextMeter, [
+export const ContextMeter = /* @__PURE__ */ adapt(views.ContextMeter, [
   "label",
   "limit",
   "sections",
 ]);
-export const EvalMatrix = adapt(views.EvalMatrix, [
+export const EvalMatrix = /* @__PURE__ */ adapt(views.EvalMatrix, [
   "label",
   "rows",
   "columns",

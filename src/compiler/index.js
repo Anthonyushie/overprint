@@ -117,7 +117,8 @@ export function compileSolid(source, filename = "entry.tsx") {
         [solid, { generate: "dom" }],
         [typescript, { allExtensions: true, isTSX: true }],
       ],
-      comments: false,
+      // Solid marks lazy DOM templates as pure so a downstream bundler can drop unused views.
+      shouldPrintComment: (text) => /^\s*[#@]__PURE__\s*$/.test(text),
       sourceMaps: false,
     }).code + "\n"
   );

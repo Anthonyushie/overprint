@@ -60,7 +60,7 @@ function adapt<P extends object>(view: Component<P>) {
     return createElement("div", { ref: host });
   };
 }
-export const NetworkGraph = adapt(views.NetworkGraph);
-export const TraceWaterfall = adapt(views.TraceWaterfall);
-export const ContextMeter = adapt(views.ContextMeter);
-export const EvalMatrix = adapt(views.EvalMatrix);
+export const NetworkGraph = /* @__PURE__ */ adapt(views.NetworkGraph);
+export const TraceWaterfall = /* @__PURE__ */ adapt(views.TraceWaterfall);
+export const ContextMeter = /* @__PURE__ */ adapt(views.ContextMeter);
+export const EvalMatrix = /* @__PURE__ */ adapt(views.EvalMatrix);

@@ -4,11 +4,13 @@ import { stacks, type StackSample } from "./composition.js";
 import { Table, Sparkline } from "./solid.js";
 export type { StackSample };
 
-const percent = new Intl.NumberFormat("en-US", {
+const percent = /* @__PURE__ */ new Intl.NumberFormat("en-US", {
   style: "percent",
   maximumFractionDigits: 1,
 });
-const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
+const number = /* @__PURE__ */ new Intl.NumberFormat("en-US", {
+  maximumFractionDigits: 3,
+});
 const read = (value: number | null) =>
   value === null ? "Missing" : number.format(value);
 const inks = ["blue", "orange", "green", "lilac", "yellow"];
