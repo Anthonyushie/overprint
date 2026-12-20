@@ -1,5 +1,6 @@
 import { solidFiles } from "./solid.js";
-import { createHash } from "node:crypto";
+import { createHash, hash as digest } from "node:crypto";
+import { brotliCompressSync } from "node:zlib";
 import { copyFile, readFile, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 import { compileSolid } from "../src/compiler/index.js";
@@ -85,8 +86,17 @@ const assets = [
 ];
 const worker = await readFile("site/offline-worker.js", "utf8");
 const hash = createHash("sha256").update(worker);
-for (const path of assets)
-  hash.update(path).update(await readFile("dist/" + path));
+// Spend compression time once per build. The preview can safely serve newer
+// source files during a rebuild because only exact bytes match this cache.
+const compressed = {};
+for (const path of assets) {
+  const bytes = await readFile("dist/" + path);
+  hash.update(path).update(bytes);
+  if (!path.endsWith(".woff2"))
+    compressed[digest("sha256", bytes)] =
+      brotliCompressSync(bytes).toString("base64");
+}
+await writeFile("dist/.preview-br.json", JSON.stringify(compressed));
 const revision = hash.digest("hex").slice(0, 20);
 await writeFile(
   "dist/offline-worker.js",

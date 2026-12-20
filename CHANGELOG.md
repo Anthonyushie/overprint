@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Precompress preview text with Brotli during the build. Browsers can still request gzip or uncompressed text and fonts keep their original bytes.
 - Fetch the gallery module immediately on direct Components links, without downloading it on other pages.
 - Keep the workspace components out of the initial Lab download and lower the cold page budget to 134 KiB.
 - Load the interactive examples and usage notes only on Components. Keep component names searchable everywhere and include all three modules in offline copies.

@@ -34,16 +34,33 @@ async function mobile(t) {
   return { page, url };
 }
 
-test("preview negotiates gzip for text and keeps fonts and identity responses intact", async (t) => {
+test("preview negotiates Brotli and gzip for text and keeps fonts and identity responses intact", async (t) => {
   const { server, url } = await preview();
   t.after(() => server.close());
   const get = (file, accept) =>
     fetch(url + file, { headers: { "Accept-Encoding": accept } });
-  const script = await get("app.js", "gzip, deflate, br");
+  const script = await get("app.js", "gzip, deflate, br;q=0");
   assert.equal(script.headers.get("content-encoding"), "gzip");
   assert.equal(script.headers.get("vary"), "Accept-Encoding");
   assert.equal(script.headers.get("cache-control"), "no-store");
   const source = await script.text();
+  const br = await get("app.js", "gzip, deflate, br");
+  assert.equal(br.headers.get("content-encoding"), "br");
+  assert.equal(br.headers.get("vary"), "Accept-Encoding");
+  assert.ok(
+    Number(br.headers.get("content-length")) <
+      Number(script.headers.get("content-length")),
+  );
+  assert.ok((await br.text()) === source);
+  assert.equal(
+    (await get("app.js", "gzip, br;q=0.4")).headers.get("content-encoding"),
+    "gzip",
+  );
+  assert.equal(
+    (await get("app.js", "br;q=0, gzip;q=0, identity;q=0")).status,
+    406,
+  );
+  assert.equal((await get(".preview-br.json", "br")).status, 404);
   for (const accept of [
     "gzip;q=0, *;q=1",
     "identity",
@@ -54,7 +71,7 @@ test("preview negotiates gzip for text and keeps fonts and identity responses in
     assert.equal(plain.headers.get("vary"), "Accept-Encoding");
     assert.ok((await plain.text()) === source);
   }
-  const font = await get("library/geist.woff2", "gzip");
+  const font = await get("library/geist.woff2", "gzip, br");
   assert.equal(font.headers.get("content-encoding"), null);
   assert.equal(font.headers.get("content-type"), "font/woff2");
   assert.equal((await get("app.js", "*;q=0")).status, 406);
