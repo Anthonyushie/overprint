@@ -156,7 +156,12 @@ test("workspace navigation mounts only where needed and survives a breakpoint ch
   assert.equal(await page.locator("dialog[open]").count(), 0);
   await page.setViewportSize({ width: 390, height: 844 });
   await menu.waitFor();
+  // CSS shows the button before the media query change removes the rail links.
+  await page.locator(".rail nav").waitFor({ state: "detached" });
   assert.equal(await workspace.count(), 0);
+  await menu.tap();
+  await page.locator("dialog[open] nav").waitFor();
+  assert.equal(await workspace.count(), 1);
 });
 
 test("distant examples remain searchable and keyboard accessible before scrolling", async (t) => {
