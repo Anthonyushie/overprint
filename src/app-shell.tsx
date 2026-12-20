@@ -29,14 +29,25 @@ export function AppShell(p: {
     [fold, setFold] = createSignal(false),
     [open, setOpen] = createSignal(false);
   onMount(() => {
-    // Embedded views can be much narrower than the browser.
+    const breakpoint = 720;
+    setNarrow(root.clientWidth < breakpoint);
+    let frame = 0;
     const observer = new ResizeObserver(([entry]) => {
-      const small = entry.contentRect.width < 720;
-      if (!small) setOpen(false);
-      setNarrow(small);
+      // Swapping the rail for a dock also resizes this container vertically.
+      // Do that work outside the observation cycle to avoid a WebKit loop.
+      cancelAnimationFrame(frame);
+      const small = entry.contentRect.width < breakpoint;
+      if (small !== narrow())
+        frame = requestAnimationFrame(() => {
+          if (!small) setOpen(false);
+          setNarrow(small);
+        });
     });
     observer.observe(root);
-    onCleanup(() => observer.disconnect());
+    onCleanup(() => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    });
   });
   function go(id: string) {
     setOpen(false);
