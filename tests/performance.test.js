@@ -1,7 +1,24 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { PNG } from "pngjs";
+import { paperTile } from "../tools/grain.js";
 import { preview } from "../tools/preview.js";
+
+test("paper keeps its full tile and tone range within a 9 KiB PNG", () => {
+  const tile = paperTile();
+  const bytes = Buffer.from(tile.match(/base64,([^"]+)/)[1], "base64");
+  assert.ok(bytes.length <= 9 * 1024, bytes.length + " bytes");
+  const { width, height, data } = PNG.sync.read(bytes);
+  assert.deepEqual([width, height], [128, 128]);
+  const shades = new Set();
+  for (let i = 0; i < data.length; i += 4) {
+    assert.equal(data[i], data[i + 1]);
+    assert.equal(data[i], data[i + 2]);
+    shades.add(data[i]);
+  }
+  assert.ok(shades.size >= 16 && shades.has(0) && shades.has(255));
+});
 
 async function mobile(t) {
   const { server, url } = await preview();

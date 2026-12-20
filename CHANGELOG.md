@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Reduce the embedded paper texture from 16.2 to 8.3 KiB while preserving the 128 × 128 pattern.
 - Keep text at full contrast throughout the entrance motion for messages, popovers, tables and toasts.
 - Lay out the opening kitchen sink examples immediately during group changes. Defer distant examples while keeping headings and controls in document order.
 - Preload both local typefaces and combine the four gallery stylesheets into one request.
