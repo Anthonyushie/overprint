@@ -263,17 +263,17 @@
   gap: var(--op-grid-gap);
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
 }
-/* Let the browser skip offscreen examples while keeping their controls in
-   document order. Remember measured heights after the first visit. */
+/* Keep the opening rows at their real height during filter changes. Below
+   the first screen, reuse measured heights as examples scroll out of view. */
 @media screen {
-  .kitchen .example {
+  .kitchen .example:nth-of-type(n + 6) {
     content-visibility: auto;
     contain-intrinsic-block-size: auto calc(6 * var(--op-gutter) + 7rem);
     overflow-clip-margin: 6px;
   }
 }
 @media screen and (max-width: 960px) {
-  .kitchen .example {
+  .kitchen .example:nth-of-type(n + 6) {
     contain-intrinsic-block-size: auto calc(8 * var(--op-gutter) + 13rem);
   }
 }
