@@ -234,3 +234,32 @@ test("distant examples remain searchable and keyboard accessible before scrollin
     ),
   );
 });
+
+test("direct links keep a heading and navigation while the example bundle loads", async (t) => {
+  const { page, url } = await mobile(t);
+  const pause = Promise.withResolvers();
+  await page.route(url + "catalogue.js", async (route) => {
+    await pause.promise;
+    await route.abort();
+  });
+  try {
+    await page.goto(url + "?group=workspace#components", {
+      waitUntil: "domcontentloaded",
+    });
+    await page
+      .getByRole("heading", { name: "Components.", exact: true })
+      .waitFor();
+    assert.equal(await page.locator(".example").count(), 0);
+  } finally {
+    pause.resolve();
+  }
+  await page
+    .getByRole("alert")
+    .filter({ hasText: "Couldn’t load the examples" })
+    .waitFor();
+  await page
+    .getByRole("link", { name: "Run explorer", exact: true })
+    .last()
+    .click();
+  await page.locator(".lab").waitFor();
+});

@@ -357,17 +357,38 @@ function App() {
               <ProofRoom />
             </Match>
             <Match when={page() === "components"}>
-              <ErrorBoundary
-                fallback={
-                  <p role="alert">
-                    Couldn’t load Components. Check your connection and reload.
-                  </p>
-                }
-              >
-                <Suspense fallback={<p role="status">Loading components…</p>}>
-                  <Catalogue />
-                </Suspense>
-              </ErrorBoundary>
+              <section class="manual kitchen">
+                <div class="bar page-title">
+                  <div>
+                    <div class="op-meta">
+                      Design system / {catalog.length} live examples
+                    </div>
+                    <h1>
+                      Components<span class="period">.</span>
+                    </h1>
+                  </div>
+                  <Row>
+                    <a class="op-button" href="#admin">
+                      Studio overview <Icon name="arrow" />
+                    </a>
+                    <a class="op-button" data-tone="primary" href="#lab">
+                      Run explorer <Icon name="arrow" />
+                    </a>
+                  </Row>
+                </div>
+                <ErrorBoundary
+                  fallback={
+                    <p role="alert">
+                      Couldn’t load the examples. Check your connection and
+                      reload.
+                    </p>
+                  }
+                >
+                  <Suspense fallback={<p role="status">Loading components…</p>}>
+                    <Catalogue />
+                  </Suspense>
+                </ErrorBoundary>
+              </section>
             </Match>
             <Match when={page() === "tokens"}>
               <Tokens />

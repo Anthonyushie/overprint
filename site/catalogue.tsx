@@ -1,6 +1,6 @@
 import { createMemo, For, Show } from "solid-js";
 import { examples, usage } from "virtual:examples";
-import { Button, Icon, Input, Notice, Panel, Row } from "../src/solid";
+import { Button, Input, Notice, Panel } from "../src/solid";
 import {
   entries,
   group,
@@ -25,25 +25,7 @@ export default function Catalogue() {
     setGroup(name);
   }
   return (
-    <section class="manual kitchen">
-      <div class="bar page-title">
-        <div>
-          <div class="op-meta">
-            Design system / {entries.length} live examples
-          </div>
-          <h1>
-            Components<span class="period">.</span>
-          </h1>
-        </div>
-        <Row>
-          <a class="op-button" href="#admin">
-            Studio overview <Icon name="arrow" />
-          </a>
-          <a class="op-button" data-tone="primary" href="#lab">
-            Run explorer <Icon name="arrow" />
-          </a>
-        </Row>
-      </div>
+    <>
       <div class="kit-filter">
         <Input
           label="Find a component"
@@ -107,6 +89,6 @@ export default function Catalogue() {
           );
         }}
       </For>
-    </section>
+    </>
   );
 }

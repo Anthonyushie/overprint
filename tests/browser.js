@@ -32,6 +32,8 @@ try {
   const button = (name) => page.getByRole("button", { name, exact: true });
   async function ready() {
     await page.locator("h1").waitFor();
+    if (new URL(page.url()).hash === "#components")
+      await page.locator(".example").first().waitFor();
     await page.evaluate(async () => {
       await document.fonts.ready;
       await new Promise((resolve) =>
