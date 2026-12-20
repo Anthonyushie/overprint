@@ -119,7 +119,7 @@ test("resizing a graph scales it without revisiting edges until orientation chan
   const fit = async (width) =>
     page.waitForFunction(
       (width) =>
-        parseFloat(document.querySelector(".op-net-size").style.width) ===
+        document.querySelector(".op-net-size").getBoundingClientRect().width ===
         width,
       width,
     );
