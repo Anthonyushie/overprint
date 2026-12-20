@@ -532,3 +532,27 @@
     border: 0;
   }
 }
+
+@media (max-width: 420px) {
+  .desk .tools:has(.layout-choice) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 4px;
+  }
+  .desk .tools:has(.layout-choice) .launch {
+    grid-area: 1/2;
+    justify-self: center;
+    padding-inline: 4px;
+  }
+  .desk .tools:has(.layout-choice) .launch kbd {
+    display: none;
+  }
+  .desk .tools:has(.layout-choice) .themes {
+    grid-area: 1/3;
+  }
+  .desk .tools:has(.layout-choice) .layout-choice {
+    grid-area: 2/1;
+  }
+  .desk .tools:has(.layout-choice) .view-options {
+    grid-area: 2/2/3/4;
+  }
+}

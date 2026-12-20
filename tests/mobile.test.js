@@ -124,6 +124,7 @@ mobile(
         await target(menu, 36, 36);
         await target(page.locator(".inbox-trigger"), 36, 36);
         await target(button("Night"), 32, 32);
+        await target(button("Ink"), 32, 32);
         await target(page.locator(".launch"), 36, 36);
         assert.ok(
           await page.evaluate(
