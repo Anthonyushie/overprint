@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Aggregate the current and previous reporting periods in one pass and prepare chart labels only for the selected metric.
 - Line, bar and stacked charts build their data tables on first expansion. Moving the cursor updates only the affected markers.
 - Skip rendering hidden command options and reuse the list while typing.
 - Load copyable examples when Source opens and keep them available in the offline preview.

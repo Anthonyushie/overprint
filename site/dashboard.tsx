@@ -27,32 +27,24 @@ import {
   Timeline,
 } from "../src/solid";
 import { Print } from "./art";
-import { jobDate, papers, stages, type Studio, type Job } from "./studio";
+import {
+  jobDate,
+  papers,
+  stages,
+  stageOrder,
+  summarize,
+  type Studio,
+  type Job,
+} from "./studio";
 const fmt = (n: number) => n.toLocaleString("en-US");
 const options = (values: readonly string[]) =>
   values.map((value) => ({ value, label: value }));
 const metrics = [
-  {
-    name: "Sheets",
-    color: "cyan",
-    measure: (rows: Job[]) => rows.reduce((s, r) => s + r.sheets, 0),
-  },
-  {
-    name: "Jobs booked",
-    color: "violet",
-    measure: (rows: Job[]) => rows.length,
-  },
-  {
-    name: "Completed",
-    color: "good",
-    measure: (rows: Job[]) => rows.filter((r) => r.stage === "Complete").length,
-  },
-  {
-    name: "Large runs",
-    color: "orange",
-    measure: (rows: Job[]) => rows.filter((r) => r.sheets >= 500).length,
-  },
-];
+  { name: "Sheets", color: "cyan", key: "sheets" },
+  { name: "Jobs booked", color: "violet", key: "booked" },
+  { name: "Completed", color: "good", key: "completed" },
+  { name: "Large runs", color: "orange", key: "large" },
+] as const;
 const colors = ["orange", "cyan", "violet", "green"];
 const ink = (i: number) => "var(--op-" + colors[i] + ")";
 function Band(p: {
@@ -84,34 +76,28 @@ function Insights(p: { studio: Studio; press: boolean }) {
   const [metric, setMetric] = createSignal(0);
   const [selectedMode, setMode] = createSignal<string>();
   const mode = () => selectedMode() ?? (p.press ? "Bars" : "Line");
-  const days = createMemo(() =>
-    Array.from({ length: s.period() * 2 }, (_, i) =>
-      s.jobs().filter((j) => j.age === i),
-    ).reverse(),
-  );
+  const summary = createMemo(() => summarize(s.jobs(), s.period()));
+  const counts = () => summary().counts;
   const rows = createMemo(() =>
     metrics.map((m) => {
-      const all = days().map(m.measure);
+      const all = summary().days.map((day) => day[m.key]);
       const values = all.slice(s.period());
       const sum = (v: number[]) => v.reduce((a, b) => a + b, 0);
       const total = sum(values),
         prev = sum(all) - total;
       const change = prev ? Math.round((100 * (total - prev)) / prev) : null;
-      const points = values.map((value, i) => ({
-        label: jobDate(s.period() - 1 - i),
-        value,
-        previous: all[i],
-      }));
-      return { ...m, values, total, change, points };
+      return { ...m, values, total, change, all };
     }),
   );
   const plot = () => rows()[metric()];
-  const counts = createMemo(() =>
-    stages.map(
-      (stage) =>
-        s.jobs().filter((j) => j.age < s.period() && j.stage === stage).length,
-    ),
-  );
+  const points = createMemo(() => {
+    const { values, all } = plot();
+    return values.map((value, i) => ({
+      label: jobDate(values.length - 1 - i),
+      value,
+      previous: all[i],
+    }));
+  });
   const total = () => counts().reduce((a, b) => a + b, 0);
   const [hover, setHover] = createSignal<number>();
   return (
@@ -159,7 +145,7 @@ function Insights(p: { studio: Studio; press: boolean }) {
             mode={mode() === "Line" ? "line" : "bar"}
             label={plot().name}
             unit={metric() === 0 ? "sheets" : "jobs"}
-            points={plot().points}
+            points={points()}
           />
           <Show when={metric() === 3}>
             <p class="op-help">Large runs have at least 500 sheets.</p>
@@ -312,7 +298,6 @@ function download(rows: Job[]) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-const stageOrder = (j: Job) => stages.findIndex((stage) => stage === j.stage);
 const byColumn = {
   id: (a: Job, b: Job) => a.id - b.id,
   paper: (a: Job, b: Job) => a.paper.localeCompare(b.paper, "en"),
@@ -364,10 +349,11 @@ function Queue(p: { studio: Studio; recent: boolean }) {
         (j) =>
           (!p.recent || j.age < s.period()) &&
           (!s.stage() || j.stage === s.stage()) &&
-          [j.title, "#" + j.id, j.paper]
-            .join(" ")
-            .toLowerCase()
-            .includes(query),
+          (!query ||
+            [j.title, "#" + j.id, j.paper]
+              .join(" ")
+              .toLowerCase()
+              .includes(query)),
       )
       .sort((a, b) => byColumn[key](a, b) * (descending ? -1 : 1));
   });

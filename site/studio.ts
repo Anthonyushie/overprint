@@ -1,12 +1,13 @@
 import { createMemo, createSignal } from "solid-js";
 export const stages = ["Queued", "Printing", "Finishing", "Complete"] as const;
 export const papers = ["Cotton 300", "Ivory 240", "Kraft 180", "Linen 250"];
+const calendar = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "UTC",
+  day: "numeric",
+  month: "short",
+});
 export const jobDate = (age: number) =>
-  new Date(Date.UTC(2027, 5, 12 - age)).toLocaleDateString("en-GB", {
-    timeZone: "UTC",
-    day: "numeric",
-    month: "short",
-  });
+  calendar.format(Date.UTC(2027, 5, 12 - age));
 export type Job = {
   id: number;
   title: string;
@@ -15,6 +16,32 @@ export type Job = {
   stage: string;
   age: number;
 };
+export const stageOrder = (j: Job) =>
+  stages.findIndex((stage) => stage === j.stage);
+export function summarize(jobs: readonly Job[], period: number) {
+  // Oldest first, with the previous period directly before the current one.
+  const days = Array.from({ length: period * 2 }, () => ({
+    sheets: 0,
+    booked: 0,
+    completed: 0,
+    large: 0,
+  }));
+  const counts = stages.map(() => 0);
+  for (const j of jobs) {
+    const day = days[days.length - 1 - j.age];
+    if (!day) continue;
+    day.sheets += j.sheets;
+    day.booked++;
+    if (j.stage === "Complete") day.completed++;
+    if (j.sheets >= 500) day.large++;
+    if (j.age < period) {
+      const stage = stageOrder(j);
+      if (stage >= 0) counts[stage]++;
+    }
+  }
+  return { days, counts };
+}
+
 const names = [
   "Afterimage",
   "Soft focus",
