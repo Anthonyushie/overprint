@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Reduce the embedded paper texture from 16.2 to 8.3 KiB while preserving the 128 × 128 pattern.
+- Keep text at full contrast throughout the entrance motion for messages, popovers, tables and toasts.
+- Lay out the opening kitchen sink examples immediately during group changes. Defer distant examples while keeping headings and controls in document order.
+- Preload both local typefaces and combine the four gallery stylesheets into one request.
+- Open the preview palette, artwork dialogs, inbox and source status messages on demand. Notification announcements remain available from startup.
+- Mount a single workspace navigation for the current screen size and build the mobile menu when it opens.
+- Reduced the number of SVG elements in job thumbnails and print illustrations by grouping quarter circles by ink.
+- Chat transcripts follow the newest message after layout and preserve the position of readers who scroll up.
+- Fit network graphs before first paint so the Lab inspector stays in place on phones.
 - Featured the Proof room production chart in the README header and linked the Paper Studies prints to the gallery preview in all eight languages.
 - Licensed Overprint under MIT, included third-party notices in the private package and clarified React and Vue support in all eight README editions.
 - Heatmaps and waterfalls compute the peak and selected span once per update. Network graphs reuse their layout until orientation or graph inputs change.

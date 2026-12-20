@@ -419,11 +419,13 @@ function App() {
         </footer>
       </Show>
       <InboxDrawer inbox={inbox} reduced={reduced()} onReduce={setReduced} />
-      <CommandPalette
-        open={commands()}
-        commands={actions()}
-        onClose={() => setCommands(false)}
-      />
+      <Show when={commands()}>
+        <CommandPalette
+          open
+          commands={actions()}
+          onClose={() => setCommands(false)}
+        />
+      </Show>
     </>
   );
 }
@@ -555,14 +557,14 @@ function Catalogue() {
 type SourceProps = { name: string; hosts?: boolean; summary?: string };
 function Source(p: SourceProps) {
   const [snippets, setSnippets] = createSignal<Record<string, string>>();
-  const [failed, setFailed] = createSignal(false);
+  const [status, setStatus] = createSignal<string>();
   async function load() {
     if (snippets()) return;
-    setFailed(false);
+    setStatus("Loading source…");
     try {
       setSnippets((await import("./sources.js")).default);
     } catch {
-      setFailed(true);
+      setStatus("Couldn’t load this example. Reload the page to try again.");
     }
   }
   return (
@@ -571,11 +573,9 @@ function Source(p: SourceProps) {
       <Show
         when={snippets()}
         fallback={
-          <span role="status">
-            {failed()
-              ? "Couldn’t load this example. Reload the page to try again."
-              : "Loading source…"}
-          </span>
+          <Show when={status()}>
+            <span role="status">{status()}</span>
+          </Show>
         }
       >
         {(sources) => <Snippet {...p} sources={sources()} />}

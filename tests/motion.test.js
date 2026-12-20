@@ -118,7 +118,16 @@ test("supplementary content settles in, with a motion-free path", async (t) => {
     assert.equal(await name(), "op-settle", selector);
     await p.emulateMedia({ reducedMotion: "reduce" });
     assert.equal(await name(), "none", selector);
+    // Pause during the lead-in to check contrast before the first motion frame.
+    await target.evaluate((el) => {
+      el.style.animationPlayState = "paused";
+    });
     await p.emulateMedia({ reducedMotion: "no-preference" });
+    assert.equal(
+      await target.evaluate((el) => getComputedStyle(el).opacity),
+      "1",
+      selector,
+    );
   };
   await p.getByRole("button", { name: "Mark ready" }).click();
   await check(".op-toast");

@@ -25,7 +25,8 @@ export function NetworkGraph(p: {
 }) {
   let viewport!: HTMLDivElement;
   const marker = createUniqueId();
-  const [width, setWidth] = createSignal(720);
+  // A phone starts in portrait flow before the first container measurement.
+  const [width, setWidth] = createSignal(Math.min(720, window.innerWidth));
   const [zoom, setZoom] = createSignal<number>();
   const [orbit, setOrbit] = createSignal(p.layout === "orbit");
   const [choice, setChoice] = createSignal<string>();
@@ -39,8 +40,19 @@ export function NetworkGraph(p: {
     () => index().get(p.value ?? choice() ?? "") ?? p.nodes[0],
   );
   const focus = createMemo(() => hover() ?? active()?.id);
+  const minFit = 0.72,
+    maxFit = 1.12;
   const scale = () =>
-    zoom() ?? Math.min(1.12, Math.max(0.72, width() / (graph().width || 1)));
+    zoom() ??
+    Math.min(maxFit, Math.max(minFit, width() / (graph().width || 1)));
+  // Reserve the fitted height in CSS so siblings stay put while the observer
+  // measures the viewport and updates the transform.
+  const fittedWidth = () => {
+    const w = graph().width!;
+    return zoom() == null
+      ? "clamp(" + w * minFit + "px, 100%, " + w * maxFit + "px)"
+      : w * scale() + "px";
+  };
   const node = (id: string) => index().get(id)!;
   const pos = (id: string) => graph().points!.get(id)!;
   const connected = (edge: GraphEdge) =>
@@ -162,8 +174,8 @@ export function NetworkGraph(p: {
           <div
             class="op-net-size"
             style={{
-              width: graph().width! * scale() + "px",
-              height: graph().height! * scale() + "px",
+              width: fittedWidth(),
+              "aspect-ratio": graph().width + " / " + graph().height,
             }}
           >
             <div

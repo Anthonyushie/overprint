@@ -12,8 +12,8 @@ async function dataPage(t) {
       contents: `
       import { render } from 'solid-js/web';
       import { createComponent, createSignal } from 'solid-js';
-      import { Heatmap, TraceWaterfall, NetworkGraph } from '@vincentkoc/overprint/solid';
-      window.ui = {render, createComponent, createSignal, Heatmap, TraceWaterfall, NetworkGraph};
+      import { Heatmap, TraceWaterfall, NetworkGraph, ChatTranscript } from '@vincentkoc/overprint/solid';
+      window.ui = {render, createComponent, createSignal, Heatmap, TraceWaterfall, NetworkGraph, ChatTranscript};
     `,
       resolveDir: process.cwd(),
     },
@@ -119,7 +119,7 @@ test("resizing a graph scales it without revisiting edges until orientation chan
   const fit = async (width) =>
     page.waitForFunction(
       (width) =>
-        parseFloat(document.querySelector(".op-net-size").style.width) ===
+        document.querySelector(".op-net-size").getBoundingClientRect().width ===
         width,
       width,
     );
@@ -135,4 +135,54 @@ test("resizing a graph scales it without revisiting edges until orientation chan
     return a.style.left === b.style.left && a.style.top !== b.style.top;
   });
   assert.ok((await page.evaluate(() => window.reads)) > reads);
+});
+test("chat follows new messages without pulling a reader away from older replies", async (t) => {
+  const page = await dataPage(t);
+  await page.addStyleTag({ path: "dist/library/overprint.css" });
+  await page.evaluate(() => {
+    const { render, createComponent, createSignal, ChatTranscript } = window.ui;
+    const message = (role) => ({
+      role,
+      author: "Studio",
+      text: "Review this job.",
+    });
+    const [messages, set] = createSignal(
+      Array.from({ length: 20 }, () => message("agent")),
+    );
+    window.appendMessage = (role) => set((rows) => [...rows, message(role)]);
+    render(
+      () =>
+        createComponent(ChatTranscript, {
+          label: "Log",
+          get messages() {
+            return messages();
+          },
+        }),
+      document.body,
+    );
+  });
+  const log = page.getByRole("log");
+  const atEnd = () =>
+    page.waitForFunction(() => {
+      const el = document.querySelector("[role=log]");
+      return (
+        el.scrollTop > 0 && el.scrollHeight - el.clientHeight - el.scrollTop < 2
+      );
+    });
+  await atEnd();
+  await log.evaluate(
+    (el) =>
+      new Promise((resolve) => {
+        el.addEventListener("scroll", () => resolve(), { once: true });
+        el.scrollTop = 0;
+      }),
+  );
+  await page.evaluate(async () => {
+    window.appendMessage("agent");
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+  });
+  assert.equal(await log.evaluate((el) => el.scrollTop), 0);
+  await page.evaluate(() => window.appendMessage("user"));
+  await atEnd();
 });

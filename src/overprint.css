@@ -602,7 +602,6 @@ body.op[data-finish="paper"]::after {
 }
 @keyframes op-settle {
   from {
-    opacity: 0.68;
     translate: 0 3px;
   }
 }

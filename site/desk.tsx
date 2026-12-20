@@ -1,6 +1,13 @@
 import { dialogTrigger } from "./dialog-trigger";
 import { version } from "../package.json";
-import { createEffect, createSignal, For, Show, type JSX } from "solid-js";
+import {
+  createEffect,
+  createSignal,
+  For,
+  onCleanup,
+  Show,
+  type JSX,
+} from "solid-js";
 import { Button, Drawer, Icon } from "../src/solid";
 import { Stamp } from "./art";
 import type { Studio } from "./studio";
@@ -32,6 +39,14 @@ export function Desk(p: {
 }) {
   const [menu, setMenu] = createSignal(false);
   const [collapsed, setCollapsed] = createSignal(false);
+  const compactNav = matchMedia("(max-width: 960px)");
+  const [narrow, setNarrow] = createSignal(compactNav.matches);
+  function resizeNavigation() {
+    setMenu(false);
+    setNarrow(compactNav.matches);
+  }
+  compactNav.addEventListener("change", resizeNavigation);
+  onCleanup(() => compactNav.removeEventListener("change", resizeNavigation));
   const current = () => pages.find((item) => item.slug === p.page)?.name;
   createEffect(() => {
     if (p.page) setMenu(false);
@@ -82,27 +97,32 @@ export function Desk(p: {
   return (
     <div class="desk" data-fold={collapsed()}>
       <aside class="rail">
-        <a class="logo" href="#admin" aria-label="Overprint overview">
-          <Stamp />
-          <span>Overprint</span>
-        </a>
-        {links()}
-        <div class="registration">
-          <div aria-hidden="true">
-            <For each={["blue", "lilac", "orange", "yellow", "green", "ink"]}>
-              {(color) => (
-                <i style={{ background: "var(--op-" + color + ")" }} />
-              )}
-            </For>
+        {/* CSS reserves the rail column synchronously, including the frame before a breakpoint event. */}
+        <Show when={!narrow()}>
+          <a class="logo" href="#admin" aria-label="Overprint overview">
+            <Stamp />
+            <span>Overprint</span>
+          </a>
+          {links()}
+          <div class="registration">
+            <div aria-hidden="true">
+              <For each={["blue", "lilac", "orange", "yellow", "green", "ink"]}>
+                {(color) => (
+                  <i style={{ background: "var(--op-" + color + ")" }} />
+                )}
+              </For>
+            </div>
+            <span class="op-meta">
+              Overprint / {version.slice(0, version.lastIndexOf("."))}
+            </span>
           </div>
-          <span class="op-meta">
-            Overprint / {version.slice(0, version.lastIndexOf("."))}
-          </span>
-        </div>
+        </Show>
       </aside>
-      <Drawer open={menu()} onClose={() => setMenu(false)} title="Overprint">
-        <Show when={menu()}>{links()}</Show>
-      </Drawer>
+      <Show when={menu()}>
+        <Drawer open onClose={() => setMenu(false)} title="Overprint">
+          {links()}
+        </Drawer>
+      </Show>
       <div class="workspace">
         <header class="tools">
           <div class="crumb">
