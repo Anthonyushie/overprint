@@ -280,8 +280,14 @@
 .desk .manual .example > div:first-child > .op-meta {
   color: var(--op-muted);
 }
-.desk .manual .example > .op-stack {
-  grid-template-columns: 100%;
+@media (min-width: 961px) {
+  .desk .manual .example {
+    grid-template-rows: max-content 1fr;
+    row-gap: var(--op-flow);
+  }
+  .desk .manual .example > div:first-child {
+    grid-row: span 2;
+  }
 }
 .desk .op-dialog h2 {
   font-size: 22px;
@@ -1075,7 +1081,7 @@
 .desk .key-list button {
   white-space: nowrap;
 }
-.desk .manual .example > .op-stack > .op-panel {
+.desk .manual .example > .op-panel {
   min-block-size: calc(4 * var(--op-gutter) + var(--op-control-0));
   align-content: center;
   overflow-wrap: anywhere;

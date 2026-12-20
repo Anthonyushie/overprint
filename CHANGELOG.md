@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Use the example grid directly for the source and demo. Keep the full mobile gallery under 1,200 elements.
 - Build the kitchen sink’s sample dialogs, drawers and command list only when opened.
 - Avoid a WebKit resize loop when an embedded navigation rail switches to the mobile dock.
 - Keep the palette search field stationary in landscape. Find Source above every live example, including tall graphs.

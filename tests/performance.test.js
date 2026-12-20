@@ -178,6 +178,8 @@ test("distant examples remain searchable and keyboard accessible before scrollin
   await page.goto(url + "#components");
   const examples = page.locator(".example");
   await examples.first().waitFor();
+  // Count elements in the live page, including examples outside the viewport.
+  assert.ok((await page.locator("*").count()) <= 1200);
   const last = examples.last();
   const name = await last.getAttribute("data-name");
   assert.equal(
