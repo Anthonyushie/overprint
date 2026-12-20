@@ -17,6 +17,8 @@ test("shared alignment guides across themes, layouts and densities", async (t) =
   t.after(() => b.close());
   const p = await b.newPage({ reducedMotion: "reduce" });
   for (const [layout, theme] of [
+    ["cards", "ink"],
+    ["press", "ink"],
     ["cards", "pop"],
     ["cards", "mono"],
     ["cards", "night"],

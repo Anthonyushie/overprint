@@ -76,6 +76,11 @@ test("offline preview is opt-in, reopens without a network and clears only its o
   await source.getByRole("button", { name: "Vue" }).click();
   assert.match(await source.locator("code").textContent(), /overprint\/vue/);
   assert.equal(requests.length, 1);
+  await page.goto(url + "?theme=ink&group=workspace#components");
+  const club = page.getByRole("region", { name: "Record club", exact: true });
+  await club.getByRole("button", { name: "Credits", exact: true }).click();
+  await club.getByRole("button", { name: "Matrix" }).click();
+  await club.getByRole("table", { name: /Shared credits/ }).waitFor();
   await page.goto(url + "native.html");
   await page.getByLabel("Add a sleeve").check();
   await context.setOffline(false);

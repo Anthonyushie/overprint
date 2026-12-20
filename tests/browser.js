@@ -107,7 +107,7 @@ try {
   await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
   for (const width of [1320, 390]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 995 });
-    for (const [i, theme] of ["Pop", "Mono", "Night"].entries()) {
+    for (const theme of ["Ink", "Pop", "Mono", "Night"]) {
       await button(theme).click();
       // A route switch moves a different control under the previous theme click.
       await page.mouse.move(0, 0);
@@ -134,7 +134,7 @@ try {
         if (overflow > 1) errors.add(label + " overflow " + overflow);
         await audit(label);
         const sample =
-          i === j ||
+          ["Pop", "Mono", "Night"][j] === theme ||
           (theme === "Night" && (slug === "admin" || slug === "proof")) ||
           (theme === "Pop" && slug === "lab")
             ? (width === 390 ? "mobile-" : "") + slug
@@ -610,7 +610,7 @@ try {
   const squares = page.locator(".impressions i");
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const theme of ["Pop", "Mono", "Night"]) {
+    for (const theme of ["Ink", "Pop", "Mono", "Night"]) {
       await choose(theme).click();
       await ready();
       await audit("Press " + theme + " " + width);
@@ -669,7 +669,7 @@ try {
   await audit("native");
   assert.deepEqual([...errors], []);
   console.log(
-    "72 default views, 6 Press views, layout comparison, native page, snapshots, scope, navigation, audio, focus and state passed",
+    "96 default views, 8 Press views, layout comparison, native page, snapshots, scope, navigation, audio, focus and state passed",
   );
 } finally {
   await browser?.close();
