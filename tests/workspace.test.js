@@ -181,3 +181,30 @@ test("AppShell follows its container and returns focus from the mobile drawer", 
   await shell.getByRole("button", { name: "Expand navigation" }).click();
   await shell.getByRole("button", { name: /Repairs/ }).waitFor();
 });
+
+test("RelationshipGraph preserves selection, labels and zero weights across both views", async (t) => {
+  const p = await open(t, undefined, 390);
+  const view = p.getByRole("group", { name: "Print exchange" });
+  const plot = view.getByRole("group", { name: "Select an entity" });
+  await plot.getByRole("button", { name: "Dot" }).press("Space");
+  const status = view.getByRole("status");
+  assert.match(await status.innerText(), /Dot.*2 links/s);
+  assert.equal(await plot.locator("line.op-linked").count(), 2);
+  await view.getByRole("button", { name: "Matrix" }).click();
+  const table = view.getByRole("table");
+  assert.ok(
+    await table.getByRole("button", { name: "Dot", pressed: true }).isVisible(),
+  );
+  assert.equal(
+    await table.getByRole("cell", { name: "0", exact: true }).count(),
+    2,
+  );
+  await table.getByRole("button", { name: "Fold" }).click();
+  await view.getByRole("button", { name: "Network" }).click();
+  await plot.getByRole("button", { name: "Fold", pressed: true }).waitFor();
+  assert.equal(await table.count(), 0);
+  assert.equal(
+    await p.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+    0,
+  );
+});

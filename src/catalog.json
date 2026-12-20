@@ -304,5 +304,11 @@
     "group": "Workspace",
     "usage": "Give related views a toolbar and a collapsible rail. In a narrow space use More for nested destinations and Escape to return to the dock.",
     "example": "<AppShell title=\"Bindery\" value={choice()} onChange={setChoice} toolbar={<Badge>Shift 2</Badge>} items={[{id:\"a\",label:\"Benches\",children:[{id:\"r\",label:\"Repairs\",count:2}]},{id:\"b\",label:\"Offcuts\"},{id:\"c\",label:\"Trays\"}]}><div class=\"op-meta\">Current station</div><strong>{({a:\"Benches\",b:\"Offcuts\",c:\"Trays\",r:\"Repairs\"} as Record<string,string>)[choice()]}</strong></AppShell>"
+  },
+  {
+    "name": "RelationshipGraph",
+    "group": "Workspace",
+    "usage": "Explore a small network of shared projects. Select a name with Enter, read its links or switch to Matrix for exact weights. A dash means no link.",
+    "example": "<RelationshipGraph label=\"Print exchange\" value={choice()} onChange={setChoice} nodes={[{id:\"a\",label:\"Fold\",subtitle:\"Book arts\"},{id:\"b\",label:\"Dot\",subtitle:\"Screen print\"},{id:\"c\",label:\"Loop\"},{id:\"d\",label:\"Kiln\"},{id:\"e\",label:\"Palm\"},{id:\"f\",label:\"Leaf\"}]} edges={[{from:\"a\",to:\"b\",label:\"Posters\",weight:8},{from:\"a\",to:\"d\",label:\"Cases\",weight:5},{from:\"c\",to:\"a\",label:\"Editions\",weight:12},{from:\"e\",to:\"a\",label:\"Covers\",weight:6},{from:\"c\",to:\"b\",label:\"Proofs\",weight:0},{from:\"f\",to:\"e\",label:\"Plates\",weight:3}]}/>"
   }
 ]

@@ -266,3 +266,104 @@
   text-align: center;
   padding: 4px;
 }
+
+.op-relations {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--op-flow);
+  font-size: var(--op-reading-size);
+  overflow-wrap: anywhere;
+}
+.op-relations .op-row strong {
+  margin-inline-end: auto;
+}
+.op-relations :is(.op-orbit, .op-scroll) {
+  overflow: auto;
+  max-height: 28rem;
+  scroll-padding: 10px;
+}
+.op-orbit {
+  border: 1px solid var(--op-rule);
+  background: radial-gradient(var(--op-rule) 1px, transparent 1px) center/14px
+    14px var(--op-paper);
+}
+.op-orbit > div {
+  position: relative;
+  margin: 42px 46px;
+  min-width: calc(var(--op-span) * 0.8);
+  height: var(--op-span);
+}
+.op-orbit line {
+  stroke: var(--op-edge);
+  stroke-dasharray: 4 4;
+  transition: stroke var(--op-motion-1);
+}
+.op-orbit .op-linked {
+  stroke: var(--op-action);
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+.op-orbit button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.op-orbit .op-identity {
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+.op-orbit .op-identity > span:last-child {
+  background: var(--op-paper);
+  max-width: 80px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-inline: 4px;
+}
+.op-orbit .op-initials {
+  background: var(--op-panel);
+  border-color: var(--op-edge);
+  transition: background var(--op-motion-0);
+}
+.op-orbit [data-neighbor="true"] .op-initials {
+  background: var(--op-highlight);
+  border-color: var(--op-action);
+}
+.op-orbit :is(button:hover, button[aria-pressed="true"]) .op-initials {
+  background: var(--op-selected);
+  color: var(--op-on-selected);
+  border-color: var(--op-selected);
+  outline: 1px solid var(--op-action);
+  outline-offset: 2px;
+}
+.op-relations td[data-link="true"] {
+  background: var(--op-highlight);
+  font-weight: 600;
+}
+.op-relations [data-picked="true"] td[data-link="true"] {
+  background: var(--op-selected);
+  color: var(--op-on-selected);
+}
+.op-relations [role="status"] .op-identity {
+  vertical-align: middle;
+  font-weight: 600;
+}
+.op-relations ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.op-relations li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+  gap: var(--op-cell);
+  border-top: 1px solid var(--op-rule);
+  padding-block: 5px;
+}
+.op-relations li strong {
+  font-family: var(--op-mono);
+}

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Explore weighted links with RelationshipGraph. Switch between a network and a table without losing the selected entity.
 - Build responsive workspaces with AppShell, nested navigation, a contextual toolbar and a narrow-screen dock.
 - Compose searchable facets with counts, removable chips and a clear action in FilterBar.
 - Search a controlled list in Combobox with keyboard navigation, keyword matching and an anchored options panel.

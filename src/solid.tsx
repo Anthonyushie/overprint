@@ -1184,3 +1184,5 @@ export * from "./conversation.js";
 export * from "./workspace.js";
 
 export * from "./app-shell.js";
+
+export * from "./relationships.js";
