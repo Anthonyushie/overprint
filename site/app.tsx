@@ -1,7 +1,6 @@
 import { dialogTrigger } from "./dialog-trigger";
 import { version } from "../package.json";
 import {
-  createMemo,
   createSignal,
   createEffect,
   For,
@@ -11,25 +10,30 @@ import {
   onCleanup,
 } from "solid-js";
 import { render } from "solid-js/web";
-import { catalog, examples } from "virtual:examples";
+import { catalog } from "virtual:examples";
 import tokens from "../src/tokens.json";
 import {
   Button,
   Icon,
   Row,
-  Input,
-  Stack,
   Panel,
   Grid,
   Table,
-  Notice,
   Switch,
   CommandPalette,
   type Command,
   type Theme,
   type Density,
 } from "../src/solid";
-import { RecordClub } from "./record-club";
+import Catalogue from "./catalogue";
+import {
+  group,
+  initialGroup,
+  selectGroup,
+  setGroup,
+  setQuery,
+} from "./catalogue-state";
+import { Source } from "./source";
 import { Stamp } from "./art";
 import { Editions } from "./editions";
 import { Listening } from "./listening";
@@ -116,7 +120,6 @@ const setCompact = (on: boolean) =>
   chooseDensity(on ? "compact" : "comfortable");
 const [reduced, setReduced] = preference("motion-reduced", false);
 const [paper, setPaper] = preference("paper", true);
-const [query, setQuery] = createSignal("");
 function App() {
   const inbox = createInbox();
   const studio = createStudio(inbox.notify);
@@ -445,220 +448,6 @@ function App() {
           onClose={() => setCommands(false)}
         />
       </Show>
-    </>
-  );
-}
-
-const entries = catalog.map((c, i) => ({
-  ...c,
-  i,
-  search: (c.group + " " + c.name).toLowerCase(),
-}));
-const groups = [
-  "All",
-  "AI tools",
-  ...new Set(entries.map((c) => c.group).filter((name) => name !== "AI tools")),
-];
-function groupKey(name: string) {
-  return name === "AI tools" ? "ai" : name.toLowerCase().replaceAll(" ", "-");
-}
-function initialGroup() {
-  const key = new URLSearchParams(location.search).get("group");
-  return groups.find((name) => groupKey(name) === key) ?? "All";
-}
-const [group, selectGroup] = createSignal(initialGroup());
-function setGroup(name: string) {
-  selectGroup(name);
-  const url = new URL(location.href);
-  if (name === "All") url.searchParams.delete("group");
-  else url.searchParams.set("group", groupKey(name));
-  history.replaceState(null, "", url);
-}
-function Catalogue() {
-  const visible = createMemo(() => {
-    const term = query().trim().toLowerCase();
-    const selected = group();
-    return entries.filter(
-      (c) =>
-        (selected === "All" || c.group === selected) && c.search.includes(term),
-    );
-  });
-  function showGroup(name: string) {
-    setQuery("");
-    setGroup(name);
-  }
-  return (
-    <section class="manual kitchen">
-      <div class="bar page-title">
-        <div>
-          <div class="op-meta">
-            Design system / {catalog.length} live examples
-          </div>
-          <h1>
-            Components<span class="period">.</span>
-          </h1>
-        </div>
-        <Row>
-          <a class="op-button" href="#admin">
-            Studio overview <Icon name="arrow" />
-          </a>
-          <a class="op-button" data-tone="primary" href="#lab">
-            Run explorer <Icon name="arrow" />
-          </a>
-        </Row>
-      </div>
-      <div class="kit-filter">
-        <Input
-          label="Find a component"
-          value={query()}
-          type="search"
-          placeholder="Search by component or group"
-          onInput={(e) => setQuery(e.currentTarget.value)}
-        />
-        <div class="op-row">
-          <span role="status">
-            {visible().length} of {catalog.length}
-          </span>
-          <Button
-            tone="quiet"
-            disabled={!query() && group() === "All"}
-            onClick={() => showGroup("All")}
-          >
-            Clear filters
-          </Button>
-        </div>
-      </div>
-      <div class="kit-groups" role="group" aria-label="Component groups">
-        <For each={groups}>
-          {(name) => (
-            <button
-              aria-pressed={name === group()}
-              onClick={() => showGroup(name)}
-            >
-              {name}
-            </button>
-          )}
-        </For>
-      </div>
-      <Show when={group() === "Workspace" && !query()}>
-        <RecordClub />
-      </Show>
-      <For
-        each={visible()}
-        fallback={
-          <Notice>
-            No matching component. Clear the filters to see all examples.
-          </Notice>
-        }
-      >
-        {(c) => {
-          const Demo = examples[c.i];
-          return (
-            <article class="example" data-name={c.name}>
-              <div>
-                <span class="op-meta">
-                  {c.group} / {String(c.i + 1).padStart(2, "0")}
-                </span>
-                <h2>{c.name}</h2>
-                <p>{c.usage}</p>
-              </div>
-              <Source name={c.name} hosts={c.group === "AI tools"} />
-              <Panel>
-                <Demo />
-              </Panel>
-            </article>
-          );
-        }}
-      </For>
-    </section>
-  );
-}
-
-type SourceProps = { name: string; hosts?: boolean; summary?: string };
-function Source(p: SourceProps) {
-  const [snippets, setSnippets] = createSignal<Record<string, string>>();
-  const [status, setStatus] = createSignal<string>();
-  async function load() {
-    if (snippets()) return;
-    setStatus("Loading source…");
-    try {
-      setSnippets((await import("./sources.js")).default);
-    } catch {
-      setStatus("Couldn’t load this example. Reload the page to try again.");
-    }
-  }
-  return (
-    <details class="kit-code" onToggle={(e) => e.currentTarget.open && load()}>
-      <summary>{p.summary ?? "Source"}</summary>
-      <Show
-        when={snippets()}
-        fallback={
-          <Show when={status()}>
-            <span role="status">{status()}</span>
-          </Show>
-        }
-      >
-        {(sources) => <Snippet {...p} sources={sources()} />}
-      </Show>
-    </details>
-  );
-}
-function Snippet(p: SourceProps & { sources: Record<string, string> }) {
-  const [host, choose] = createSignal<"Solid" | "React" | "Vue">("Solid");
-  const code = () => p.sources[host() === "Solid" ? p.name : host()];
-  const action = () =>
-    host() === "Solid" && !p.summary ? "Copy JSX" : "Copy TypeScript";
-  let block!: HTMLPreElement;
-  const [status, setStatus] = createSignal("");
-  let timer: number | undefined;
-  onCleanup(() => clearTimeout(timer));
-  async function copy() {
-    clearTimeout(timer);
-    try {
-      await navigator.clipboard.writeText(code());
-      setStatus("Copied");
-    } catch {
-      block.focus();
-      const selection = window.getSelection();
-      selection?.selectAllChildren(block);
-      setStatus("Press ⌘C or Ctrl+C to copy.");
-    }
-    if (block.isConnected) timer = window.setTimeout(() => setStatus(""), 3500);
-  }
-  return (
-    <>
-      <Show when={p.hosts}>
-        <div role="group" aria-label="Example framework" class="op-row">
-          <For each={["Solid", "React", "Vue"] as const}>
-            {(name) => (
-              <Button
-                aria-pressed={host() === name}
-                onClick={() => {
-                  choose(name);
-                  setStatus("");
-                }}
-              >
-                {name}
-              </Button>
-            )}
-          </For>
-        </div>
-        <Show when={host() !== "Solid"}>
-          <p class="op-help">
-            Linked example for {host()} and Solid 1.9. It connects all four data
-            views.
-          </p>
-        </Show>
-      </Show>
-      <div class="bar">
-        <Button onClick={copy} aria-label={action() + " for " + p.name}>
-          <Icon name="copy" size={15} /> {action()}
-        </Button>
-        <span role="status">{status()}</span>
-      </div>
-      <pre ref={block} tabIndex={0}>
-        <code>{code()}</code>
-      </pre>
     </>
   );
 }
