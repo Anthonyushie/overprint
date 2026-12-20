@@ -1149,3 +1149,5 @@ export * from "./telemetry.js";
 export * from "./charts.js";
 
 export * from "./conversation.js";
+
+export * from "./workspace.js";

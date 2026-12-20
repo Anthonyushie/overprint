@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add Identity and DataTable for compound rows, sortable values and optional columns that fit the space available.
 - Offer Editorial spacing between Compact and Comfortable. Select it in Tokens or search for editorial spacing in the command palette.
 - Add Ink, a dark theme with neutral surfaces and blue interaction states, to the library, gallery and design plugin.
 - Compress text responses in the local gallery preview so mobile browsers can render Lab and the component catalog sooner.

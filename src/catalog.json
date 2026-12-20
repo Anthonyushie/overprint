@@ -274,5 +274,17 @@
     "group": "Conversation",
     "usage": "Describe one proposed action and its scope. Approve once or decline. The host owns permission checks and records the decision.",
     "example": "<Stack><ApprovalPrompt label=\"Save this proof?\" detail=\"Add one proof to the local draft.\" decision={count()===0?undefined:count()===1?\"approved\":\"declined\"} onDecide={result=>setCount(result===\"approved\"?1:2)}/><Button disabled={!count()} onClick={()=>setCount(0)}>Reset example</Button></Stack>"
+  },
+  {
+    "name": "Identity",
+    "group": "Workspace",
+    "usage": "Pair a short mark with a title and optional detail. Keep the title meaningful if the image cannot load.",
+    "example": "<Identity avatar=\"FL\" label=\"Fold Lines\" subtitle=\"Risograph · 2 inks\" />"
+  },
+  {
+    "name": "DataTable",
+    "group": "Workspace",
+    "usage": "Sort from the column heading with Enter. On smaller panels, reveal secondary columns and scroll within the table. Null sort values stay last.",
+    "example": "<DataTable caption=\"Edition stock\" rows={[{title:\"Fold Lines\",copies:20,medium:\"Riso\"},{title:\"Field Day\",copies:0,medium:\"Offset\"},{title:\"River Run\",copies:null,medium:\"Screen\"}]} columns={[{label:\"Print\",cell:r=><Identity label={r.title} avatar={r.title.slice(0,2)} />,sortBy:r=>r.title},{label:\"Copies\",numeric:true,sortBy:r=>r.copies,cell:r=>r.copies},{label:\"Medium\",secondary:true,cell:r=>r.medium}]} />"
   }
 ]

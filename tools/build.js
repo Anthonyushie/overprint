@@ -18,7 +18,14 @@ for (const name of ["geist", "geist-mono"]) {
 for (const name of ["tokens.json", "catalog.json", "mcp.js"])
   await copyFile("src/" + name, dir + name);
 await chmod(dir + "mcp.js", 0o755);
-const styles = ["overprint", "graph", "telemetry", "charts", "conversation"];
+const styles = [
+  "overprint",
+  "graph",
+  "telemetry",
+  "charts",
+  "conversation",
+  "workspace",
+];
 const css = [
   compileTokens(),
   ":root{--op-grain:" + paperTile() + "}",

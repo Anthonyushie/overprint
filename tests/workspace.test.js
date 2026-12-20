@@ -56,3 +56,32 @@ test("Editorial persists, responds to touch widths and yields to Compact", async
     false,
   );
 });
+
+test("DataTable keeps identity cells, sorts by numeric values and restores secondary columns", async (t) => {
+  const p = await open(t, undefined, 390);
+  const table = p.getByRole("table", { name: "Edition stock" });
+  await table.waitFor();
+  const copies = table.getByRole("button", { name: "Copies" });
+  const titles = () => table.getByRole("rowheader").allTextContents();
+  assert.equal(await table.getByRole("columnheader").count(), 2);
+  await copies.click();
+  assert.match((await titles())[0], /Field/);
+  assert.match((await titles()).at(-1), /River/);
+  await copies.click();
+  assert.match((await titles())[0], /Fold/);
+  assert.match((await titles()).at(-1), /River/);
+  assert.equal(
+    await table.locator("[aria-sort]").getAttribute("aria-sort"),
+    "descending",
+  );
+  await p.getByRole("button", { name: "Show all columns" }).click();
+  assert.equal(await table.getByRole("columnheader").count(), 3);
+  assert.equal(await table.locator("td").first().innerText(), "20");
+  assert.equal(
+    await p.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+    0,
+  );
+  await p.getByRole("button", { name: "Show key columns" }).click();
+  await p.setViewportSize({ width: 1580, height: 960 });
+  await table.getByRole("columnheader", { name: "Medium" }).waitFor();
+});
