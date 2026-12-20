@@ -84,7 +84,7 @@
   font-weight: 580;
   box-shadow: inset 3px 0 var(--op-action);
 }
-.desk nav small {
+.desk nav[aria-label="Workspace"] small {
   font: 11px var(--op-mono);
   padding: 2px 5px;
   background: var(--op-well);

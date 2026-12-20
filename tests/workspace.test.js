@@ -161,7 +161,9 @@ test("FilterBar combines facets, preserves zeroes and returns focus on removal",
 test("AppShell follows its container and returns focus from the mobile drawer", async (t) => {
   const p = await open(t, undefined, 390);
   const shell = p.getByRole("region", { name: "Bindery" });
-  const menu = shell.getByRole("button", { name: "All Bindery destinations" });
+  const menu = shell.getByRole("button", {
+    name: "More · All Bindery destinations",
+  });
   await menu.click();
   const drawer = shell.getByRole("dialog", { name: "Bindery" });
   await drawer.getByRole("button", { name: /Repairs/ }).click();
@@ -233,6 +235,8 @@ test("Record club filters and opens a matching artist across views", async (t) =
   await graph.getByRole("button", { name: "Lattice", pressed: true }).waitFor();
   await graph.getByRole("button", { name: "Matrix" }).click();
   await graph.getByRole("table").waitFor();
+  const header = graph.getByRole("columnheader", { name: "Lattice" });
+  assert.ok(await header.evaluate((e) => e.offsetWidth > e.offsetHeight));
   await club.getByRole("button", { name: /Records/ }).click();
   await list.waitFor();
   assert.equal(

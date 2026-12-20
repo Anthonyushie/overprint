@@ -19,8 +19,11 @@ export function Identity(p: IdentityProps) {
   return (
     <span class="op-identity">
       <Show when={p.avatar || p.image}>
-        <span class="op-initials" aria-hidden="true">
-          {p.avatar ?? p.label.slice(0, 2)}
+        <span
+          class="op-initials"
+          aria-hidden="true"
+          data-mark={p.avatar ?? p.label.slice(0, 2)}
+        >
           <Show when={p.image} keyed>
             {(src) => (
               <img

@@ -113,7 +113,7 @@ export function AppShell(p: {
             type="button"
             aria-haspopup="dialog"
             aria-expanded={open()}
-            aria-label={"All " + p.title + " destinations"}
+            aria-label={"More · All " + p.title + " destinations"}
             onClick={(e) => {
               e.currentTarget.focus({ preventScroll: true });
               setOpen(true);

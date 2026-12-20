@@ -29,6 +29,9 @@
   overflow: hidden;
   text-transform: uppercase;
 }
+.op-initials::before {
+  content: attr(data-mark);
+}
 .op-initials img {
   position: absolute;
   inset: 0;
@@ -194,6 +197,7 @@
   scroll-padding: 8px;
 }
 .op-tree {
+  display: block;
   overflow: auto;
   min-width: 0;
   background: var(--op-rail);
@@ -290,7 +294,7 @@
 .op-orbit > div {
   position: relative;
   margin: 42px 46px;
-  min-width: calc(var(--op-span) * 0.8);
+  min-width: calc(var(--op-span) * 0.66);
   height: var(--op-span);
 }
 .op-orbit line {
@@ -338,6 +342,10 @@
   border-color: var(--op-selected);
   outline: 1px solid var(--op-action);
   outline-offset: 2px;
+}
+.op-relations thead th:not(.op-key) {
+  min-width: 6rem;
+  text-align: end;
 }
 .op-relations td[data-link="true"] {
   background: var(--op-highlight);

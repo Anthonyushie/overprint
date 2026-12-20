@@ -133,7 +133,7 @@
   color: var(--op-on-selected);
   box-shadow: none;
 }
-.press .desk nav small {
+.press .desk nav[aria-label="Workspace"] small {
   background: none;
   font-size: 11px;
   padding: 0;
