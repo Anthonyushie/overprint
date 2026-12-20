@@ -1,8 +1,10 @@
+import { ChartData, chartNumber } from "./chart-data.js";
 import { bindRange } from "./chart-range.js";
 import {
   children,
   createEffect,
   createMemo,
+  createSelector,
   createSignal,
   createUniqueId,
   For,
@@ -396,9 +398,10 @@ export function Table(p: {
   numericColumns?: readonly number[];
   empty?: string;
 }) {
+  const numeric = createMemo(() => new Set(p.numericColumns));
   const cellClass = (index: number) => ({
     "op-key": p.rowHeaders && index === 0,
-    "op-number": p.numericColumns?.includes(index),
+    "op-number": numeric().has(index),
   });
   return (
     <div class="op-scroll" role="region" tabIndex={0} aria-label={p.caption}>
@@ -545,6 +548,7 @@ export function Chart(
   const [cursor, setCursor] = createSignal<number>();
   const last = () => p.points.length - 1;
   const selected = () => Math.min(cursor() ?? last(), last());
+  const isSelected = createSelector(selected);
   const compare = createMemo(() =>
     p.points.some((v) => v.previous !== undefined),
   );
@@ -567,12 +571,11 @@ export function Chart(
   const cx = (i: number) => (100 * x(i)) / 600 + "%";
   const cy = (value: number) => (100 * y(value)) / 178 + "%";
   const mark = (i: number, key: "value" | "previous") =>
-    i === selected() ||
+    isSelected(i) ||
     (p.points[i - 1]?.[key] == null && p.points[i + 1]?.[key] == null);
   const current = createMemo(() => p.points.map((a) => a.value));
-  const read = (v: Sample) =>
-    v == null ? "n/a" : v.toLocaleString("en-US", { maximumFractionDigits: 3 });
-  const summary = () => {
+  const read = (v: Sample) => (v == null ? "n/a" : chartNumber.format(v));
+  const summary = createMemo(() => {
     const item = p.points[selected()];
     if (!item) return "";
     return (
@@ -583,7 +586,7 @@ export function Chart(
       p.unit +
       (compare() ? " · Previous " + read(item.previous) : "")
     );
-  };
+  });
   const ticks = createMemo(() => {
     const count = Math.min(p.points.length, p.points.length < 7 ? 3 : 4);
     return Array.from({ length: count }, (_, i) =>
@@ -656,7 +659,7 @@ export function Chart(
                           width={gap() * 0.68}
                           height={Math.max(1, Math.abs(y(a.value!) - y(0)))}
                           fill="currentColor"
-                          opacity={selected() === i() ? 1 : 0.78}
+                          opacity={isSelected(i()) ? 1 : 0.78}
                         />
                       </Show>
                     )}
@@ -750,8 +753,7 @@ export function Chart(
           </div>
         </div>
       </Show>
-      <details>
-        <summary>Data table · {p.unit}</summary>
+      <ChartData unit={p.unit}>
         <Table
           caption={p.label}
           rowHeaders
@@ -765,7 +767,7 @@ export function Chart(
             ...(compare() ? [read(a.previous)] : []),
           ])}
         />
-      </details>
+      </ChartData>
     </figure>
   );
 }

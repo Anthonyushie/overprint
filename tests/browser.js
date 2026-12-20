@@ -304,6 +304,7 @@ try {
   assert.equal(await page.locator(".op-column").count(), 4);
   await button("Line").click();
   const basicChart = page.locator('[data-name="Chart"]');
+  assert.equal(await basicChart.locator(".op-chart table").count(), 0);
   await basicChart.locator(".op-chart summary").click();
   await basicChart.getByRole("cell", { name: "n/a", exact: true }).waitFor();
   const stacked = page.locator('[data-name="StackedChart"]');

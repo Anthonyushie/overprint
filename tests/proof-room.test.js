@@ -78,8 +78,11 @@ test("sample selection links count, share, rank and interval views", async (t) =
     }),
   );
   assert.deepEqual(colours, [true, true, true, true]);
+  const table = p.locator(".op-composition table");
+  assert.equal(await table.count(), 0);
   await p.locator(".op-composition summary").tap();
-  assert.equal(await p.locator(".op-composition tbody tr").count(), 14);
+  await table.waitFor();
+  assert.equal(await table.locator("tbody tr").count(), 14);
   assert.equal(
     await p.evaluate(() => document.documentElement.scrollWidth),
     320,

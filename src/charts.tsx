@@ -1,5 +1,6 @@
+import { ChartData, chartNumber } from "./chart-data.js";
 import { bindRange } from "./chart-range.js";
-import { createMemo, createSignal, For, Show } from "solid-js";
+import { createMemo, createSelector, createSignal, For, Show } from "solid-js";
 import { stacks, type StackSample } from "./composition.js";
 import { Table, Sparkline } from "./solid.js";
 export type { StackSample };
@@ -8,11 +9,8 @@ const percent = /* @__PURE__ */ new Intl.NumberFormat("en-US", {
   style: "percent",
   maximumFractionDigits: 1,
 });
-const number = /* @__PURE__ */ new Intl.NumberFormat("en-US", {
-  maximumFractionDigits: 3,
-});
 const read = (value: number | null) =>
-  value === null ? "Missing" : number.format(value);
+  value === null ? "Missing" : chartNumber.format(value);
 const inks = ["blue", "orange", "green", "lilac", "yellow"];
 const colour = (i: number) => "var(--op-" + inks[i % inks.length] + ")";
 
@@ -33,6 +31,7 @@ export function StackedChart(p: {
   const [solo, highlight] = createSignal<string>();
   const index = () =>
     Math.max(0, Math.min(last(), Math.round(p.value ?? cursor() ?? last())));
+  const isSelected = createSelector(index);
   function pick(i: number) {
     if (i === index()) return;
     move(i);
@@ -122,7 +121,7 @@ export function StackedChart(p: {
                   const w = () => step() * 0.82 + "%";
                   return (
                     <g>
-                      <Show when={i() === index()}>
+                      <Show when={isSelected(i())}>
                         <rect
                           x={i() * step() + "%"}
                           width={step() + "%"}
@@ -214,8 +213,7 @@ export function StackedChart(p: {
             </div>
           </div>
         </div>
-        <details>
-          <summary>Data table · {p.unit}</summary>
+        <ChartData unit={p.unit}>
           <Table
             caption={p.label}
             rowHeaders
@@ -230,7 +228,7 @@ export function StackedChart(p: {
               read(r.total),
             ])}
           />
-        </details>
+        </ChartData>
       </Show>
     </figure>
   );

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Line, bar and stacked charts build their data tables on first expansion. Moving the cursor updates only the affected markers.
 - Skip rendering hidden command options and reuse the list while typing.
 - Load copyable examples when Source opens and keep them available in the offline preview.
 - Compact the distributed styles and Solid library while preserving tree shaking.
