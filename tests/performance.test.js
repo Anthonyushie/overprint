@@ -177,9 +177,24 @@ test("workspace navigation mounts only where needed and survives a breakpoint ch
 
 test("distant examples remain searchable and keyboard accessible before scrolling", async (t) => {
   const { page, url } = await mobile(t);
-  await page.goto(url + "#components");
+  // The route must be discovered before the application can execute.
+  const preload = page.waitForRequest(url + "catalogue.js");
+  await page.route(url + "app.js", async (route) => {
+    await preload;
+    await route.continue();
+  });
+  await Promise.all([page.goto(url + "#components"), preload]);
   const examples = page.locator(".example");
   await examples.first().waitFor();
+  assert.equal(
+    await page.evaluate(
+      () =>
+        performance
+          .getEntriesByType("resource")
+          .filter((r) => r.name.endsWith("/catalogue.js")).length,
+    ),
+    1,
+  );
   // Count elements in the live page, including examples outside the viewport.
   assert.ok((await page.locator("*").count()) <= 1200);
   const last = examples.last();

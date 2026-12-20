@@ -25,6 +25,15 @@
       crossorigin
     />
     <link rel="modulepreload" href="./shared.js" />
+    <script>
+      // Discover the lazy route alongside the entry module on a direct visit.
+      if (location.hash === "#components") {
+        const link = document.createElement("link");
+        link.rel = "modulepreload";
+        link.href = "./catalogue.js";
+        document.head.append(link);
+      }
+    </script>
     <link rel="stylesheet" href="./library/overprint.css" />
     <link rel="stylesheet" href="./site.css" />
     <script type="module" src="./app.js"></script>

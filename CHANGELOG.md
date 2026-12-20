@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fetch the gallery module immediately on direct Components links, without downloading it on other pages.
 - Keep the workspace components out of the initial Lab download and lower the cold page budget to 134 KiB.
 - Load the interactive examples and usage notes only on Components. Keep component names searchable everywhere and include all three modules in offline copies.
 - Use the example grid directly for the source and demo. Keep the full mobile gallery under 1,200 elements.
