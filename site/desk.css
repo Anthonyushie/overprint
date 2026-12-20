@@ -1268,3 +1268,43 @@
 .desk .manual > .op-row .band {
   flex-wrap: wrap;
 }
+
+.record-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--op-flow);
+}
+.record-summary strong {
+  display: block;
+  font-weight: 550;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.record-summary > .op-spark {
+  color: var(--op-action);
+  width: clamp(90px, 16vw, 200px);
+}
+.record-summary .op-filters {
+  flex: 1 0 min(100%, 16rem);
+  max-width: 26rem;
+  margin-inline-start: auto;
+}
+.record-summary legend {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+.record-summary legend:focus {
+  position: static;
+  clip-path: none;
+  height: auto;
+  width: auto;
+}
+.record-summary .op-facets {
+  margin-top: 0;
+  margin-bottom: 6px;
+}

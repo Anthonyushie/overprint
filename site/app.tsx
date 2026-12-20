@@ -29,6 +29,7 @@ import {
   type Theme,
   type Density,
 } from "../src/solid";
+import { RecordClub } from "./record-club";
 import { Stamp } from "./art";
 import { Editions } from "./editions";
 import { Listening } from "./listening";
@@ -539,6 +540,9 @@ function Catalogue() {
           )}
         </For>
       </div>
+      <Show when={group() === "Workspace" && !query()}>
+        <RecordClub />
+      </Show>
       <For
         each={visible()}
         fallback={

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Open Workspace in Components to try Record club. Filter a fictional catalogue, find an artist by record title and explore their shared credits.
 - Explore weighted links with RelationshipGraph. Switch between a network and a table without losing the selected entity.
 - Build responsive workspaces with AppShell, nested navigation, a contextual toolbar and a narrow-screen dock.
 - Compose searchable facets with counts, removable chips and a clear action in FilterBar.

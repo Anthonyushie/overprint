@@ -74,7 +74,10 @@ test("DataTable keeps identity cells, sorts by numeric values and restores secon
     await table.locator("[aria-sort]").getAttribute("aria-sort"),
     "descending",
   );
-  await p.getByRole("button", { name: "Show all columns" }).click();
+  await p
+    .locator('[data-name="DataTable"]')
+    .getByRole("button", { name: "Show all columns" })
+    .click();
   assert.equal(await table.getByRole("columnheader").count(), 3);
   assert.equal(await table.locator("td").first().innerText(), "20");
   assert.equal(
@@ -203,6 +206,35 @@ test("RelationshipGraph preserves selection, labels and zero weights across both
   await view.getByRole("button", { name: "Network" }).click();
   await plot.getByRole("button", { name: "Fold", pressed: true }).waitFor();
   assert.equal(await table.count(), 0);
+  assert.equal(
+    await p.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+    0,
+  );
+});
+
+test("Record club filters and opens a matching artist across views", async (t) => {
+  const p = await open(t, "?group=workspace&theme=ink#components", 390);
+  const club = p.getByRole("region", { name: "Record club", exact: true });
+  const list = club.getByRole("table", { name: /Record sales/ });
+  assert.equal(await list.getByRole("rowheader").count(), 5);
+  await club.getByRole("combobox", { name: "Format" }).click();
+  await club.getByRole("option", { name: "EP", exact: true }).click();
+  assert.equal(await list.getByRole("rowheader").count(), 2);
+  await club.getByRole("button", { name: /All Record club/ }).click();
+  await club.getByRole("button", { name: /No sales today/ }).click();
+  await club.getByText(/No rows/).waitFor();
+  await club.getByRole("button", { name: "Clear all filters" }).click();
+  assert.equal(await list.getByRole("rowheader").count(), 1);
+  await club.getByRole("button", { name: "Find artist" }).click();
+  const query = club.getByRole("combobox", { name: "Search commands" });
+  await query.fill("slipstream");
+  await query.press("Enter");
+  const graph = club.getByRole("group", { name: "Shared credits" });
+  await graph.getByRole("button", { name: "Lattice", pressed: true }).waitFor();
+  await graph.getByRole("button", { name: "Matrix" }).click();
+  await graph.getByRole("table").waitFor();
+  await club.getByRole("button", { name: /Records/ }).click();
+  await list.waitFor();
   assert.equal(
     await p.evaluate(() => document.documentElement.scrollWidth - innerWidth),
     0,
