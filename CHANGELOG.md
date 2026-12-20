@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The token CLI skips loading Babel and the Solid compiler until a TSX file needs compilation.
 - Scaled heatmaps and trace waterfalls to longer runs by computing the peak and selected span once per update.
 - Kept the small-screen overview controls aligned when selecting recent jobs or filtering to an empty queue.
 - Added short transitions for table highlights, sorting, new results, batch controls, popovers, toasts, chart tables and replies. Reduced motion skips these effects.

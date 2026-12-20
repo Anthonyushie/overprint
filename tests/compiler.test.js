@@ -1,11 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createRequire } from "node:module";
 import {
   compileTokens,
   compileSolid,
   contrast,
 } from "../src/compiler/index.js";
 import tokens from "../src/tokens.json" with { type: "json" };
+test("token compilation leaves the TSX compiler unloaded", () => {
+  const require = createRequire(import.meta.url);
+  compileTokens();
+  for (const name of [
+    "@babel/core",
+    "@babel/preset-typescript",
+    "babel-preset-solid",
+  ])
+    assert.equal(require.cache[require.resolve(name)], undefined, name);
+});
+
 test("shipped themes compile deterministically", () => {
   assert.equal(compileTokens(), compileTokens(structuredClone(tokens)));
   assert.equal(contrast("#000000", "#ffffff"), 21);
