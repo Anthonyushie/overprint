@@ -34,6 +34,58 @@ async function mobile(t) {
   return { page, url };
 }
 
+test("preview negotiates gzip for text and keeps fonts and identity responses intact", async (t) => {
+  const { server, url } = await preview();
+  t.after(() => server.close());
+  const get = (file, accept) =>
+    fetch(url + file, { headers: { "Accept-Encoding": accept } });
+  const script = await get("app.js", "gzip, deflate, br");
+  assert.equal(script.headers.get("content-encoding"), "gzip");
+  assert.equal(script.headers.get("vary"), "Accept-Encoding");
+  assert.equal(script.headers.get("cache-control"), "no-store");
+  const source = await script.text();
+  for (const accept of [
+    "gzip;q=0, *;q=1",
+    "identity",
+    "identity;q=1, gzip;q=0.4",
+  ]) {
+    const plain = await get("app.js", accept);
+    assert.equal(plain.headers.get("content-encoding"), null);
+    assert.equal(plain.headers.get("vary"), "Accept-Encoding");
+    assert.ok((await plain.text()) === source);
+  }
+  const font = await get("library/geist.woff2", "gzip");
+  assert.equal(font.headers.get("content-encoding"), null);
+  assert.equal(font.headers.get("content-type"), "font/woff2");
+  assert.equal((await get("app.js", "*;q=0")).status, 406);
+});
+
+test("cold mobile Lab loads its heading, styles and fonts within 150 KiB", async (t) => {
+  const { page, url } = await mobile(t);
+  await page.goto(url + "#lab");
+  await page.getByRole("heading", { name: "Run explorer." }).waitFor();
+  const resources = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return ["navigation", "resource"]
+      .flatMap((type) => performance.getEntriesByType(type))
+      .filter((r) => r.name.startsWith(location.origin))
+      .map((r) => [new URL(r.name).pathname, r.encodedBodySize]);
+  });
+  for (const path of [
+    "/app.js",
+    "/site.css",
+    "/library/overprint.css",
+    "/library/geist.woff2",
+    "/library/geist-mono.woff2",
+  ])
+    assert.ok(
+      resources.some(([name, bytes]) => name === path && bytes > 0),
+      path,
+    );
+  const bytes = resources.reduce((sum, [, n]) => sum + n, 0);
+  assert.ok(bytes <= 150 * 1024, JSON.stringify({ bytes, resources }));
+});
+
 test("closed preview controls leave the first page free of inactive dialogs and status messages", async (t) => {
   const { page, url } = await mobile(t);
   await page.goto(url + "#showcase");
