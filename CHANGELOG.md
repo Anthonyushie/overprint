@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Open the preview palette, artwork dialogs, inbox and source status messages on demand. Notification announcements remain available from startup.
 - Mount a single workspace navigation for the current screen size and build the mobile menu when it opens.
 - Reduced the number of SVG elements in job thumbnails and print illustrations by grouping quarter circles by ink.
 - Chat transcripts follow the newest message after layout and preserve the position of readers who scroll up.

@@ -71,33 +71,35 @@ export function Workshop() {
           </div>
         )}
       </For>
-      <Dialog title="My day" open={open()} onClose={() => setOpen(false)}>
-        <Stack>
-          <Show
-            when={saved().length}
-            fallback={
-              <Notice>Your day is empty. Add a workshop to begin.</Notice>
-            }
-          >
-            <For each={events.filter((e) => saved().includes(e[0]))}>
-              {(e) => (
-                <Row>
-                  <span class="op-meta">{e[0]}</span>
-                  {e[1]}
-                </Row>
-              )}
-            </For>
-            <Chart
-              label="Sessions selected"
-              unit="per session"
-              points={events.map((e) => ({
-                label: e[0],
-                value: +saved().includes(e[0]),
-              }))}
-            />
-          </Show>
-        </Stack>
-      </Dialog>
+      <Show when={open()}>
+        <Dialog title="My day" open onClose={() => setOpen(false)}>
+          <Stack>
+            <Show
+              when={saved().length}
+              fallback={
+                <Notice>Your day is empty. Add a workshop to begin.</Notice>
+              }
+            >
+              <For each={events.filter((e) => saved().includes(e[0]))}>
+                {(e) => (
+                  <Row>
+                    <span class="op-meta">{e[0]}</span>
+                    {e[1]}
+                  </Row>
+                )}
+              </For>
+              <Chart
+                label="Sessions selected"
+                unit="per session"
+                points={events.map((e) => ({
+                  label: e[0],
+                  value: +saved().includes(e[0]),
+                }))}
+              />
+            </Show>
+          </Stack>
+        </Dialog>
+      </Show>
     </>
   );
 }

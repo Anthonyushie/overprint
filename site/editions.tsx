@@ -102,30 +102,30 @@ export function Editions() {
           </For>
         </div>
       </section>
-      <Drawer title={works[id()]} open={open()} onClose={() => setOpen(false)}>
-        <Stack>
-          <Show keyed when={{ i: id() }}>
-            {(t) => <Print index={t.i} />}
-          </Show>
-          <div class="op-meta">
-            Edition 0{id() + 1} of 06 · {id() % 2 ? "297 × 420" : "420 × 594"}{" "}
-            mm
-          </div>
-          <p>
-            Uncoated cotton stock · 240 gsm
-            <br />
-            Hand-numbered edition of 40.
-          </p>
-          <Button
-            tone="primary"
-            aria-pressed={saved().includes(id())}
-            onClick={toggle}
-          >
-            <Icon name="heart" />
-            {saved().includes(id()) ? "Remove from saved" : "Save print"}
-          </Button>
-        </Stack>
-      </Drawer>
+      <Show when={open()}>
+        <Drawer title={works[id()]} open onClose={() => setOpen(false)}>
+          <Stack>
+            <Print index={id()} />
+            <div class="op-meta">
+              Edition 0{id() + 1} of 06 · {id() % 2 ? "297 × 420" : "420 × 594"}{" "}
+              mm
+            </div>
+            <p>
+              Uncoated cotton stock · 240 gsm
+              <br />
+              Hand-numbered edition of 40.
+            </p>
+            <Button
+              tone="primary"
+              aria-pressed={saved().includes(id())}
+              onClick={toggle}
+            >
+              <Icon name="heart" />
+              {saved().includes(id()) ? "Remove from saved" : "Save print"}
+            </Button>
+          </Stack>
+        </Drawer>
+      </Show>
     </>
   );
 }

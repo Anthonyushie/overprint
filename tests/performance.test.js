@@ -17,6 +17,22 @@ async function mobile(t) {
   return { page, url };
 }
 
+test("closed preview controls leave the first page free of inactive dialogs and status messages", async (t) => {
+  const { page, url } = await mobile(t);
+  await page.goto(url + "#showcase");
+  await page.locator(".print-card").first().waitFor();
+  assert.equal(await page.locator("dialog").count(), 0);
+  await page.goto(url + "#components");
+  await page.locator(".example").first().waitFor();
+  assert.equal(await page.locator('.kit-code [role="status"]').count(), 0);
+  await page.keyboard.press("Control+k");
+  const search = page.getByRole("combobox", { name: "Search commands" });
+  await search.fill("NetworkGraph");
+  await search.press("Escape");
+  await page.keyboard.press("Control+k");
+  assert.equal(await search.inputValue(), "");
+});
+
 test("a full print queue keeps the artwork within 25 elements per thumbnail", async (t) => {
   const { page, url } = await mobile(t);
   await page.goto(url + "#jobs");

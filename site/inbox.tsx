@@ -120,51 +120,55 @@ export function InboxDrawer(p: {
   onReduce: (v: boolean) => void;
 }) {
   const box = p.inbox;
+  // Keep pending offline downloads and permission prompts alive after closing.
+  const opened = createMemo<boolean>((seen) => seen || box.open(), false);
   return (
     <>
       <ConnectionNotice />
       <LiveRegion message={box.message()} />
-      <Drawer
-        title="Notifications"
-        open={box.open()}
-        onClose={() => box.setOpen(false)}
-      >
-        <Stack>
-          <div>
-            <Switch
-              label="Desktop alerts"
-              checked={box.desktop.enabled()}
-              onChange={box.desktop.toggle}
-              disabled={!box.desktop.available || box.desktop.pending()}
-            />
-            <p role="status" class="op-help">
-              {box.desktop.pending()
-                ? "Waiting for permission…"
-                : box.desktop.status()}
-            </p>
-          </div>
-          <OfflineSetting />
-          <div>
-            <Switch
-              label="Reduce motion"
-              checked={p.reduced}
-              onChange={p.onReduce}
+      <Show when={opened()}>
+        <Drawer
+          title="Notifications"
+          open={box.open()}
+          onClose={() => box.setOpen(false)}
+        >
+          <Stack>
+            <div>
+              <Switch
+                label="Desktop alerts"
+                checked={box.desktop.enabled()}
+                onChange={box.desktop.toggle}
+                disabled={!box.desktop.available || box.desktop.pending()}
+              />
+              <p role="status" class="op-help">
+                {box.desktop.pending()
+                  ? "Waiting for permission…"
+                  : box.desktop.status()}
+              </p>
+            </div>
+            <OfflineSetting />
+            <div>
+              <Switch
+                label="Reduce motion"
+                checked={p.reduced}
+                onChange={p.onReduce}
+              />
+              <p class="op-help">
+                The system’s reduced motion setting always takes priority.
+              </p>
+            </div>
+            <NotificationList
+              items={box.items()}
+              onRead={box.markRead}
+              onClear={box.clear}
             />
             <p class="op-help">
-              The system’s reduced motion setting always takes priority.
+              The last 20 notices stay here until you reload. Clearing them
+              keeps the activity log.
             </p>
-          </div>
-          <NotificationList
-            items={box.items()}
-            onRead={box.markRead}
-            onClear={box.clear}
-          />
-          <p class="op-help">
-            The last 20 notices stay here until you reload. Clearing them keeps
-            the activity log.
-          </p>
-        </Stack>
-      </Drawer>
+          </Stack>
+        </Drawer>
+      </Show>
     </>
   );
 }
