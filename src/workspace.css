@@ -124,3 +124,30 @@
   color: var(--op-muted);
   cursor: default;
 }
+
+.op-filters {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-inline-size: 0;
+}
+.op-filters legend {
+  padding: 0;
+  font-weight: 600;
+}
+.op-facets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--op-flow);
+  margin-block: var(--op-flow);
+}
+.op-filters .op-row {
+  gap: 6px;
+}
+.op-filters .op-button {
+  font-size: var(--op-reading-size);
+  overflow-wrap: anywhere;
+}
+.op-filters .op-meta {
+  margin-left: auto;
+}

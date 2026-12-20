@@ -1,6 +1,7 @@
 import { format } from "prettier";
 import rows from "../src/catalog.json" with { type: "json" };
 const state = {
+  filters: "{} as Record<string,string>",
   count: "0",
   choice: '"a"',
   enabled: "false",

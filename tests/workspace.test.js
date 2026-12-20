@@ -130,3 +130,27 @@ test("Combobox filters keywords, preserves the selection on Escape and skips emp
   assert.equal(await field.inputValue(), "Marigold");
   assert.equal(await field.getAttribute("aria-expanded"), "false");
 });
+
+test("FilterBar combines facets, preserves zeroes and returns focus on removal", async (t) => {
+  const p = await open(t, undefined, 390);
+  const filters = p.getByRole("group", { name: "Narrow editions" });
+  const stock = filters.getByRole("combobox", { name: "Stock" });
+  await stock.click();
+  const option = filters.getByRole("option", { name: /Linen/ });
+  assert.match(await option.innerText(), /0/);
+  await option.click();
+  await filters.getByRole("combobox", { name: "Finish" }).click();
+  await filters.getByRole("option", { name: /Gloss/ }).click();
+  assert.equal(
+    await filters.getByRole("button", { name: /Remove / }).count(),
+    2,
+  );
+  await filters.getByRole("button", { name: /Remove Stock/ }).click();
+  assert.equal(await stock.inputValue(), "");
+  assert.equal(
+    await p.evaluate(() => document.activeElement.localName),
+    "legend",
+  );
+  await filters.getByRole("button", { name: "Clear all filters" }).click();
+  assert.equal(await filters.getByRole("button").count(), 0);
+});

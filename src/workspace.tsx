@@ -371,3 +371,94 @@ export function Combobox(p: {
     </div>
   );
 }
+
+export type FilterFacet = {
+  key: string;
+  label: string;
+  options: readonly Choice[];
+};
+export type FilterValues = Readonly<Record<string, string>>;
+export function FilterBar(p: {
+  label: string;
+  facets: readonly FilterFacet[];
+  value: FilterValues;
+  onChange: (next: FilterValues) => void;
+  resultCount?: number;
+}) {
+  let legend!: HTMLLegendElement;
+  const applied = createMemo(() =>
+    p.facets.flatMap((f) => {
+      const value = p.value[f.key];
+      return value === undefined
+        ? []
+        : [
+            {
+              key: f.key,
+              label:
+                f.label +
+                " · " +
+                (f.options.find((o) => o.value === value)?.label ?? value),
+            },
+          ];
+    }),
+  );
+  function remove(key?: string) {
+    const next = { ...p.value };
+    if (key !== undefined) delete next[key];
+    p.onChange(key === undefined ? {} : next);
+    // Removed chips no longer have a focus target.
+    legend.focus({ preventScroll: true });
+  }
+  return (
+    <fieldset class="op-filters">
+      <legend ref={legend} tabIndex={-1}>
+        {p.label}
+      </legend>
+      <div class="op-facets">
+        <For each={p.facets}>
+          {(facet) => (
+            <Combobox
+              label={facet.label}
+              options={facet.options}
+              value={p.value[facet.key]}
+              placeholder="Any"
+              onChange={(v) => p.onChange({ ...p.value, [facet.key]: v })}
+            />
+          )}
+        </For>
+      </div>
+      <div class="op-row">
+        <For each={applied()}>
+          {(item) => (
+            <button
+              type="button"
+              class="op-button"
+              aria-label={"Remove " + item.label}
+              onClick={() => remove(item.key)}
+            >
+              {item.label}
+              <span aria-hidden="true">×</span>
+            </button>
+          )}
+        </For>
+        <Show when={applied().length}>
+          <button
+            type="button"
+            class="op-button"
+            data-tone="quiet"
+            onClick={() => remove()}
+          >
+            Clear all filters
+          </button>
+        </Show>
+        <span role="status" class="op-meta">
+          {p.resultCount === undefined
+            ? applied().length + " active"
+            : p.resultCount === 1
+              ? "1 result"
+              : p.resultCount + " results"}
+        </span>
+      </div>
+    </fieldset>
+  );
+}
