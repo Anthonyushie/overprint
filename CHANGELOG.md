@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add Ink, a dark theme with neutral surfaces and blue interaction states, to the library, gallery and design plugin.
 - Compress text responses in the local gallery preview so mobile browsers can render Lab and the component catalog sooner.
 - Reduce the embedded paper texture from 16.2 to 8.3 KiB while preserving the 128 × 128 pattern.
 - Keep text at full contrast throughout the entrance motion for messages, popovers, tables and toasts.

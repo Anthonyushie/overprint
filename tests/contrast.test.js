@@ -128,3 +128,23 @@ test("rendered control text, keyboard focus and selection survive state changes"
     }
   }
 });
+
+test("Ink keeps neutral steps from paper through elevated wells", () => {
+  const { scheme, colors } = tokens.themes["overprint-ink"];
+  assert.equal(scheme, "dark");
+  let previous = 0;
+  for (const key of [
+    "paper",
+    "rail",
+    "panel",
+    "well",
+    "rule",
+    "edge",
+    "muted",
+    "ink",
+  ]) {
+    const [r, g, b] = channels(colors[key]);
+    assert.ok(r === g && g === b && r > previous, key);
+    previous = r;
+  }
+});

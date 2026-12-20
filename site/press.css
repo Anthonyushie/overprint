@@ -62,7 +62,7 @@
   --op-rule: #d8d6cd;
   --op-cyan: var(--op-blue);
 }
-[data-theme="overprint-night"] .press {
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"]) .press {
   --tint: var(--op-rail);
   --edge-print: var(--op-shadow);
 }

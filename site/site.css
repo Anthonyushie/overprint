@@ -285,7 +285,7 @@ nav,
     40% 10%
   );
 }
-[data-theme="overprint-night"] .art-burst {
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"]) .art-burst {
   color: var(--op-paper);
 }
 .art-burst span {
@@ -649,33 +649,38 @@ nav,
   font-size: 16px;
 }
 
-[data-theme="overprint-night"] .mast {
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"]) .mast {
   background: var(--op-rail);
 }
-[data-theme="overprint-night"] .logo svg {
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"]) .logo svg {
   color: var(--op-action);
 }
-[data-theme="overprint-night"] .head nav a[aria-current],
-[data-theme="overprint-night"] .example-bar a[aria-current] {
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"])
+  .head
+  nav
+  a[aria-current],
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"])
+  .example-bar
+  a[aria-current] {
   color: var(--op-violet);
 }
-[data-theme="overprint-night"] .op code {
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"]) .op code {
   background: var(--op-rail);
 }
-[data-theme="overprint-night"] .hero-art {
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"]) .hero-art {
   background-color: var(--op-well);
   background-image: radial-gradient(var(--op-rule) 1px, transparent 1px);
 }
-[data-theme="overprint-night"] .poster {
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"]) .poster {
   border-color: var(--op-violet);
   box-shadow:
     10px 12px 0 var(--op-rail),
     0 0 72px color-mix(in srgb, var(--op-violet) 14%, transparent);
 }
-[data-theme="overprint-night"] .sleeve {
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"]) .sleeve {
   background: linear-gradient(125deg, var(--op-panel), var(--op-highlight));
 }
-[data-theme="overprint-night"] .studio {
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"]) .studio {
   background: linear-gradient(
     120deg,
     var(--op-panel),
@@ -683,13 +688,16 @@ nav,
     var(--op-highlight)
   );
 }
-[data-theme="overprint-night"] .studio .print {
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"])
+  .studio
+  .print {
   background: var(--op-rail);
 }
-[data-theme="overprint-night"] .wave i {
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"]) .wave i {
   background: var(--op-cyan);
 }
-[data-theme="overprint-night"] .track[aria-pressed="true"],
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"])
+  .track[aria-pressed="true"],
 .themes button[aria-pressed="true"] {
   background: var(--op-selected);
   color: var(--op-on-selected);
@@ -751,5 +759,24 @@ nav,
     inset: auto auto calc(12px + env(safe-area-inset-bottom)) auto;
     width: fit-content;
     margin: 0 12px calc(12px + env(safe-area-inset-bottom)) auto;
+  }
+}
+
+.themes button[data-id="overprint-ink"] i {
+  background: #292929;
+}
+@media (max-width: 420px) {
+  .head .themes button,
+  .desk .tools .themes button {
+    padding-inline: 4px;
+    min-width: 32px;
+  }
+}
+@media (max-width: 370px) {
+  .op .head .logo {
+    font-size: 16px;
+  }
+  .head .logo svg {
+    width: 18px;
   }
 }

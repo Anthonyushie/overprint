@@ -517,7 +517,12 @@
   --op-grain-opacity: 0.026;
   --op-grain-blend: multiply;
 }
-:where([data-theme="overprint-night"], .overprint-night) {
+:where(
+  [data-theme="overprint-night"],
+  .overprint-night,
+  [data-theme="overprint-ink"],
+  .overprint-ink
+) {
   --op-shadow: rgb(6 3 9 / 0.56);
   --op-grain-opacity: 0.012;
   --op-grain-blend: screen;

@@ -58,7 +58,8 @@ test("offline design harness builds all palette bindings, styles and instances o
   assert.match(await run(), /Created/);
   assert.match(await run(), /already exists/);
   assert.equal(styles.length, tokens.scale.type.length);
-  assert.equal(nodes.length, 9);
+  assert.equal(nodes.length, 3 * Object.keys(tokens.themes).length);
+  assert.ok(nodes.some((n) => n.name === "Overprint/overprint-ink/Panel"));
   for (const node of nodes) {
     assert.equal(node.text.x, 16);
     if (node.name.endsWith("/Panel")) assert.equal(node.text.y, 16);

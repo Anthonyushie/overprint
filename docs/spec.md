@@ -22,6 +22,7 @@ Type carries hierarchy. Set large editorial titles against precise labels. Use G
 | overprint-pop | Default paper and ink with five flat spot colours | #fafafa #1f1f1f #d9a2fb #ffe500 #2457f5 #ff6b0a #05cf6b |
 | overprint-mono | Strict achromatic treatment including illustrations, charts, focus and controls | Every rendered colour has equal RGB channels |
 | overprint-night | Ink plum, soft neutral type and orchid interaction states | #100d16 #1b1722 #f4f0f5 #d3a4ff #dfbbfb #8c609f #85cdc7 #c59ce7 |
+| overprint-ink | Neutral charcoal surfaces, powder blue selection and bright data inks | #171717 #222222 #f6f6f6 #a9caff #b2cdff |
 
 Support scoped themes, compact and comfortable density, fluid layouts, keyboard operation, visible focus, reduced motion and forced colours. Human labels, units, full dates, missing readings and zeroes must stay distinct. Use short verb-led actions. State what failed and give a next action.
 

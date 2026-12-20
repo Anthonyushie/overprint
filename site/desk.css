@@ -341,7 +341,9 @@
   background: var(--op-panel);
   color: var(--op-ink);
 }
-[data-theme="overprint-night"] .band button[aria-pressed="true"] {
+:is([data-theme="overprint-night"], [data-theme="overprint-ink"])
+  .band
+  button[aria-pressed="true"] {
   background: var(--op-selected);
   color: var(--op-on-selected);
 }

@@ -16,7 +16,8 @@ import {
 type Children = { children: JSX.Element };
 type Status = "neutral" | "success" | "error" | "pending";
 type Option = { label: string; value: string };
-export type Theme = "overprint-pop" | "overprint-mono" | "overprint-night";
+export type Theme =
+  "overprint-pop" | "overprint-mono" | "overprint-night" | "overprint-ink";
 export function Surface(
   p: Children & {
     theme?: Theme;
