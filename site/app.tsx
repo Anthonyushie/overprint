@@ -178,14 +178,12 @@ function App() {
       );
     }
   }
+  const libraryStart = pages.findIndex((item) => item.slug === "components");
   const actions = (): Command[] => [
     ...pages.slice(0, -1).map(({ slug, name }, i) => ({
       label: name,
       keywords: slug,
-      group:
-        i < pages.findIndex((item) => item.slug === "components")
-          ? "Workspace"
-          : "Library",
+      group: i < libraryStart ? "Workspace" : "Library",
       run: () => go(slug),
     })),
     ...demos.map((label, i) => ({
@@ -430,7 +428,11 @@ function App() {
   );
 }
 
-const entries = catalog.map((c, i) => ({ ...c, i }));
+const entries = catalog.map((c, i) => ({
+  ...c,
+  i,
+  search: (c.group + " " + c.name).toLowerCase(),
+}));
 const groups = [
   "All",
   "AI tools",
@@ -452,15 +454,14 @@ function setGroup(name: string) {
   history.replaceState(null, "", url);
 }
 function Catalogue() {
-  const visible = createMemo(() =>
-    entries.filter(
+  const visible = createMemo(() => {
+    const term = query().trim().toLowerCase();
+    const selected = group();
+    return entries.filter(
       (c) =>
-        (group() === "All" || c.group === group()) &&
-        (c.group + " " + c.name)
-          .toLowerCase()
-          .includes(query().trim().toLowerCase()),
-    ),
-  );
+        (selected === "All" || c.group === selected) && c.search.includes(term),
+    );
+  });
   function showGroup(name: string) {
     setQuery("");
     setGroup(name);

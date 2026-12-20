@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Skip rendering hidden command options and reuse the list while typing.
 - Load copyable examples when Source opens and keep them available in the offline preview.
 - Compact the distributed styles and Solid library while preserving tree shaking.
 - Small imports now drop unrelated Solid templates and unused React and Vue data views from the consumer bundle.

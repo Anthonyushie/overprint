@@ -1018,9 +1018,12 @@ export function CommandPalette(p: {
   let input!: HTMLInputElement, list!: HTMLDivElement;
   const [query, setQuery] = createSignal("");
   const [index, setIndex] = createSignal(0);
+  const commands = createMemo(() => (p.open ? p.commands : []));
   const matches = createMemo(() => {
-    const terms = query().toLowerCase().trim().split(/\s+/);
-    return p.commands.filter((item) => {
+    const search = query().trim().toLowerCase();
+    if (!search) return commands();
+    const terms = search.split(/\s+/);
+    return commands().filter((item) => {
       const text = [item.label, item.group, item.keywords]
         .join(" ")
         .toLowerCase();
@@ -1100,7 +1103,7 @@ export function CommandPalette(p: {
             )}
           </For>
         </div>
-        <Show when={!matches().length}>
+        <Show when={p.open && !matches().length}>
           <p role="status">No matches. Try a shorter search.</p>
         </Show>
         <LiveRegion

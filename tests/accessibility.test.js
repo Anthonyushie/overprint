@@ -57,9 +57,14 @@ test("Chromium exposes navigation, shortcuts and live updates in its accessibili
   assert.equal(status?.role.value, "status");
   assert.equal(property(status, "live"), "polite");
   assert.equal(property(status, "atomic"), true);
+  const options = page.locator('dialog [role="option"]');
+  assert.equal(await options.count(), 0);
   await page.keyboard.press("Control+k");
   const search = page.getByRole("combobox", { name: "Search commands" });
+  await search.waitFor();
+  assert.ok((await options.count()) > 1);
   await search.fill("NetworkGraph");
+  assert.equal(await options.count(), 1);
   const box = (await tree()).find(
     (n) => n.role.value === "combobox" && n.name.value === "Search commands",
   );
@@ -70,6 +75,7 @@ test("Chromium exposes navigation, shortcuts and live updates in its accessibili
     .getByText("1 matching command", { exact: true })
     .waitFor({ state: "attached" });
   await page.keyboard.press("Escape");
+  assert.equal(await options.count(), 0);
   assert.ok(
     await button("Save revision").evaluate(
       (el) => el === document.activeElement,
