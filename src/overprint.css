@@ -984,3 +984,12 @@ body.op[data-finish="paper"]::after {
     border: 2px dashed CanvasText;
   }
 }
+
+.op-commands .op-group-label {
+  padding: var(--op-space-3) var(--op-space-2) var(--op-space-1);
+  color: var(--op-muted);
+  border-top: 1px solid var(--op-rule);
+}
+.op-commands [role="option"] {
+  scroll-margin-block-start: var(--op-control-1);
+}

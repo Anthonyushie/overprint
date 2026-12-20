@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Group commands and search their subtitles. Optional avatars and images use the same Identity component as table cells.
 - Add Identity and DataTable for compound rows, sortable values and optional columns that fit the space available.
 - Offer Editorial spacing between Compact and Comfortable. Select it in Tokens or search for editorial spacing in the command palette.
 - Add Ink, a dark theme with neutral surfaces and blue interaction states, to the library, gallery and design plugin.

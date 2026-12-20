@@ -1,4 +1,5 @@
 import { ChartData, chartNumber } from "./chart-data.js";
+import { Identity, type IdentityProps } from "./workspace.js";
 import { bindRange } from "./chart-range.js";
 import {
   children,
@@ -1007,28 +1008,37 @@ export function Disclosure(p: Children & { label: string }) {
   );
 }
 
-export type Command = {
-  label: string;
+export type Command = IdentityProps & {
   group: string;
   keywords?: string;
   run: () => void;
 };
 export function CommandPalette(p: {
   open: boolean;
-  commands: Command[];
+  commands: readonly Command[];
+  grouped?: boolean;
   onClose: () => void;
 }) {
   const id = createUniqueId();
   let input!: HTMLInputElement, list!: HTMLDivElement;
   const [query, setQuery] = createSignal("");
   const [index, setIndex] = createSignal(0);
-  const commands = createMemo(() => (p.open ? p.commands : []));
+  const commands = createMemo(() => {
+    if (!p.open) return [];
+    if (!p.grouped) return p.commands;
+    const groups = new Map<string, Command[]>();
+    for (const item of p.commands) {
+      if (!groups.has(item.group)) groups.set(item.group, []);
+      groups.get(item.group)!.push(item);
+    }
+    return Array.from(groups.values()).flat();
+  });
   const matches = createMemo(() => {
     const search = query().trim().toLowerCase();
     if (!search) return commands();
     const terms = search.split(/\s+/);
     return commands().filter((item) => {
-      const text = [item.label, item.group, item.keywords]
+      const text = [item.label, item.subtitle, item.group, item.keywords]
         .join(" ")
         .toLowerCase();
       return terms.every((term) => text.includes(term));
@@ -1064,7 +1074,9 @@ export function CommandPalette(p: {
     e.preventDefault();
     const n = matches().length;
     setIndex((active() + (e.key === "ArrowDown" ? 1 : -1) + n) % n);
-    list.children[active()]?.scrollIntoView({ block: "nearest" });
+    document
+      .getElementById(id + "-" + active())
+      ?.scrollIntoView({ block: "nearest" });
   }
   return (
     <Dialog title="Command palette" open={p.open} onClose={p.onClose}>
@@ -1093,17 +1105,36 @@ export function CommandPalette(p: {
         <div ref={list} id={id} role="listbox" aria-label="Commands">
           <For each={matches()}>
             {(item, i) => (
-              <div
-                id={id + "-" + i()}
-                role="option"
-                aria-selected={active() === i()}
-                onPointerMove={() => setIndex(i())}
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => run(item)}
-              >
-                <span>{item.label}</span>
-                <small>{item.group}</small>
-              </div>
+              <>
+                <Show
+                  when={
+                    p.grouped &&
+                    (i() === 0 || matches()[i() - 1]?.group !== item.group)
+                  }
+                >
+                  <div class="op-meta op-group-label" aria-hidden="true">
+                    {item.group}
+                  </div>
+                </Show>
+                <div
+                  id={id + "-" + i()}
+                  role="option"
+                  aria-selected={active() === i()}
+                  onPointerMove={() => setIndex(i())}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => run(item)}
+                >
+                  <Identity
+                    label={item.label}
+                    avatar={item.avatar}
+                    image={item.image}
+                    subtitle={item.subtitle}
+                  />
+                  <small classList={{ "op-sr-only": p.grouped }}>
+                    {item.group}
+                  </small>
+                </div>
+              </>
             )}
           </For>
         </div>

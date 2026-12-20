@@ -242,6 +242,7 @@ function App() {
     })),
     ...catalog.map((c) => ({
       label: c.name,
+      subtitle: c.group,
       group: "Component",
       keywords: c.group,
       run: () => {
@@ -438,6 +439,7 @@ function App() {
       <Show when={commands()}>
         <CommandPalette
           open
+          grouped
           commands={actions()}
           onClose={() => setCommands(false)}
         />

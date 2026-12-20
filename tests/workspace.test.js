@@ -85,3 +85,20 @@ test("DataTable keeps identity cells, sorts by numeric values and restores secon
   await p.setViewportSize({ width: 1580, height: 960 });
   await table.getByRole("columnheader", { name: "Medium" }).waitFor();
 });
+
+test("grouped commands match secondary text and keep active options in view", async (t) => {
+  const p = await open(t, "?group=overlays#components", 390);
+  await p.getByRole("button", { name: /Try palette/ }).click();
+  const q = p.getByRole("combobox", { name: "Search commands" });
+  await q.press("ArrowDown");
+  const selected = p.getByRole("option", { selected: true });
+  assert.equal(
+    await selected.getAttribute("id"),
+    await q.getAttribute("aria-activedescendant"),
+  );
+  assert.match(await selected.innerText(), /Reset count/);
+  await q.fill("cotton");
+  assert.equal(await p.getByRole("option").count(), 1);
+  await q.press("Enter");
+  await p.getByRole("button", { name: "Try palette · 1" }).waitFor();
+});

@@ -105,7 +105,7 @@
     "name": "CommandPalette",
     "group": "Overlays",
     "usage": "Search actions or destinations. Use ↑ and ↓ to select, Enter to run, Escape to cancel. Clear an empty search to restore all results.",
-    "example": "<><Button onClick={()=>setOpen(true)}>Try palette · {count()}</Button><CommandPalette open={open()} onClose={()=>setOpen(false)} commands={[{label:\"Add a print\",group:\"Prints\",run:()=>setCount(count()+1)},{label:\"Reset count\",group:\"Prints\",run:()=>setCount(0)}]}/></>"
+    "example": "<><Button onClick={()=>setOpen(true)}>Try palette · {count()}</Button><CommandPalette open={open()} onClose={()=>setOpen(false)} grouped commands={[{label:\"Add a print\",group:\"Prints\",avatar:\"AP\",subtitle:\"One copy on cotton stock\",run:()=>setCount(count()+1)},{label:\"Reset count\",group:\"Actions\",avatar:\"00\",subtitle:\"Start a fresh run\",run:()=>setCount(0)}]}/></>"
   },
   {
     "name": "Drawer",
