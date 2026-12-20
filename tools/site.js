@@ -52,14 +52,19 @@ await build({
 const pages = ["index.html", "native.html"];
 const styles = ["site.css", "desk.css", "press.css", "lab.css"];
 await build({
-  entryPoints: styles.map((name) => "site/" + name),
-  outdir: "dist",
+  stdin: {
+    contents: styles.map((name) => `@import "./${name}";`).join("\n"),
+    loader: "css",
+    resolveDir: resolve("site"),
+  },
+  bundle: true,
+  outfile: "dist/site.css",
   minify: true,
 });
 for (const path of pages) await copyFile("site/" + path, "dist/" + path);
 const assets = [
   ...pages,
-  ...styles,
+  "site.css",
   "app.js",
   "sources.js",
   "library/overprint.css",
