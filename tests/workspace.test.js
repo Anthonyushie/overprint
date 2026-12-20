@@ -154,3 +154,30 @@ test("FilterBar combines facets, preserves zeroes and returns focus on removal",
   await filters.getByRole("button", { name: "Clear all filters" }).click();
   assert.equal(await filters.getByRole("button").count(), 0);
 });
+
+test("AppShell follows its container and returns focus from the mobile drawer", async (t) => {
+  const p = await open(t, undefined, 390);
+  const shell = p.getByRole("region", { name: "Bindery" });
+  const menu = shell.getByRole("button", { name: "All Bindery destinations" });
+  await menu.click();
+  const drawer = shell.getByRole("dialog", { name: "Bindery" });
+  await drawer.getByRole("button", { name: /Repairs/ }).click();
+  assert.equal(await drawer.count(), 0);
+  assert.ok(
+    await shell
+      .locator(".op-shell-body")
+      .evaluate((e) => document.activeElement === e),
+  );
+  await menu.click();
+  await p.keyboard.press("Escape");
+  assert.ok(await menu.evaluate((e) => document.activeElement === e));
+  await menu.click();
+  await p.setViewportSize({ width: 1800, height: 920 });
+  const fold = shell.getByRole("button", { name: "Collapse navigation" });
+  await fold.waitFor();
+  assert.equal(await drawer.count(), 0);
+  await fold.click();
+  assert.equal(await shell.getByRole("navigation").count(), 0);
+  await shell.getByRole("button", { name: "Expand navigation" }).click();
+  await shell.getByRole("button", { name: /Repairs/ }).waitFor();
+});

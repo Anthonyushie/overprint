@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Build responsive workspaces with AppShell, nested navigation, a contextual toolbar and a narrow-screen dock.
 - Compose searchable facets with counts, removable chips and a clear action in FilterBar.
 - Search a controlled list in Combobox with keyboard navigation, keyword matching and an anchored options panel.
 - Group commands and search their subtitles. Optional avatars and images use the same Identity component as table cells.

@@ -298,5 +298,11 @@
     "group": "Workspace",
     "usage": "Combine one choice per facet. Select by keyboard, remove a chip or clear all when nothing matches.",
     "example": "<FilterBar label=\"Narrow editions\" value={filters()} onChange={setFilters} facets={[{key:\"stock\",label:\"Stock\",options:[{value:\"vellum\",label:\"Vellum\",count:12},{value:\"linen\",label:\"Linen\",count:0}]},{key:\"finish\",label:\"Finish\",options:[{value:\"gloss\",label:\"Gloss\"},{value:\"matte\",label:\"Matte\"}]}]} />"
+  },
+  {
+    "name": "AppShell",
+    "group": "Workspace",
+    "usage": "Give related views a toolbar and a collapsible rail. In a narrow space use More for nested destinations and Escape to return to the dock.",
+    "example": "<AppShell title=\"Bindery\" value={choice()} onChange={setChoice} toolbar={<Badge>Shift 2</Badge>} items={[{id:\"a\",label:\"Benches\",children:[{id:\"r\",label:\"Repairs\",count:2}]},{id:\"b\",label:\"Offcuts\"},{id:\"c\",label:\"Trays\"}]}><div class=\"op-meta\">Current station</div><strong>{({a:\"Benches\",b:\"Offcuts\",c:\"Trays\",r:\"Repairs\"} as Record<string,string>)[choice()]}</strong></AppShell>"
   }
 ]

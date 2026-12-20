@@ -1182,3 +1182,5 @@ export * from "./charts.js";
 export * from "./conversation.js";
 
 export * from "./workspace.js";
+
+export * from "./app-shell.js";
