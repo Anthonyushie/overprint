@@ -1254,3 +1254,17 @@
     padding: 2px;
   }
 }
+
+[data-density="editorial"] .desk {
+  --utility: var(--op-control-0);
+  --top: 52px;
+}
+@media (max-width: 780px) {
+  [data-density="editorial"] .desk {
+    --utility: var(--op-control-2);
+    --top: 100px;
+  }
+}
+.desk .manual > .op-row .band {
+  flex-wrap: wrap;
+}

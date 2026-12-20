@@ -19,6 +19,9 @@
   --op-field-pad: var(--op-space-2);
   --op-inset: 8px 15px;
   --op-cell: var(--op-space-3);
+  --op-table-pad: var(--op-cell);
+  --op-table-label: var(--op-type-0);
+  --op-reading-size: var(--op-type-1);
   --op-hit: var(--op-control-3);
 }
 .op {
@@ -35,11 +38,33 @@
 .op[data-density="compact"] {
   --op-hit: var(--op-control-0);
   --op-cell: var(--op-space-1);
+  --op-table-pad: var(--op-cell);
+  --op-table-label: var(--op-type-0);
+  --op-reading-size: var(--op-type-1);
   --op-gutter: var(--op-space-2);
   --op-flow: var(--op-space-2);
   --op-grid-gap: var(--op-space-2);
   --op-field-pad: 4px;
   --op-inset: 4px 10px;
+}
+.op [data-density="editorial"],
+.op[data-density="editorial"] {
+  --op-hit: var(--op-control-0);
+  --op-cell: var(--op-space-2);
+  --op-gutter: var(--op-space-4);
+  --op-flow: var(--op-space-3);
+  --op-grid-gap: var(--op-space-4);
+  --op-field-pad: var(--op-space-1);
+  --op-inset: 4px 10px;
+  --op-table-pad: 8px 12px;
+  --op-table-label: 11px;
+  --op-reading-size: 13px;
+}
+@media (pointer: coarse), (max-width: 600px) {
+  .op [data-density="editorial"],
+  .op[data-density="editorial"] {
+    --op-hit: var(--op-control-1);
+  }
 }
 .op *,
 .op *:before,
@@ -251,10 +276,10 @@
   border-spacing: 0;
   width: 100%;
   text-align: left;
-  font-size: var(--op-type-1);
+  font-size: var(--op-reading-size);
 }
 .op-table :is(th, td) {
-  padding: var(--op-cell);
+  padding: var(--op-table-pad);
   border-bottom: 1px solid var(--op-rule);
   text-align: start;
 }
@@ -270,7 +295,7 @@
   background: var(--op-well);
   border-bottom-color: var(--op-edge);
   color: var(--op-muted);
-  font-size: var(--op-type-0);
+  font-size: var(--op-table-label);
   font-weight: 580;
 }
 .op-table .op-key {

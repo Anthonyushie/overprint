@@ -18,12 +18,13 @@ type Status = "neutral" | "success" | "error" | "pending";
 type Option = { label: string; value: string };
 export type Theme =
   "overprint-pop" | "overprint-mono" | "overprint-night" | "overprint-ink";
+export type Density = "compact" | "comfortable" | "editorial";
 export function Surface(
   p: Children & {
     theme?: Theme;
     finish?: "paper" | "flat";
     motion?: "system" | "reduce";
-    density?: "compact" | "comfortable";
+    density?: Density;
   },
 ) {
   return (

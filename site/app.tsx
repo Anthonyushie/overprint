@@ -27,6 +27,7 @@ import {
   CommandPalette,
   type Command,
   type Theme,
+  type Density,
 } from "../src/solid";
 import { Stamp } from "./art";
 import { Editions } from "./editions";
@@ -102,7 +103,16 @@ function preference(key: string, fallback: boolean) {
     },
   ] as const;
 }
-const [compact, setCompact] = preference("compact", false);
+const [compact, storeCompact] = preference("compact", false);
+const [editorial, storeEditorial] = preference("editorial", false);
+const density = (): Density =>
+  compact() ? "compact" : editorial() ? "editorial" : "comfortable";
+function chooseDensity(value: Density) {
+  storeCompact(value === "compact");
+  storeEditorial(value === "editorial");
+}
+const setCompact = (on: boolean) =>
+  chooseDensity(on ? "compact" : "comfortable");
 const [reduced, setReduced] = preference("motion-reduced", false);
 const [paper, setPaper] = preference("paper", true);
 const [query, setQuery] = createSignal("");
@@ -201,6 +211,12 @@ function App() {
       run: () => setCompact(!compact()),
     },
     {
+      label: "Toggle editorial spacing",
+      group: "View",
+      keywords: "density",
+      run: () => chooseDensity(editorial() ? "comfortable" : "editorial"),
+    },
+    {
       label: "Toggle paper finish",
       group: "View",
       keywords: "grain texture",
@@ -266,7 +282,7 @@ function App() {
   createEffect(() => {
     document.body.classList.toggle("press", press() && !showcase());
     document.body.dataset.finish = paper() ? "paper" : "flat";
-    document.body.dataset.density = compact() ? "compact" : "comfortable";
+    document.body.dataset.density = density();
   });
   return (
     <>
@@ -649,7 +665,21 @@ function Tokens() {
       <h1>
         Foundations<span class="period">.</span>
       </h1>
-      <h2>{theme()}</h2>
+      <Row>
+        <h2>{theme()}</h2>
+        <div class="band" role="group" aria-label="Density">
+          <For each={["comfortable", "editorial", "compact"] as const}>
+            {(value) => (
+              <button
+                aria-pressed={density() === value}
+                onClick={() => chooseDensity(value)}
+              >
+                {value[0].toUpperCase() + value.slice(1)}
+              </button>
+            )}
+          </For>
+        </div>
+      </Row>
       <div class="swatches">
         <For each={Object.entries(tokens.themes[theme()].colors)}>
           {([key, value]) => (
