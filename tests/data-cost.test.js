@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { build } from "esbuild";
 import { chromium } from "playwright";
 
-test("heatmap scaling and waterfall selection read data linearly", async (t) => {
+async function dataPage(t) {
   const browser = await chromium.launch({ channel: "chromium" });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -12,8 +12,8 @@ test("heatmap scaling and waterfall selection read data linearly", async (t) => 
       contents: `
       import { render } from 'solid-js/web';
       import { createComponent, createSignal } from 'solid-js';
-      import { Heatmap, TraceWaterfall } from '@vincentkoc/overprint/solid';
-      window.ui = {render, createComponent, createSignal, Heatmap, TraceWaterfall};
+      import { Heatmap, TraceWaterfall, NetworkGraph } from '@vincentkoc/overprint/solid';
+      window.ui = {render, createComponent, createSignal, Heatmap, TraceWaterfall, NetworkGraph};
     `,
       resolveDir: process.cwd(),
     },
@@ -22,6 +22,11 @@ test("heatmap scaling and waterfall selection read data linearly", async (t) => 
     platform: "browser",
   });
   await page.addScriptTag({ content: outputFiles[0].text });
+  return page;
+}
+
+test("heatmap scaling and waterfall selection read data linearly", async (t) => {
+  const page = await dataPage(t);
   const n = 160;
   // Count property reads instead of depending on wall time or machine load.
   const result = await page.evaluate((n) => {
@@ -87,4 +92,47 @@ test("heatmap scaling and waterfall selection read data linearly", async (t) => 
     result.setup.ids <= 5 * n && result.changed <= 5 * n,
     JSON.stringify(result),
   );
+});
+
+test("resizing a graph scales it without revisiting edges until orientation changes", async (t) => {
+  const page = await dataPage(t);
+  await page.evaluate(() => {
+    const { render, createComponent, NetworkGraph } = window.ui;
+    const nodes = ["A", "B", "C", "D"].map((id) => ({ id, label: id }));
+    window.reads = 0;
+    const edges = nodes.slice(1).map(({ id }, i) => ({
+      get from() {
+        window.reads++;
+        return nodes[i].id;
+      },
+      to: id,
+    }));
+    render(
+      () => createComponent(NetworkGraph, { nodes, edges, label: "Flow" }),
+      document.body,
+    );
+  });
+  const resize = async (width) =>
+    page.locator(".op-net-viewport").evaluate((view, width) => {
+      view.style.width = width + "px";
+    }, width);
+  const fit = async (width) =>
+    page.waitForFunction(
+      (width) =>
+        parseFloat(document.querySelector(".op-net-size").style.width) ===
+        width,
+      width,
+    );
+  await resize(640);
+  await fit(640);
+  const reads = await page.evaluate(() => window.reads);
+  await resize(590);
+  await fit(590);
+  assert.equal(await page.evaluate(() => window.reads), reads);
+  await resize(420);
+  await page.waitForFunction(() => {
+    const [a, b] = document.querySelectorAll(".op-node");
+    return a.style.left === b.style.left && a.style.top !== b.style.top;
+  });
+  assert.ok((await page.evaluate(() => window.reads)) > reads);
 });

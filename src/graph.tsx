@@ -32,11 +32,13 @@ export function NetworkGraph(p: {
   const [hover, setHover] = createSignal<string>();
   const ids = createMemo(() => p.nodes.map((n) => n.id));
   const index = createMemo(() => new Map(p.nodes.map((n) => [n.id, n])));
-  const vertical = () => width() < 540;
+  const vertical = createMemo(() => width() < 540);
   const graph = createMemo(() => arrange(ids(), p.edges, orbit(), vertical()));
   const circular = () => orbit() || !!graph().cyclic;
-  const active = () => index().get(p.value ?? choice() ?? "") ?? p.nodes[0];
-  const focus = () => hover() ?? active()?.id;
+  const active = createMemo(
+    () => index().get(p.value ?? choice() ?? "") ?? p.nodes[0],
+  );
+  const focus = createMemo(() => hover() ?? active()?.id);
   const scale = () =>
     zoom() ?? Math.min(1.12, Math.max(0.72, width() / (graph().width || 1)));
   const node = (id: string) => index().get(id)!;

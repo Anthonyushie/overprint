@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Network graphs keep their layout while resizing within the same orientation.
 - Aggregate the current and previous reporting periods in one pass and prepare chart labels only for the selected metric.
 - Line, bar and stacked charts build their data tables on first expansion. Moving the cursor updates only the affected markers.
 - Skip rendering hidden command options and reuse the list while typing.
