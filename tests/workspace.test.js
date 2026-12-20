@@ -197,9 +197,16 @@ test("RelationshipGraph preserves selection, labels and zero weights across both
   assert.equal(await plot.locator("line.op-linked").count(), 2);
   await view.getByRole("button", { name: "Matrix" }).click();
   const table = view.getByRole("table");
-  assert.ok(
-    await table.getByRole("button", { name: "Dot", pressed: true }).isVisible(),
+  await table
+    .getByRole("button", { name: "Dot", pressed: true })
+    .waitFor({ state: "visible" });
+  assert.equal(
+    await view
+      .getByRole("button", { name: "Matrix" })
+      .getAttribute("aria-pressed"),
+    "true",
   );
+  assert.equal(await plot.count(), 0);
   assert.equal(
     await table.getByRole("cell", { name: "0", exact: true }).count(),
     2,
