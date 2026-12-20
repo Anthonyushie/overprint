@@ -1,4 +1,4 @@
-import { createEffect, createSignal, For, Show } from "solid-js";
+import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 import { Button, Icon } from "./solid.js";
 
 export type ChatMessage = {
@@ -17,11 +17,16 @@ export function ChatTranscript(p: {
   let following = true;
   createEffect(() => {
     const latest = p.messages.at(-1);
-    // Preserve the reading position when someone has scrolled up through earlier replies.
-    if (following || latest?.role === "user")
-      queueMicrotask(() => {
-        if (log.isConnected) log.scrollTop = log.scrollHeight;
-      });
+    if (!following && latest?.role !== "user") return;
+    // Read the scroll range after layout. A microtask here forces the entire
+    // page to lay out while other components are still mounting.
+    const observer = new ResizeObserver(() => {
+      observer.disconnect();
+      if (following || latest?.role === "user")
+        log.scrollTop = log.scrollHeight;
+    });
+    observer.observe(log);
+    onCleanup(() => observer.disconnect());
   });
   return (
     <div class="op-conversation">
