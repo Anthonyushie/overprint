@@ -54,3 +54,22 @@ test("the mobile Lab inspector starts below the fitted graph without a layout ju
   });
   assert.ok(Math.abs(first - settled) <= 2, JSON.stringify({ first, settled }));
 });
+
+test("workspace navigation mounts only where needed and survives a breakpoint change", async (t) => {
+  const { page, url } = await mobile(t);
+  await page.goto(url + "#admin");
+  const workspace = page.locator('nav[aria-label="Workspace"]');
+  const menu = page.getByRole("button", { name: "Open navigation" });
+  await menu.waitFor();
+  assert.equal(await workspace.count(), 0);
+  await menu.tap();
+  await page.getByRole("dialog", { name: "Overprint" }).waitFor();
+  assert.equal(await workspace.count(), 1);
+  await page.setViewportSize({ width: 1080, height: 820 });
+  await page.locator(".rail nav").waitFor();
+  assert.equal(await workspace.count(), 1);
+  assert.equal(await page.locator("dialog[open]").count(), 0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await menu.waitFor();
+  assert.equal(await workspace.count(), 0);
+});
