@@ -20,6 +20,28 @@ export function Stamp() {
     </svg>
   );
 }
+// Each tile is a quarter circle. Collect the sectors by ink so a repeated
+// print draws four paths instead of mounting 25 groups and 50 paths.
+function sectors(radius: number, period: number) {
+  const paths = ["", ""];
+  const corners = [
+    [0, 0, radius, 0],
+    [80, 0, 0, radius],
+    [80, 80, -radius, 0],
+    [0, 80, 0, -radius],
+  ];
+  for (let i = 0; i < 25; i++) {
+    const row = Math.floor(i / 5);
+    const [x, y, dx, dy] = corners[(i * 7 + row) % 4];
+    const start = `M${(i % 5) * 80 + x} ${row * 80 + y}`;
+    paths[i % period ? 1 : 0] +=
+      `${start}l${dx} ${dy}a${radius} ${radius} 0 0 1 ${-dy - dx} ${dx - dy}Z`;
+  }
+  return paths;
+}
+const outer = sectors(80, 3);
+const inner = sectors(40, 2);
+
 export function Print(p: { index: number }) {
   const ink = (i: number) => inks[(i + p.index) % 5];
   return (
@@ -58,17 +80,16 @@ export function Print(p: { index: number }) {
         <>
           <For each={series(16)}>
             {(i) => (
-              <g transform={"rotate(" + i * 22.5 + " 200 200)"}>
-                <ellipse
-                  cx="200"
-                  cy="104"
-                  rx="35"
-                  ry="98"
-                  fill={ink(3)}
-                  stroke={inks[5]}
-                  stroke-width="3"
-                />
-              </g>
+              <ellipse
+                transform={"rotate(" + i * 22.5 + " 200 200)"}
+                cx="200"
+                cy="104"
+                rx="35"
+                ry="98"
+                fill={ink(3)}
+                stroke={inks[5]}
+                stroke-width="3"
+              />
             )}
           </For>
           <circle cx="200" cy="200" r="79" fill={ink(0)} />
@@ -77,30 +98,10 @@ export function Print(p: { index: number }) {
         </>
       ) : (
         <>
-          <For each={series(25)}>
-            {(i) => (
-              <g
-                transform={
-                  "translate(" +
-                  (i % 5) * 80 +
-                  " " +
-                  Math.floor(i / 5) * 80 +
-                  ") rotate(" +
-                  90 * ((i * 7 + Math.floor(i / 5)) % 4) +
-                  " 40 40)"
-                }
-              >
-                <path
-                  d="M0 0H80A80 80 0 0 1 0 80Z"
-                  fill={i % 3 === 0 ? inks[5] : ink(3)}
-                />
-                <path
-                  d="M0 0H40A40 40 0 0 1 0 40Z"
-                  fill={i % 2 ? ink(0) : inks[6]}
-                />
-              </g>
-            )}
-          </For>
+          <path d={outer[0]} fill={inks[5]} />
+          <path d={outer[1]} fill={ink(3)} />
+          <path d={inner[0]} fill={inks[6]} />
+          <path d={inner[1]} fill={ink(0)} />
         </>
       )}
     </svg>

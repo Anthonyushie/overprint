@@ -17,6 +17,18 @@ async function mobile(t) {
   return { page, url };
 }
 
+test("a full print queue keeps the artwork within 25 elements per thumbnail", async (t) => {
+  const { page, url } = await mobile(t);
+  await page.goto(url + "#jobs");
+  const prints = page.locator(".job-name .print");
+  await prints.first().waitFor();
+  const sizes = await prints.evaluateAll((els) =>
+    els.map((el) => 1 + el.querySelectorAll("*").length),
+  );
+  assert.equal(sizes.length, 12);
+  assert.ok(Math.max(...sizes) <= 25, JSON.stringify(sizes));
+});
+
 test("the mobile Lab inspector starts below the fitted graph without a layout jump", async (t) => {
   const { page, url } = await mobile(t);
   // Sample before ResizeObserver can correct a desktop-sized first frame.

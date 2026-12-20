@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Reduced the number of SVG elements in job thumbnails and print illustrations by grouping quarter circles by ink.
 - Chat transcripts follow the newest message after layout and preserve the position of readers who scroll up.
 - Fit network graphs before first paint so the Lab inspector stays in place on phones.
 - Licensed Overprint under MIT, included third-party notices in the private package and clarified React and Vue support in all eight README editions.
