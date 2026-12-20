@@ -1,5 +1,5 @@
 import { createMemo, For, Show } from "solid-js";
-import { catalog, examples } from "virtual:examples";
+import { examples, usage } from "virtual:examples";
 import { Button, Icon, Input, Notice, Panel, Row } from "../src/solid";
 import {
   entries,
@@ -29,7 +29,7 @@ export default function Catalogue() {
       <div class="bar page-title">
         <div>
           <div class="op-meta">
-            Design system / {catalog.length} live examples
+            Design system / {entries.length} live examples
           </div>
           <h1>
             Components<span class="period">.</span>
@@ -54,7 +54,7 @@ export default function Catalogue() {
         />
         <div class="op-row">
           <span role="status">
-            {visible().length} of {catalog.length}
+            {visible().length} of {entries.length}
           </span>
           <Button
             tone="quiet"
@@ -97,7 +97,7 @@ export default function Catalogue() {
                   {c.group} / {String(c.i + 1).padStart(2, "0")}
                 </span>
                 <h2>{c.name}</h2>
-                <p>{c.usage}</p>
+                <p>{usage[c.i]}</p>
               </div>
               <Source name={c.name} hosts={c.group === "AI tools"} />
               <Panel>

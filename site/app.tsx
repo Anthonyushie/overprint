@@ -1,6 +1,9 @@
 import { dialogTrigger } from "./dialog-trigger";
 import { version } from "../package.json";
 import {
+  lazy,
+  Suspense,
+  ErrorBoundary,
   createSignal,
   createEffect,
   For,
@@ -10,7 +13,7 @@ import {
   onCleanup,
 } from "solid-js";
 import { render } from "solid-js/web";
-import { catalog } from "virtual:examples";
+import { catalog } from "virtual:catalog";
 import tokens from "../src/tokens.json";
 import {
   Button,
@@ -25,7 +28,6 @@ import {
   type Theme,
   type Density,
 } from "../src/solid";
-import Catalogue from "./catalogue";
 import {
   group,
   initialGroup,
@@ -44,6 +46,7 @@ import { createStudio } from "./studio";
 import { Dashboard } from "./dashboard";
 import { ProofRoom } from "./proof-room";
 import { Lab, CaptionStudy } from "./lab";
+const Catalogue = lazy(() => import("./catalogue"));
 const names = ["Showcase", "Lab", "Admin", "Components", "Tokens", "Guide"];
 function Themes() {
   return (
@@ -354,7 +357,17 @@ function App() {
               <ProofRoom />
             </Match>
             <Match when={page() === "components"}>
-              <Catalogue />
+              <ErrorBoundary
+                fallback={
+                  <p role="alert">
+                    Couldn’t load Components. Check your connection and reload.
+                  </p>
+                }
+              >
+                <Suspense fallback={<p role="status">Loading components…</p>}>
+                  <Catalogue />
+                </Suspense>
+              </ErrorBoundary>
             </Match>
             <Match when={page() === "tokens"}>
               <Tokens />

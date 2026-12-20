@@ -11,7 +11,7 @@ import {
 import { Button, Drawer, Icon } from "../src/solid";
 import { Stamp } from "./art";
 import type { Studio } from "./studio";
-import { catalog } from "virtual:examples";
+import { catalog } from "virtual:catalog";
 
 export const pages = [
   { slug: "admin", name: "Overview", icon: "grid" },

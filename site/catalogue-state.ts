@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { catalog } from "virtual:examples";
+import { catalog } from "virtual:catalog";
 export const [query, setQuery] = createSignal("");
 export const entries = catalog.map((c, i) => ({
   ...c,

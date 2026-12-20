@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Load the interactive examples and usage notes only on Components. Keep component names searchable everywhere and include all three modules in offline copies.
 - Use the example grid directly for the source and demo. Keep the full mobile gallery under 1,200 elements.
 - Build the kitchen sink’s sample dialogs, drawers and command list only when opened.
 - Avoid a WebKit resize loop when an embedded navigation rail switches to the mobile dock.

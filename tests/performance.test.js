@@ -73,6 +73,7 @@ test("cold mobile Lab loads its heading, styles and fonts within 150 KiB", async
   });
   for (const path of [
     "/app.js",
+    "/shared.js",
     "/site.css",
     "/library/overprint.css",
     "/library/geist.woff2",
@@ -82,6 +83,7 @@ test("cold mobile Lab loads its heading, styles and fonts within 150 KiB", async
       resources.some(([name, bytes]) => name === path && bytes > 0),
       path,
     );
+  assert.ok(!resources.some(([name]) => name === "/catalogue.js"));
   const bytes = resources.reduce((sum, [, n]) => sum + n, 0);
   assert.ok(bytes <= 150 * 1024, JSON.stringify({ bytes, resources }));
 });

@@ -15,9 +15,9 @@ await writeFile(
   "dist/sources.js",
   "export default " + JSON.stringify(snippets) + ";\n",
 );
-const catalog = rows.map(({ name, group, usage }) => ({ name, group, usage }));
+const catalog = rows.map(({ name, group }) => ({ name, group }));
 const examples = [
-  "export const catalog=" + JSON.stringify(catalog) + ";",
+  "export const usage=" + JSON.stringify(rows.map((c) => c.usage)) + ";",
   'import {createSignal} from "solid-js";',
   "import {" + rows.map((c) => c.name).join(",") + '} from "../src/solid";',
   ...sources.map((s) => s.body),
@@ -28,6 +28,14 @@ const examples = [
 const plugin = {
   name: "solid",
   setup(b) {
+    // Search needs only names and groups until a reader opens Components.
+    b.onResolve({ filter: /^virtual:catalog$/ }, () => ({
+      path: "catalog.js",
+      namespace: "generated",
+    }));
+    b.onLoad({ filter: /^catalog\.js$/, namespace: "generated" }, () => ({
+      contents: "export const catalog=" + JSON.stringify(catalog) + ";",
+    }));
     b.onResolve({ filter: /^virtual:examples$/ }, () => ({
       path: "examples.tsx",
       namespace: "generated",
@@ -40,13 +48,15 @@ const plugin = {
   },
 };
 await build({
-  entryPoints: ["site/app.tsx"],
+  entryPoints: ["site/app.tsx", "site/catalogue.tsx"],
+  splitting: true,
+  chunkNames: "shared",
   bundle: true,
   platform: "browser",
   format: "esm",
   plugins: [plugin, solidFiles],
   external: ["./sources.js"],
-  outfile: "dist/app.js",
+  outdir: "dist",
   minify: true,
 });
 const pages = ["index.html", "native.html"];
@@ -66,6 +76,8 @@ const assets = [
   ...pages,
   "site.css",
   "app.js",
+  "shared.js",
+  "catalogue.js",
   "sources.js",
   "library/overprint.css",
   "library/geist.woff2",
