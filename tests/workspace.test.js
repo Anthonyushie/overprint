@@ -102,3 +102,31 @@ test("grouped commands match secondary text and keep active options in view", as
   await q.press("Enter");
   await p.getByRole("button", { name: "Try palette · 1" }).waitFor();
 });
+
+test("Combobox filters keywords, preserves the selection on Escape and skips empty commits", async (t) => {
+  const p = await open(t, undefined, 390);
+  const field = p.getByRole("combobox", { name: "Ink stock", exact: true });
+  await field.focus();
+  await field.fill("citrus");
+  const result = p.getByRole("option", { name: /Marigold/ });
+  await result.waitFor();
+  assert.equal(
+    await result.getAttribute("id"),
+    await field.getAttribute("aria-activedescendant"),
+  );
+  await field.press("Enter");
+  assert.equal(await field.inputValue(), "Marigold");
+  await field.press("ArrowDown");
+  await field.press("ArrowUp");
+  await field.press("Enter");
+  assert.equal(await field.inputValue(), "Ultramarine");
+  await field.fill("nothing fits");
+  await field.press("Enter");
+  await p.getByText(/No matches. Edit/).waitFor();
+  await field.press("Escape");
+  assert.equal(await field.inputValue(), "Ultramarine");
+  await field.click();
+  await p.getByRole("option", { name: /Marigold/ }).click();
+  assert.equal(await field.inputValue(), "Marigold");
+  assert.equal(await field.getAttribute("aria-expanded"), "false");
+});

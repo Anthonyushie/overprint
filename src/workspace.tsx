@@ -1,4 +1,13 @@
-import { createMemo, createSignal, For, Show, type JSX } from "solid-js";
+import {
+  createUniqueId,
+  createEffect,
+  onCleanup,
+  createMemo,
+  createSignal,
+  For,
+  Show,
+  type JSX,
+} from "solid-js";
 
 export type IdentityProps = {
   label: string;
@@ -161,6 +170,203 @@ export function DataTable<T>(p: {
             </For>
           </tbody>
         </table>
+      </div>
+    </div>
+  );
+}
+
+export type Choice = {
+  value: string;
+  label: string;
+  count?: number;
+  keywords?: string;
+};
+export function Combobox(p: {
+  label: string;
+  options: readonly Choice[];
+  value?: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  disabled?: boolean;
+}) {
+  const id = createUniqueId();
+  let field!: HTMLInputElement, list!: HTMLDivElement;
+  const [open, setOpen] = createSignal(false),
+    [query, setQuery] = createSignal(""),
+    [cursor, setCursor] = createSignal(0);
+  const selected = () => p.options.find((item) => item.value === p.value);
+  const results = createMemo(() => {
+    if (!open()) return [];
+    const q = query().toLowerCase().trim();
+    return q
+      ? p.options.filter((item) =>
+          [item.label, item.keywords].join(" ").toLowerCase().includes(q),
+        )
+      : p.options;
+  });
+  const active = () => Math.min(cursor(), results().length - 1);
+  function reveal(i: number) {
+    setCursor(i);
+    document.getElementById(id + "-" + i)?.scrollIntoView({ block: "nearest" });
+  }
+  function show() {
+    if (open() || p.disabled) return;
+    setQuery("");
+    setOpen(true);
+    list.showPopover();
+    reveal(
+      Math.max(
+        0,
+        results().findIndex((o) => o.value === p.value),
+      ),
+    );
+  }
+  function close() {
+    if (open()) list.hidePopover();
+    setOpen(false);
+  }
+  function choose(item: Choice) {
+    close();
+    p.onChange(item.value);
+  }
+  createEffect(() => {
+    if (!open()) return;
+    if (p.disabled) {
+      close();
+      return;
+    }
+    // Top-layer options stay visible inside scroll regions and clipped panels.
+    function position() {
+      const r = field.getBoundingClientRect();
+      const viewport = window.visualViewport;
+      const top = viewport?.offsetTop ?? 0;
+      const above = r.top - top - 10,
+        below = top + (viewport?.height ?? innerHeight) - r.bottom - 10;
+      const up = below < 180 && above > below;
+      const width = Math.min(innerWidth - 16, Math.max(r.width, 200));
+      Object.assign(list.style, {
+        width: width + "px",
+        left: Math.max(8, Math.min(r.left, innerWidth - width - 8)) + "px",
+        top: up ? "auto" : r.bottom + 4 + "px",
+        bottom: up ? innerHeight - r.top + 4 + "px" : "auto",
+        maxHeight: Math.max(40, Math.min(288, up ? above : below)) + "px",
+      });
+    }
+    position();
+    const resize = new ResizeObserver(position);
+    resize.observe(field);
+    const events = new AbortController();
+    const opts = { signal: events.signal, capture: true };
+    window.addEventListener("scroll", position, opts);
+    window.visualViewport?.addEventListener("resize", position, opts);
+    window.visualViewport?.addEventListener("scroll", position, opts);
+    document.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (e.target !== field && !list.contains(e.target as Node)) close();
+      },
+      opts,
+    );
+    onCleanup(() => {
+      resize.disconnect();
+      events.abort();
+    });
+  });
+  function key(e: KeyboardEvent) {
+    if (e.isComposing) return;
+    if (e.key === "Escape" && open()) {
+      e.stopPropagation();
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key === "Enter" && open()) {
+      e.preventDefault();
+      const item = results()[active()];
+      if (item) choose(item);
+      return;
+    }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const wasOpen = open();
+    show();
+    const n = results().length;
+    if (n)
+      reveal(
+        wasOpen
+          ? (active() + (e.key === "ArrowDown" ? 1 : n - 1) + n) % n
+          : e.key === "ArrowDown"
+            ? 0
+            : n - 1,
+      );
+  }
+  return (
+    <div class="op-field op-combo">
+      <label for={id + "-field"}>{p.label}</label>
+      <input
+        ref={field}
+        id={id + "-field"}
+        role="combobox"
+        class="op-input"
+        disabled={p.disabled}
+        autocomplete="off"
+        aria-autocomplete="list"
+        aria-expanded={open()}
+        aria-controls={id}
+        aria-activedescendant={
+          open() && active() >= 0 ? id + "-" + active() : undefined
+        }
+        placeholder={
+          open() ? (selected()?.label ?? p.placeholder) : p.placeholder
+        }
+        value={open() ? query() : (selected()?.label ?? "")}
+        onFocus={show}
+        onClick={show}
+        onBlur={close}
+        onKeyDown={key}
+        onInput={(e) => {
+          const next = e.currentTarget.value;
+          show();
+          setQuery(next);
+          reveal(0);
+        }}
+      />
+      <div
+        ref={list}
+        popover="manual"
+        class="op-results"
+        id={id}
+        role="listbox"
+        aria-label={p.label}
+        onMouseDown={(e) => e.preventDefault()}
+      >
+        <For
+          each={results()}
+          fallback={
+            <Show when={open()}>
+              <div role="option" aria-disabled="true" aria-selected="false">
+                No matches. Edit the search.
+              </div>
+            </Show>
+          }
+        >
+          {(item, i) => (
+            <div
+              id={id + "-" + i()}
+              role="option"
+              aria-selected={i() === active()}
+              onPointerMove={(e) => {
+                if (e.pointerType === "mouse") setCursor(i());
+              }}
+              onClick={() => choose(item)}
+            >
+              {item.label}
+              <Show when={item.count != null}>
+                <span>{item.count}</span>
+              </Show>
+            </div>
+          )}
+        </For>
       </div>
     </div>
   );

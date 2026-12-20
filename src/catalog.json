@@ -286,5 +286,11 @@
     "group": "Workspace",
     "usage": "Sort from the column heading with Enter. On smaller panels, reveal secondary columns and scroll within the table. Null sort values stay last.",
     "example": "<DataTable caption=\"Edition stock\" rows={[{title:\"Fold Lines\",copies:20,medium:\"Riso\"},{title:\"Field Day\",copies:0,medium:\"Offset\"},{title:\"River Run\",copies:null,medium:\"Screen\"}]} columns={[{label:\"Print\",cell:r=><Identity label={r.title} avatar={r.title.slice(0,2)} />,sortBy:r=>r.title},{label:\"Copies\",numeric:true,sortBy:r=>r.copies,cell:r=>r.copies},{label:\"Medium\",secondary:true,cell:r=>r.medium}]} />"
+  },
+  {
+    "name": "Combobox",
+    "group": "Workspace",
+    "usage": "Search a long list by label or keyword. Move with ↑ and ↓, commit with Enter and cancel with Escape. Edit an empty result to retry.",
+    "example": "<Combobox label=\"Ink stock\" value={choice()} onChange={setChoice} options={[{value:\"a\",label:\"Carbon\"},{value:\"b\",label:\"Marigold\",keywords:\"gold citrus\"},{value:\"c\",label:\"Ultramarine\"}]}/>"
   }
 ]
