@@ -4,11 +4,11 @@
 
 Créez des interfaces riches en données avec la typographie d’un atelier d’impression.
 
-[![Node.js 22.15+](../../docs/badges/node.svg)](../../package.json) [![Solid 1.9.x](../../docs/badges/solid.svg)](../../docs/guide.md#choose-your-entry-point) [![GitHub Sponsors](../../docs/badges/sponsor.svg)](https://github.com/sponsors/vincentkoc)
+[![Solid 1.9.x](../../docs/badges/solid.svg)](../../docs/guide.md#choose-your-entry-point) [![React 19](../../docs/badges/react.svg)](../../site/hosts/react.ts) [![Vue 3.5](../../docs/badges/vue.svg)](../../site/hosts/vue.ts) [![Node.js 22.15+](../../docs/badges/node.svg)](../../package.json) [![Licence MIT](../../docs/badges/license.svg)](../../LICENSE-MIT) [![GitHub Sponsors](../../docs/badges/sponsor.svg)](https://github.com/sponsors/vincentkoc)
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-Overprint est un système de design privé pour HTML, CSS et SolidJS. Les titres se composent en Geist et les chiffres s’alignent grâce à Geist Mono. Utilisez les mêmes échelles typographiques et d’espacement pour un catalogue d’affiches, une file d’attente d’impression ou une trace d’appels d’outils en parallèle. Appliquez le thème **Night** à un seul panneau sans modifier le reste de la page.
+Utilisez Overprint en HTML et CSS sans framework, avec les 46 composants SolidJS ou avec les six composants proposés par chacun des adaptateurs React et Vue. Les titres se composent en Geist et les chiffres s’alignent grâce à Geist Mono. Utilisez les mêmes échelles typographiques et d’espacement pour un catalogue d’affiches, une file d’attente d’impression ou une trace d’appels d’outils en parallèle. Appliquez le thème **Night** à un seul panneau sans modifier le reste de la page.
 
 [Guide d’intégration](../../docs/guide.md) · [Catalogue des composants](../../src/catalog.json) · [Note de conception](../../docs/spec.md) · [Journal des modifications](../../CHANGELOG.md)
 
@@ -87,4 +87,6 @@ npm run check
 
 Les images de référence ont été capturées sous macOS. Examinez les différences de rendu des polices avant de les mettre à jour. Les vérifications automatisées ne remplacent pas un [test pas à pas avec un lecteur d’écran](../../docs/guide.md#screen-reader-walkthrough).
 
-Gardez le dépôt et le paquet privés. [Comment contribuer](../../CONTRIBUTING.md) · [Licences et crédits des polices](../../NOTICE.md)
+Le dépôt et le paquet npm restent privés.
+
+[Licence MIT](../../LICENSE-MIT) · [Mentions relatives aux tiers](../../NOTICE.md) · [Comment contribuer](../../CONTRIBUTING.md)

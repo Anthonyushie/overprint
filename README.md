@@ -4,11 +4,11 @@
 
 Build data-rich interfaces with the typography of a print studio.
 
-[![Node.js 22.15+](docs/badges/node.svg)](package.json) [![Solid 1.9.x](docs/badges/solid.svg)](docs/guide.md#choose-your-entry-point) [![GitHub Sponsors](docs/badges/sponsor.svg)](https://github.com/sponsors/vincentkoc)
+[![Solid 1.9.x](docs/badges/solid.svg)](docs/guide.md#choose-your-entry-point) [![React 19](docs/badges/react.svg)](site/hosts/react.ts) [![Vue 3.5](docs/badges/vue.svg)](site/hosts/vue.ts) [![Node.js 22.15+](docs/badges/node.svg)](package.json) [![MIT licence](docs/badges/license.svg)](LICENSE-MIT) [![GitHub Sponsors](docs/badges/sponsor.svg)](https://github.com/sponsors/vincentkoc)
 
 **English** · [简体中文](docs/i18n/README.zh-CN.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Русский](docs/i18n/README.ru.md)
 
-Overprint is a private design system for HTML, CSS and SolidJS. Geist sets the headlines. Geist Mono lines up the figures. Use the same type and spacing scales for a poster catalogue, a print queue or a trace of parallel tool calls. Switch a single panel to **Night** without changing the rest of the page.
+Use Overprint with plain HTML and CSS, all 46 SolidJS components, or the six components available in each React and Vue adapter. Geist sets the headlines. Geist Mono lines up the figures. Use the same type and spacing scales for a poster catalogue, a print queue or a trace of parallel tool calls. Switch a single panel to **Night** without changing the rest of the page.
 
 [Integration guide](docs/guide.md) · [Component catalogue](src/catalog.json) · [Design brief](docs/spec.md) · [Changes](CHANGELOG.md)
 
@@ -87,4 +87,6 @@ npm run check
 
 The reference images come from macOS. Inspect font rendering differences before updating them. Automated checks don't replace a [screen reader walkthrough](docs/guide.md#screen-reader-walkthrough).
 
-Keep the repository and package private. [Contributing](CONTRIBUTING.md) · [Font licences and credits](NOTICE.md)
+The repository and npm package remain private.
+
+[MIT licence](LICENSE-MIT) · [Third-party notices](NOTICE.md) · [Contributing](CONTRIBUTING.md)

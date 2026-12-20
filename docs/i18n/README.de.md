@@ -4,11 +4,11 @@
 
 Gestalte datenreiche Benutzeroberflächen mit der Typografie einer Druckwerkstatt.
 
-[![Node.js 22.15+](../../docs/badges/node.svg)](../../package.json) [![Solid 1.9.x](../../docs/badges/solid.svg)](../../docs/guide.md#choose-your-entry-point) [![GitHub Sponsors](../../docs/badges/sponsor.svg)](https://github.com/sponsors/vincentkoc)
+[![Solid 1.9.x](../../docs/badges/solid.svg)](../../docs/guide.md#choose-your-entry-point) [![React 19](../../docs/badges/react.svg)](../../site/hosts/react.ts) [![Vue 3.5](../../docs/badges/vue.svg)](../../site/hosts/vue.ts) [![Node.js 22.15+](../../docs/badges/node.svg)](../../package.json) [![MIT-Lizenz](../../docs/badges/license.svg)](../../LICENSE-MIT) [![GitHub Sponsors](../../docs/badges/sponsor.svg)](https://github.com/sponsors/vincentkoc)
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch** · [Русский](README.ru.md)
 
-Overprint ist ein privates Designsystem für HTML, CSS und SolidJS. Überschriften sind in Geist gesetzt. Geist Mono sorgt dafür, dass die Ziffern bündig untereinanderstehen. Für einen Plakatkatalog, eine Druckwarteschlange oder die Ablaufansicht paralleler Tool-Aufrufe kannst du dieselben Abstufungen für Schriftgrößen und Abstände verwenden. Du kannst auch ein einzelnes Panel auf **Night** umstellen, ohne den Rest der Seite zu verändern.
+Nutze Overprint mit reinem HTML und CSS, allen 46 SolidJS-Komponenten oder den jeweils sechs Komponenten der Adapter für React und Vue. Überschriften sind in Geist gesetzt. Geist Mono sorgt dafür, dass die Ziffern bündig untereinanderstehen. Für einen Plakatkatalog, eine Druckwarteschlange oder die Ablaufansicht paralleler Tool-Aufrufe kannst du dieselben Abstufungen für Schriftgrößen und Abstände verwenden. Du kannst auch ein einzelnes Panel auf **Night** umstellen, ohne den Rest der Seite zu verändern.
 
 [Integrationsleitfaden](../../docs/guide.md) · [Komponentenkatalog](../../src/catalog.json) · [Designkonzept](../../docs/spec.md) · [Änderungen](../../CHANGELOG.md)
 
@@ -87,4 +87,6 @@ npm run check
 
 Die Referenzbilder wurden unter macOS erstellt. Prüfe vor einer Aktualisierung, ob es Unterschiede in der Schriftdarstellung gibt. Automatisierte Prüfungen ersetzen keinen [manuellen Test mit einem Screenreader](../../docs/guide.md#screen-reader-walkthrough).
 
-Halte das Repository und das Paket privat. [Hinweise zur Mitarbeit](../../CONTRIBUTING.md) · [Schriftlizenzen und Danksagungen](../../NOTICE.md)
+Repository und npm-Paket bleiben privat.
+
+[MIT-Lizenz](../../LICENSE-MIT) · [Hinweise zu Drittanbietern](../../NOTICE.md) · [Hinweise zur Mitarbeit](../../CONTRIBUTING.md)

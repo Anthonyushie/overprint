@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="78" height="24" role="img" aria-label="Vue 3.5">
+  <rect width="78" height="24" fill="#201929"/>
+  <rect x="40" width="38" height="24" fill="#83e2ba"/>
+  <g font-family="Verdana, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">
+    <text x="20" y="16" fill="white">Vue</text>
+    <text x="59" y="16" fill="#17121e">3.5</text>
+  </g>
+</svg>

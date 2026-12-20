@@ -4,11 +4,11 @@
 
 用印刷工作室的排版风格，打造数据丰富的界面。
 
-[![Node.js 22.15+](../../docs/badges/node.svg)](../../package.json) [![Solid 1.9.x](../../docs/badges/solid.svg)](../../docs/guide.md#choose-your-entry-point) [![GitHub Sponsors](../../docs/badges/sponsor.svg)](https://github.com/sponsors/vincentkoc)
+[![Solid 1.9.x](../../docs/badges/solid.svg)](../../docs/guide.md#choose-your-entry-point) [![React 19](../../docs/badges/react.svg)](../../site/hosts/react.ts) [![Vue 3.5](../../docs/badges/vue.svg)](../../site/hosts/vue.ts) [![Node.js 22.15+](../../docs/badges/node.svg)](../../package.json) [![MIT 许可证](../../docs/badges/license.svg)](../../LICENSE-MIT) [![GitHub Sponsors](../../docs/badges/sponsor.svg)](https://github.com/sponsors/vincentkoc)
 
 [English](../../README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-Overprint 是一套适用于 HTML、CSS 和 SolidJS 的私有设计系统。标题用 Geist，数字用 Geist Mono 对齐。无论是海报目录、印刷队列，还是并行工具调用的追踪视图，都可以沿用同一套字号和间距规范。你还可以单独将一个面板切换到 **Night** 主题，页面其余部分保持不变。
+Overprint 可以只用 HTML 和 CSS，也可以搭配框架使用。SolidJS 提供全部 46 个组件，React 和 Vue 适配器各提供 6 个组件。标题用 Geist，数字用 Geist Mono 对齐。无论是海报目录、印刷队列，还是并行工具调用的追踪视图，都可以沿用同一套字号和间距规范。你还可以单独将一个面板切换到 **Night** 主题，页面其余部分保持不变。
 
 [集成指南](../../docs/guide.md) · [组件目录](../../src/catalog.json) · [设计概要](../../docs/spec.md) · [更新日志](../../CHANGELOG.md)
 
@@ -87,4 +87,6 @@ npm run check
 
 基准截图来自 macOS。更新截图前，请先检查字体渲染差异。自动化检查不能代替[使用屏幕阅读器逐步验证](../../docs/guide.md#screen-reader-walkthrough)。
 
-仓库和软件包都必须保持私有。[贡献指南](../../CONTRIBUTING.md) · [字体许可与致谢](../../NOTICE.md)
+仓库和 npm 包仍为私有。
+
+[MIT 许可证](../../LICENSE-MIT) · [第三方声明](../../NOTICE.md) · [贡献指南](../../CONTRIBUTING.md)

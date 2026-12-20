@@ -4,11 +4,11 @@
 
 Создавайте насыщенные данными интерфейсы с типографикой печатной мастерской.
 
-[![Node.js 22.15+](../../docs/badges/node.svg)](../../package.json) [![Solid 1.9.x](../../docs/badges/solid.svg)](../../docs/guide.md#choose-your-entry-point) [![GitHub Sponsors](../../docs/badges/sponsor.svg)](https://github.com/sponsors/vincentkoc)
+[![Solid 1.9.x](../../docs/badges/solid.svg)](../../docs/guide.md#choose-your-entry-point) [![React 19](../../docs/badges/react.svg)](../../site/hosts/react.ts) [![Vue 3.5](../../docs/badges/vue.svg)](../../site/hosts/vue.ts) [![Node.js 22.15+](../../docs/badges/node.svg)](../../package.json) [![Лицензия MIT](../../docs/badges/license.svg)](../../LICENSE-MIT) [![GitHub Sponsors](../../docs/badges/sponsor.svg)](https://github.com/sponsors/vincentkoc)
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **Русский**
 
-Overprint — закрытая дизайн-система для HTML, CSS и SolidJS. Заголовки набраны шрифтом Geist, а благодаря Geist Mono цифры в столбцах стоят ровно друг под другом. Используйте одни и те же шкалы размеров шрифта и отступов для каталога плакатов, очереди печати и трассировки параллельных вызовов инструментов. Тему **Night** можно включить для одной панели, не меняя оформления остальной страницы.
+Overprint можно использовать с обычными HTML и CSS. Для SolidJS доступны все 46 компонентов, а для React и Vue — по шесть через соответствующий адаптер. Заголовки набраны шрифтом Geist, а благодаря Geist Mono цифры в столбцах стоят ровно друг под другом. Используйте одни и те же шкалы размеров шрифта и отступов для каталога плакатов, очереди печати и трассировки параллельных вызовов инструментов. Тему **Night** можно включить для одной панели, не меняя оформления остальной страницы.
 
 [Руководство по интеграции](../../docs/guide.md) · [Каталог компонентов](../../src/catalog.json) · [Концепция дизайна](../../docs/spec.md) · [История изменений](../../CHANGELOG.md)
 
@@ -87,4 +87,6 @@ npm run check
 
 Эталонные снимки экрана сделаны в macOS. Прежде чем обновлять их, проверьте различия в отображении шрифтов. Автоматические проверки не заменяют [ручное тестирование с программой экранного доступа](../../docs/guide.md#screen-reader-walkthrough).
 
-Репозиторий и пакет должны оставаться закрытыми. [Как внести вклад в проект](../../CONTRIBUTING.md) · [Лицензии на шрифты и благодарности](../../NOTICE.md)
+Репозиторий и пакет npm остаются приватными.
+
+[Лицензия MIT](../../LICENSE-MIT) · [Уведомления о сторонних компонентах](../../NOTICE.md) · [Как внести вклад в проект](../../CONTRIBUTING.md)

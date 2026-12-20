@@ -4,11 +4,11 @@
 
 印刷工房のタイポグラフィで、豊富なデータを見せるインターフェースを作りましょう。
 
-[![Node.js 22.15+](../../docs/badges/node.svg)](../../package.json) [![Solid 1.9.x](../../docs/badges/solid.svg)](../../docs/guide.md#choose-your-entry-point) [![GitHub Sponsors](../../docs/badges/sponsor.svg)](https://github.com/sponsors/vincentkoc)
+[![Solid 1.9.x](../../docs/badges/solid.svg)](../../docs/guide.md#choose-your-entry-point) [![React 19](../../docs/badges/react.svg)](../../site/hosts/react.ts) [![Vue 3.5](../../docs/badges/vue.svg)](../../site/hosts/vue.ts) [![Node.js 22.15+](../../docs/badges/node.svg)](../../package.json) [![MIT ライセンス](../../docs/badges/license.svg)](../../LICENSE-MIT) [![GitHub Sponsors](../../docs/badges/sponsor.svg)](https://github.com/sponsors/vincentkoc)
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-Overprint は、HTML、CSS、SolidJS 向けの非公開デザインシステムです。見出しには Geist を使い、数値の桁は Geist Mono で揃えます。ポスターのカタログにも、印刷キューにも、並列ツール呼び出しのトレースにも、同じ文字サイズと余白のスケールを使えます。ページのほかの部分はそのままに、パネルを 1 つだけ **Night** に切り替えることもできます。
+Overprint は HTML と CSS だけでも使えます。SolidJS では全 46 種類のコンポーネントを、React と Vue では各アダプターを通じてそれぞれ 6 種類を利用できます。見出しには Geist を使い、数値の桁は Geist Mono で揃えます。ポスターのカタログにも、印刷キューにも、並列ツール呼び出しのトレースにも、同じ文字サイズと余白のスケールを使えます。ページのほかの部分はそのままに、パネルを 1 つだけ **Night** に切り替えることもできます。
 
 [導入ガイド](../../docs/guide.md) · [コンポーネント一覧](../../src/catalog.json) · [デザイン概要](../../docs/spec.md) · [変更履歴](../../CHANGELOG.md)
 
@@ -87,4 +87,6 @@ npm run check
 
 比較用の基準画像は macOS で撮影したものです。更新する前に、フォントの描画の違いを確認してください。自動チェックだけで済ませず、[スクリーンリーダーで一連の操作を確認](../../docs/guide.md#screen-reader-walkthrough)してください。
 
-リポジトリとパッケージはどちらも非公開のままにしてください。[コントリビューションガイド](../../CONTRIBUTING.md) · [フォントのライセンスとクレジット](../../NOTICE.md)
+リポジトリと npm パッケージは引き続き非公開です。
+
+[MIT ライセンス](../../LICENSE-MIT) · [サードパーティに関する表記](../../NOTICE.md) · [コントリビューションガイド](../../CONTRIBUTING.md)
