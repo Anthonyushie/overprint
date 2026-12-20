@@ -25,6 +25,7 @@
 - Opened up letter spacing on the showcase covers and removed the competing active colour on the Lab link.
 - Chart keeps the selected point round, comparison markers square and line weights steady from phone to desktop. Isolated readings remain visible across gaps.
 - Softened the paper texture across themes and dialogs to keep small type and fine lines clear.
+- Reworked the README around the local Proof room demo, with a gallery banner and seven translations.
 
 ## 0.3.0 · 16 December 2026
 

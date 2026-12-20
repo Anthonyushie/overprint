@@ -1,12 +1,20 @@
+![Overprint: the Night production chart alongside the Afterimage print from Paper Studies](docs/overprint.jpg)
+
 # Overprint
 
-A private design system for people who need to scan a lot of information and still enjoy looking at it. Geist carries the headlines. Geist Mono keeps labels and numbers aligned. One palette can change a whole page or just a single panel.
+Build data-rich interfaces with the typography of a print studio.
 
-[![Studio overview in Night](docs/previews/admin.png)](docs/previews/admin.png)
+[![Node.js 22.15+](docs/badges/node.svg)](package.json) [![Solid 1.9.x](docs/badges/solid.svg)](docs/guide.md#choose-your-entry-point) [![GitHub Sponsors](docs/badges/sponsor.svg)](https://github.com/sponsors/vincentkoc)
 
-## Try it locally
+**English** · [简体中文](docs/i18n/README.zh-CN.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Русский](docs/i18n/README.ru.md)
 
-Use Node 22.15 or newer and npm. The tested Node version is in `.node-version`. These commands build the library, the design plugin and a local gallery.
+Overprint is a private design system for HTML, CSS and SolidJS. Geist sets the headlines. Geist Mono lines up the figures. Use the same type and spacing scales for a poster catalogue, a print queue or a trace of parallel tool calls. Switch a single panel to **Night** without changing the rest of the page.
+
+[Integration guide](docs/guide.md) · [Component catalogue](src/catalog.json) · [Design brief](docs/spec.md) · [Changes](CHANGELOG.md)
+
+## Try the gallery
+
+From the repository root, use Node.js 22.15+ and npm. The first command downloads dependencies. The build produces the library, design plugin and local gallery.
 
 ```sh
 npm ci
@@ -14,37 +22,39 @@ npm run build
 npm run preview
 ```
 
-Open the URL printed by `npm run preview` while the server is running. Choose **Lab** for the run explorer, or **Admin** to open the sample print studio. Choose **Components** to try the components and inspect their JSX. **Tokens** shows the active colours and scales. **Guide** includes a page that works with JavaScript disabled. Press ⌘K or Ctrl+K to search for a component, switch pages, choose a theme or toggle Paper and Compact. The preview runs only on your machine.
+Open the printed URL and append `?theme=night#proof`. The demos use fictional data. You don't need an API key or a model.
 
-To compare two treatments of the same data, append `?layout=press&theme=pop#admin` to the local preview address. Both layouts use square controls. Choose **Press** for ruled sections and a job grid or **Cards** for separate panels and a ring chart. The switch keeps the selected period, queue and edits. The comparison leaves your saved preferences alone.
+**Which print category used the most paper?** In **Proof room**, select a day in **Production mix**. The ranking below the chart and the date beside Folio change together. Switch from **Counts** to **Share** to compare the mix on busy and quiet days. Choose **Summarise day** → **Send** to see the total sheet count and the leading category, then **Save proof** → **Send** to review a draft.
 
-| Example | Try this | Phone |
+Press **⌘K** or **Ctrl+K** to jump between examples, switch themes or toggle **Paper** and **Compact**. In **Components**, open **Source** to see the code. **Tokens** shows the active palette and scales.
+
+## Six working examples
+
+Open a name for the desktop screenshot, or use the last column for the phone view.
+
+| Demo | Try it | Phone |
 | --- | --- | --- |
-| [Proof room](docs/previews/proof.png) | Compare the daily mix, ask about one sample and review a draft. | [Night](docs/previews/mobile-proof.png) |
-| [Run explorer](docs/previews/lab.png) | Replay an image-caption trace, inspect a step and compare two evaluations. | [Pop](docs/previews/mobile-lab.png) |
-| [Print studio](docs/previews/admin.png) | Select a metric, compare periods, create a job and update the queue. | [Night](docs/previews/mobile-admin.png) |
-| [Paper Studies](docs/previews/showcase.png) | Inspect a print, save it and filter the collection. | [Pop](docs/previews/mobile-showcase.png) |
-| [Side B](docs/previews/records.png) | Pick a track and play a four-second synthesised preview. | [Mono](docs/previews/mobile-records.png) |
+| [Proof room](docs/previews/proof.png) | Choose **Check stock** → **Send** and retry the failed tool call. | [Night](docs/previews/mobile-proof.png) |
+| [Print studio](docs/previews/admin.png) | Filter by status, select several jobs and update them together. | [Night](docs/previews/mobile-admin.png) |
+| [Run explorer](docs/previews/lab.png) | Replay a captioning run, inspect a step and compare two evaluations. | [Pop](docs/previews/mobile-lab.png) |
+| [Paper Studies](docs/previews/showcase.png) | Save a print and filter the collection. | [Pop](docs/previews/mobile-showcase.png) |
+| [Side B](docs/previews/records.png) | Play a four-second synthesised track preview. | [Mono](docs/previews/mobile-records.png) |
 | [Open Studio](docs/previews/workshops.png) | Filter workshops and add a session to your day. | [Night](docs/previews/mobile-workshops.png) |
 
-Open `?theme=night#admin` on the preview to start in Tokyo Night. Click a status under the ring to filter recent jobs. Pick a title to edit it or select rows to change their status together. CSV exports include every matching row. Paper stock tracks sample deliveries independently of the print queue. Jobs, deliveries and activity reset on reload. The browser remembers theme, finish, density and your reduced motion preference.
+<details>
+<summary>Compare layouts, export jobs and work offline</summary>
 
-Choose the bell or search for **Notifications** with ⌘K. Mark updates as read, opt into generic desktop alerts for this tab or choose **Keep available offline**. Wait for **Ready offline** before disconnecting. Reopen the same address in the same browser. Turn the switch off to remove the saved copy. The inbox, job edits and desktop alert switch reset on reload. The browser can remember your permission.
+Append `?layout=press&theme=pop#admin` to the preview URL. Switch between **Press** (ruled sections and a grid) and **Cards** (panels and a ring chart). The period, queue and edits stay in place. CSV includes every matching row. Stock deliveries are independent of the queue.
 
-Open `?theme=night#proof` for the **Proof room**. Explore stacked counts and shares, inspect a ranking, then ask the local assistant about the selected day. Try **Save proof** to review a draft or **Check stock** to practise retrying a failed tool. See the [component contracts](docs/guide.md#explore-the-proof-room) and the live examples in `?group=charts#components` and `?group=conversation#components`.
+In **Notifications**, choose **Keep available offline**. Wait for **Ready offline**, then reopen the same URL in the same browser. Turn the option off to clear the cached preview. Reloading resets jobs, deliveries, activity, the inbox and desktop alerts. The browser remembers display preferences and may retain notification permission. [Offline behaviour](docs/guide.md#feedback-and-offline-use)
 
-Open `?group=ai#components` for the graph, trace waterfall, context meter and evaluation matrix. Open **Source** to copy Solid, React or Vue code. Select another group to change the examples or use ⌘K to jump straight to a component.
+</details>
 
-In **Lab**, click any step on the graph or timeline. The inspector shows the input, output, timing and JSON for that step. Replay or scrub through parallel calls, then select an evaluation cell to compare the baseline and revised runs. These examples run locally on synthetic data. No API key or model connection is needed.
+## Use Overprint in an app
 
-[![Side B, the monochrome listening room](docs/previews/records.png)](docs/previews/records.png)
-[![Open Studio, a workshop programme at night](docs/previews/workshops.png)](docs/previews/workshops.png)
+**HTML and CSS.** Copy `dist/library/overprint.css`, both fonts and their licence files together. Load the stylesheet and add `class="op overprint-pop"` to a container. Use `overprint-mono` for greyscale or `overprint-night` for dark plum. The [HTML example](site/native.html) works without JavaScript.
 
-## Use it in another app
-
-For HTML, copy the CSS and both fonts with their licence files from `dist/library/`. Keep them together. Add `class="op overprint-pop"` to a container. Use `overprint-mono` for pure greys and `overprint-night` for the dark palette.
-
-For Solid, run `npm pack` here. Install that local archive and `solid-js@^1.9` in the consumer. The package includes compiled browser components, declarations, token and TSX compilers, and a local component lookup tool.
+**SolidJS.** Run `npm pack` in this repository. In your app, install the local archive and `solid-js@^1.9`. The Solid entry includes all 46 components, compiled for the browser. This example shows 17 approved proofs out of 24.
 
 ```tsx
 import "@vincentkoc/overprint/css"
@@ -59,24 +69,22 @@ export function Proofs() {
 }
 ```
 
-[Integration guide](docs/guide.md) · [Design brief](docs/spec.md) · [Component catalogue](src/catalog.json) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
+**React and Vue.** Install the same archive and Solid runtime. Import the CSS once. Both adapters expose six components: `Surface`, `Button`, `NetworkGraph`, `TraceWaterfall`, `ContextMeter` and `EvalMatrix`.
 
-### React and Vue
+- [React 19 and React DOM 19](site/hosts/react.ts): `@vincentkoc/overprint/react`
+- [Vue 3.5](site/hosts/vue.ts): `@vincentkoc/overprint/vue`
 
-Install the same private archive and Solid runtime, then use your host framework. Each adapter exposes `Surface`, `Button`, `NetworkGraph`, `TraceWaterfall`, `ContextMeter` and `EvalMatrix`. The Solid entry includes all 46 catalogue components. Import `@vincentkoc/overprint/css` once.
-
-| Host | Import | Working example |
-| --- | --- | --- |
-| React 19 and React DOM 19 | `@vincentkoc/overprint/react` | [Linked views in React](site/hosts/react.ts) |
-| Vue 3.5 | `@vincentkoc/overprint/vue` | [Linked views in Vue](site/hosts/vue.ts) |
+See the guide for [token and TSX compilers](docs/guide.md#choose-your-entry-point), the [Figma plugin](docs/guide.md#design-tools) and [local component lookup via MCP](docs/guide.md#agent-tools).
 
 ## Verify a change
+
+Download Chromium for Playwright, then run the checks. The package test installs the archive locally without publishing it.
 
 ```sh
 npx playwright install chromium
 npm run check
 ```
 
-The browser suite uses bundled Chromium. Its accessibility tree and axe checks are automated. Follow the [screen reader walkthrough](docs/guide.md#screen-reader-walkthrough) for a listening test. The reference captures were made on macOS. Font rasterisation varies by platform. Inspect differences before updating images. The package smoke test installs the private tarball locally. It never publishes it.
+The reference images come from macOS. Inspect font rendering differences before updating them. Automated checks don't replace a [screen reader walkthrough](docs/guide.md#screen-reader-walkthrough).
 
-All examples are original and fictional. Keep this project private. See [credits](NOTICE.md) for the font licences and palette inspiration.
+Keep the repository and package private. [Contributing](CONTRIBUTING.md) · [Font licences and credits](NOTICE.md)

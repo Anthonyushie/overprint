@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="24" role="img" aria-label="Solid 1.9.x">
+  <rect width="92" height="24" fill="#201929"/>
+  <rect x="46" width="46" height="24" fill="#9ec4ff"/>
+  <g font-family="Verdana, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">
+    <text x="23" y="16" fill="white">Solid</text>
+    <text x="69" y="16" fill="#17121e">1.9.x</text>
+  </g>
+</svg>

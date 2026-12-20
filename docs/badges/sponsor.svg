@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="24" role="img" aria-label="GitHub Sponsor">
+  <rect width="120" height="24" fill="#201929"/>
+  <rect x="56" width="64" height="24" fill="#e5befc"/>
+  <g font-family="Verdana, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">
+    <text x="28" y="16" fill="white">GitHub</text>
+    <text x="88" y="16" fill="#17121e">Sponsor</text>
+  </g>
+</svg>
