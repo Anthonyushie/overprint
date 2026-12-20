@@ -99,19 +99,19 @@
     "name": "Dialog",
     "group": "Overlays",
     "usage": "Ask one bounded question. Escape or Close restores focus to the trigger.",
-    "example": "<><Button onClick={()=>setOpen(true)}>Open dialog</Button><Dialog title=\"Keep this proof?\" open={open()} onClose={()=>setOpen(false)}><Button onClick={()=>setOpen(false)}>Keep proof</Button></Dialog></>"
+    "example": "<><Button onClick={()=>setOpen(true)}>Open dialog</Button>{open() && <Dialog title=\"Keep this proof?\" open onClose={()=>setOpen(false)}><Button onClick={()=>setOpen(false)}>Keep proof</Button></Dialog>}</>"
   },
   {
     "name": "CommandPalette",
     "group": "Overlays",
     "usage": "Search actions or destinations. Use ↑ and ↓ to select, Enter to run, Escape to cancel. Clear an empty search to restore all results.",
-    "example": "<><Button onClick={()=>setOpen(true)}>Try palette · {count()}</Button><CommandPalette open={open()} onClose={()=>setOpen(false)} grouped commands={[{label:\"Add a print\",group:\"Prints\",avatar:\"AP\",subtitle:\"One copy on cotton stock\",run:()=>setCount(count()+1)},{label:\"Reset count\",group:\"Actions\",avatar:\"00\",subtitle:\"Start a fresh run\",run:()=>setCount(0)}]}/></>"
+    "example": "<><Button onClick={()=>setOpen(true)}>Try palette · {count()}</Button>{open() && <CommandPalette open onClose={()=>setOpen(false)} grouped commands={[{label:\"Add a print\",group:\"Prints\",avatar:\"AP\",subtitle:\"One copy on cotton stock\",run:()=>setCount(count()+1)},{label:\"Reset count\",group:\"Actions\",avatar:\"00\",subtitle:\"Start a fresh run\",run:()=>setCount(0)}]}/>}</>"
   },
   {
     "name": "Drawer",
     "group": "Overlays",
     "usage": "Inspect details without losing the current place. Support Escape.",
-    "example": "<><Button onClick={()=>setOpen(true)}>Inspect</Button><Drawer title=\"Print details\" open={open()} onClose={()=>setOpen(false)}>Three inks on cotton stock.</Drawer></>"
+    "example": "<><Button onClick={()=>setOpen(true)}>Inspect</Button>{open() && <Drawer title=\"Print details\" open onClose={()=>setOpen(false)}>Three inks on cotton stock.</Drawer>}</>"
   },
   {
     "name": "Table",

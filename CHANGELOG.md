@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Build the kitchen sink’s sample dialogs, drawers and command list only when opened.
 - Avoid a WebKit resize loop when an embedded navigation rail switches to the mobile dock.
 - Keep the palette search field stationary in landscape. Find Source above every live example, including tall graphs.
 - Keep the More label in the dock’s accessible name, separate decorative initials from graph labels and give narrow matrix headings room to read.

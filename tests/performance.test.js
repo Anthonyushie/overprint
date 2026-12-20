@@ -94,6 +94,15 @@ test("closed preview controls leave the first page free of inactive dialogs and 
   await page.goto(url + "#components");
   await page.locator(".example").first().waitFor();
   assert.equal(await page.locator('.kit-code [role="status"]').count(), 0);
+  assert.equal(await page.locator("dialog").count(), 0);
+  for (const name of ["Open dialog", "Inspect", "Try palette · 0"]) {
+    const trigger = page.getByRole("button", { name, exact: true });
+    await trigger.click();
+    await page.getByRole("dialog").waitFor();
+    await page.keyboard.press("Escape");
+    await page.locator("dialog").waitFor({ state: "detached" });
+    assert.ok(await trigger.evaluate((e) => document.activeElement === e));
+  }
   await page.keyboard.press("Control+k");
   const search = page.getByRole("combobox", { name: "Search commands" });
   await search.fill("NetworkGraph");
