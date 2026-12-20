@@ -1,0 +1,90 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { build } from "esbuild";
+import { chromium } from "playwright";
+
+test("heatmap scaling and waterfall selection read data linearly", async (t) => {
+  const browser = await chromium.launch({ channel: "chromium" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const { outputFiles } = await build({
+    stdin: {
+      contents: `
+      import { render } from 'solid-js/web';
+      import { createComponent, createSignal } from 'solid-js';
+      import { Heatmap, TraceWaterfall } from '@vincentkoc/overprint/solid';
+      window.ui = {render, createComponent, createSignal, Heatmap, TraceWaterfall};
+    `,
+      resolveDir: process.cwd(),
+    },
+    bundle: true,
+    write: false,
+    platform: "browser",
+  });
+  await page.addScriptTag({ content: outputFiles[0].text });
+  const n = 160;
+  // Count property reads instead of depending on wall time or machine load.
+  const result = await page.evaluate((n) => {
+    const { render, createComponent, createSignal, Heatmap, TraceWaterfall } =
+      window.ui;
+    let values = 0,
+      ids = 0;
+    const samples = Array.from({ length: n }, (_, i) => ({
+      label: "step " + i,
+      start: i,
+      duration: 1,
+      get value() {
+        values++;
+        return i;
+      },
+      get id() {
+        ids++;
+        return String(i);
+      },
+    }));
+    const [points, set] = createSignal(samples);
+    const [active, select] = createSignal(String(n - 1));
+    const dispose = render(
+      () => [
+        createComponent(Heatmap, {
+          label: "Count",
+          unit: "steps",
+          get points() {
+            return points();
+          },
+        }),
+        createComponent(TraceWaterfall, {
+          label: "Time",
+          get spans() {
+            return points();
+          },
+          get value() {
+            return active();
+          },
+        }),
+      ],
+      document.body,
+    );
+    const setup = { values, ids };
+    ids = 0;
+    select(String(n - 2));
+    const changed = ids;
+    const selected = () =>
+      document.querySelector("[aria-pressed=true] span").textContent;
+    const label = selected();
+    set(samples.slice(0, 4));
+    const fallback = selected();
+    const peak = document.querySelector(".op-heat span:last-child").style
+      .borderColor;
+    dispose();
+    return { setup, changed, label, fallback, peak };
+  }, n);
+  assert.equal(result.label, "step 158");
+  assert.equal(result.fallback, "step 0");
+  assert.match(result.peak, /100%/);
+  assert.ok(result.setup.values <= 5 * n, JSON.stringify(result));
+  assert.ok(
+    result.setup.ids <= 5 * n && result.changed <= 5 * n,
+    JSON.stringify(result),
+  );
+});

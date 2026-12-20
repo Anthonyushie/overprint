@@ -771,7 +771,9 @@ export function Chart(
 }
 
 export function Heatmap(p: Series) {
-  const high = () => Math.max(1, ...p.points.map((a) => a.value ?? 0));
+  const high = createMemo(() =>
+    p.points.reduce((max, point) => Math.max(max, point.value ?? 0), 1),
+  );
   return (
     <figure class="op-chart">
       <figcaption>

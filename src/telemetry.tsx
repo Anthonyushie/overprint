@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, Show } from "solid-js";
+import { createMemo, createSelector, createSignal, For, Show } from "solid-js";
 
 export type TraceSpan = {
   id: string;
@@ -7,8 +7,10 @@ export type TraceSpan = {
   duration: number;
   failed?: boolean;
 };
-const number = (value: number) =>
-  value.toLocaleString("en-US", { maximumFractionDigits: 2 });
+const decimal = /* @__PURE__ */ new Intl.NumberFormat("en-US", {
+  maximumFractionDigits: 2,
+});
+const number = (value: number) => decimal.format(value);
 export function TraceWaterfall(p: {
   label: string;
   spans: readonly TraceSpan[];
@@ -22,8 +24,11 @@ export function TraceWaterfall(p: {
   );
   const percent = (n: number) =>
     Math.min(100, Math.max(0, (n / (end() || 1)) * 100)) + "%";
-  const selected = () =>
-    p.spans.find((s) => s.id === (p.value ?? choice())) ?? p.spans[0];
+  const selected = createMemo(() => {
+    const id = p.value ?? choice();
+    return p.spans.find((s) => s.id === id) ?? p.spans[0];
+  });
+  const isSelected = createSelector(() => selected()?.id);
   const elapsed = () => p.elapsed ?? end();
   const valid = createMemo(() =>
     p.spans.every(
@@ -56,20 +61,21 @@ export function TraceWaterfall(p: {
         </div>
         <For each={p.spans}>
           {(s, i) => {
-            const state = () =>
+            const state = createMemo(() =>
               elapsed() < s.start
                 ? "waiting"
                 : elapsed() < s.start + s.duration
                   ? "running"
                   : s.failed
                     ? "failed"
-                    : "done";
+                    : "done",
+            );
             return (
               <button
                 type="button"
                 class="op-span"
                 data-state={state()}
-                aria-pressed={selected().id === s.id}
+                aria-pressed={isSelected(s.id)}
                 aria-description={
                   state() + ", starts at " + number(s.start) + " ms"
                 }
