@@ -6,19 +6,24 @@ import { compileSolid } from "../src/compiler/index.js";
 import rows from "../src/catalog.json" with { type: "json" };
 import { resolve } from "node:path";
 import { sources, display } from "./examples.js";
-const hosts = {
+const snippets = {
+  ...Object.fromEntries(rows.map(({ name }, i) => [name, display[i]])),
   React: await readFile("site/hosts/react.ts", "utf8"),
   Vue: await readFile("site/hosts/vue.ts", "utf8"),
 };
+await writeFile(
+  "dist/sources.js",
+  "export default " + JSON.stringify(snippets) + ";\n",
+);
+const catalog = rows.map(({ name, group, usage }) => ({ name, group, usage }));
 const examples = [
-  "export const hostExamples=" + JSON.stringify(hosts) + ";",
+  "export const catalog=" + JSON.stringify(catalog) + ";",
   'import {createSignal} from "solid-js";',
   "import {" + rows.map((c) => c.name).join(",") + '} from "../src/solid";',
   ...sources.map((s) => s.body),
   "export const examples=[" +
     rows.map((c) => c.name + "Example").join(",") +
     "];",
-  "export const exampleSources=" + JSON.stringify(display),
 ].join("\n");
 const plugin = {
   name: "solid",
@@ -40,6 +45,7 @@ await build({
   platform: "browser",
   format: "esm",
   plugins: [plugin, solidFiles],
+  external: ["./sources.js"],
   outfile: "dist/app.js",
   minify: true,
 });
@@ -55,6 +61,7 @@ const assets = [
   ...pages,
   ...styles,
   "app.js",
+  "sources.js",
   "library/overprint.css",
   "library/geist.woff2",
   "library/geist-mono.woff2",

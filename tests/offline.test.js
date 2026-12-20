@@ -35,6 +35,7 @@ test("offline preview is opt-in, reopens without a network and clears only its o
     );
   });
   assert.ok(paths.includes("/library/geist.woff2"));
+  assert.ok(paths.includes("/sources.js"));
   assert.ok(!paths.some((p) => p.includes("mcp") || p.endsWith(".json")));
   // Storage can be partially evicted while a worker is still registered.
   await page.evaluate(async () => {
@@ -57,9 +58,24 @@ test("offline preview is opt-in, reopens without a network and clears only its o
     await page.locator("html").getAttribute("data-theme"),
     "overprint-night",
   );
+  const requests = [];
+  page.on("request", (request) => {
+    if (request.url() === url + "sources.js") requests.push(request.url());
+  });
   await page.goto(url + "?group=ai#components");
   await page.locator(".op-network").waitFor();
   assert.equal(await page.locator(".example").count(), 4);
+  const source = page.locator('[data-name="NetworkGraph"] .kit-code');
+  assert.equal(await page.locator(".kit-code pre").count(), 0);
+  assert.equal(requests.length, 0);
+  await source.locator("summary").click();
+  assert.match(
+    await source.locator("code").textContent(),
+    /function NetworkGraphExample/,
+  );
+  await source.getByRole("button", { name: "Vue" }).click();
+  assert.match(await source.locator("code").textContent(), /overprint\/vue/);
+  assert.equal(requests.length, 1);
   await page.goto(url + "native.html");
   await page.getByLabel("Add a sleeve").check();
   await context.setOffline(false);

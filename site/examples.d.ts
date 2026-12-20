@@ -1,5 +1,4 @@
 declare module "virtual:examples" {
-  export const hostExamples: { React: string; Vue: string };
-  export const exampleSources: string[];
+  export const catalog: { name: string; group: string; usage: string }[];
   export const examples: (() => import("solid-js").JSX.Element)[];
 }

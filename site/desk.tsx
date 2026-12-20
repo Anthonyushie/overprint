@@ -4,7 +4,7 @@ import { createEffect, createSignal, For, Show, type JSX } from "solid-js";
 import { Button, Drawer, Icon } from "../src/solid";
 import { Stamp } from "./art";
 import type { Studio } from "./studio";
-import catalog from "../src/catalog.json";
+import { catalog } from "virtual:examples";
 
 export const pages = [
   { slug: "admin", name: "Overview", icon: "grid" },
