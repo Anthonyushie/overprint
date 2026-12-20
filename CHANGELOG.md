@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Compact the distributed styles and Solid library while preserving tree shaking.
 - Small imports now drop unrelated Solid templates and unused React and Vue data views from the consumer bundle.
 - The token CLI skips loading Babel and the Solid compiler until a TSX file needs compilation.
 - Scaled heatmaps and trace waterfalls to longer runs by computing the peak and selected span once per update.

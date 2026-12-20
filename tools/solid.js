@@ -20,6 +20,9 @@ export function bundleLibrary() {
     format: "esm",
     external: ["solid-js"],
     plugins: [solidFiles],
+    // Keep whitespace so esbuild retains the pure annotations for consumers.
+    minifyIdentifiers: true,
+    minifySyntax: true,
     metafile: true,
     write: false,
   });

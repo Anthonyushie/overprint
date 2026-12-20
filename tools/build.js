@@ -1,4 +1,5 @@
 import { mkdir, copyFile, readFile, writeFile, chmod } from "node:fs/promises";
+import { build, transform } from "esbuild";
 import { execFileSync } from "node:child_process";
 import { bundleLibrary } from "./solid.js";
 import { compileTokens } from "../src/compiler/index.js";
@@ -17,21 +18,15 @@ for (const name of ["geist", "geist-mono"]) {
 for (const name of ["tokens.json", "catalog.json", "mcp.js"])
   await copyFile("src/" + name, dir + name);
 await chmod(dir + "mcp.js", 0o755);
+const styles = ["overprint", "graph", "telemetry", "charts", "conversation"];
+const css = [
+  compileTokens(),
+  ":root{--op-grain:" + paperTile() + "}",
+  ...(await Promise.all(styles.map((name) => read("src/" + name + ".css")))),
+].join("\n");
 await writeFile(
   dir + "overprint.css",
-  compileTokens() +
-    ":root{--op-grain:" +
-    paperTile() +
-    "}\n" +
-    (await read("src/overprint.css")) +
-    "\n" +
-    (await read("src/graph.css")) +
-    "\n" +
-    (await read("src/telemetry.css")) +
-    "\n" +
-    (await read("src/charts.css")) +
-    "\n" +
-    (await read("src/conversation.css")),
+  (await transform(css, { loader: "css", minify: true })).code,
 );
 await writeFile(
   dir + "solid.js",
@@ -44,7 +39,6 @@ execFileSync(
 );
 console.log("Built private library");
 
-import { build } from "esbuild";
 await build({
   entryPoints: ["src/interop.ts", "src/vue.ts", "src/react.ts"],
   format: "esm",
