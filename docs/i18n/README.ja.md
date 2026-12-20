@@ -1,4 +1,4 @@
-![Overprint：Night テーマの生産状況グラフと、Paper Studies の印刷作品「Afterimage」を並べた画面](../../docs/overprint.jpg)
+![Overprint：Night テーマの Proof room で見る 28 日間の印刷実績](../overprint.jpg)
 
 # Overprint
 
@@ -29,6 +29,8 @@ npm run preview
 **⌘K** または **Ctrl+K** を押すと、別のサンプルへの移動、テーマの変更、**Paper** と **Compact** の切り替えができます。**Components** で **Source** を開くとコードが表示されます。**Tokens** では、適用中のカラーパレットと各種スケールを確認できます。
 
 ## 操作を試せる 6 つのサンプル
+
+[![Paper Studies を見る：「Daybreak」「Afterimage」「Tiled garden」](../paper-studies.jpg)](../previews/showcase.png)
 
 デモ名をクリックするとデスクトップ版のスクリーンショットが開きます。スマートフォン版は右端のリンクからご覧ください。
 

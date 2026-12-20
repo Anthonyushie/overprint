@@ -1,4 +1,4 @@
-![Overprint：采用 Night 主题的生产图表与 Paper Studies 中的印刷作品《Afterimage》并排展示](../../docs/overprint.jpg)
+![Overprint：Night 主题下的 Proof room 图表，展示 28 天的印刷量](../overprint.jpg)
 
 # Overprint
 
@@ -29,6 +29,8 @@ npm run preview
 按 **⌘K** 或 **Ctrl+K** 即可跳转到其他示例、更换主题，或在 **Paper** 和 **Compact** 之间切换。在 **Components** 中打开 **Source** 可以查看代码。**Tokens** 显示当前的调色板以及字号、间距等的分级取值。
 
 ## 六个可交互的示例
+
+[![查看 Paper Studies：《Daybreak》《Afterimage》和《Tiled garden》](../paper-studies.jpg)](../previews/showcase.png)
 
 点击示例名称查看桌面版截图，点击最后一列的链接查看手机版截图。
 

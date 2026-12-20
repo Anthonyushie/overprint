@@ -1,4 +1,4 @@
-![Overprint: диаграмма объёма печати в теме Night, рядом — оттиск «Afterimage» из коллекции Paper Studies](../../docs/overprint.jpg)
+![Overprint: объём печати за 28 дней в разделе Proof room с темой Night](../overprint.jpg)
 
 # Overprint
 
@@ -29,6 +29,8 @@ npm run preview
 Нажмите **⌘K** или **Ctrl+K**, чтобы переходить между примерами, менять тему или переключаться между режимами **Paper** и **Compact**. В разделе **Components** откройте **Source**, чтобы посмотреть код. В разделе **Tokens** показаны текущая палитра и шкалы.
 
 ## Шесть интерактивных примеров
+
+[![Открыть Paper Studies: Daybreak, Afterimage и Tiled garden](../paper-studies.jpg)](../previews/showcase.png)
 
 Нажмите на название примера, чтобы открыть снимок экрана с версией для компьютера. Ссылки на мобильную версию — в последнем столбце.
 

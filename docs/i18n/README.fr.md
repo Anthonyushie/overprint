@@ -1,4 +1,4 @@
-![Overprint : le graphique de production avec le thème Night à côté du tirage Afterimage de Paper Studies](../../docs/overprint.jpg)
+![Overprint : 28 jours de production en imprimerie dans Proof room avec le thème Night](../overprint.jpg)
 
 # Overprint
 
@@ -29,6 +29,8 @@ Ajoutez `?theme=night#proof` à la fin de l’URL affichée dans le terminal et 
 Appuyez sur **⌘K** ou **Ctrl+K** pour passer d’un exemple à l’autre, changer de thème ou activer et désactiver les options **Paper** et **Compact**. Dans **Components**, ouvrez **Source** pour voir le code. **Tokens** affiche la palette et les échelles actives.
 
 ## Six exemples interactifs
+
+[![Voir Paper Studies : Daybreak, Afterimage et Tiled garden](../paper-studies.jpg)](../previews/showcase.png)
 
 Sélectionnez le nom d’une démonstration pour voir la capture d’écran sur ordinateur ou utilisez la dernière colonne pour voir la version mobile.
 

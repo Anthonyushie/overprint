@@ -1,4 +1,4 @@
-![Overprint: the Night production chart alongside the Afterimage print from Paper Studies](docs/overprint.jpg)
+![Overprint: 28 days of print production in the Night theme, from Proof room](docs/overprint.jpg)
 
 # Overprint
 
@@ -29,6 +29,8 @@ Open the printed URL and append `?theme=night#proof`. The demos use fictional da
 Press **⌘K** or **Ctrl+K** to jump between examples, switch themes or toggle **Paper** and **Compact**. In **Components**, open **Source** to see the code. **Tokens** shows the active palette and scales.
 
 ## Six working examples
+
+[![View Paper Studies: Daybreak, Afterimage and Tiled garden](docs/paper-studies.jpg)](docs/previews/showcase.png)
 
 Open a name for the desktop screenshot, or use the last column for the phone view.
 

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Featured the Proof room production chart in the README header and linked the Paper Studies prints to the gallery preview in all eight languages.
 - Licensed Overprint under MIT, included third-party notices in the private package and clarified React and Vue support in all eight README editions.
 - Heatmaps and waterfalls compute the peak and selected span once per update. Network graphs reuse their layout until orientation or graph inputs change.
 - Charts build data tables on first expansion and update only the affected cursor markers. The dashboard now totals both reporting periods in one pass.

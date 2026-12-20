@@ -1,4 +1,4 @@
-![Overprint: Produktionsdiagramm im Design Night neben dem Druck „Afterimage“ aus Paper Studies](../../docs/overprint.jpg)
+![Overprint: 28 Tage Druckproduktion in der Ansicht „Proof room“ im Design Night](../overprint.jpg)
 
 # Overprint
 
@@ -29,6 +29,8 @@ Hänge `?theme=night#proof` an die ausgegebene URL an und öffne sie im Browser.
 Drücke **⌘K** oder **Ctrl+K**, um zwischen Beispielen zu springen, das Design zu wechseln oder zwischen **Paper** und **Compact** umzuschalten. Öffne in **Components** die Ansicht **Source**, um den Quellcode zu sehen. Unter **Tokens** findest du die aktive Farbpalette und die aktuellen Skalen.
 
 ## Sechs interaktive Beispiele
+
+[![Paper Studies ansehen: Daybreak, Afterimage und Tiled garden](../paper-studies.jpg)](../previews/showcase.png)
 
 Klicke auf den Namen einer Demo, um den Screenshot der Desktopansicht zu öffnen. Die Smartphoneansicht findest du in der letzten Spalte.
 
