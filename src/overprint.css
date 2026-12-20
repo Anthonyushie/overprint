@@ -697,6 +697,8 @@ body.op[data-finish="paper"]::after {
   color: var(--op-muted);
 }
 .op-commands [role="listbox"] {
+  /* Hidden group labels belong to the scrolling list, not the dialog. */
+  position: relative;
   max-height: min(44dvh, 24rem);
   overflow: auto;
   overscroll-behavior: contain;

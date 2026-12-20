@@ -563,10 +563,10 @@ function Catalogue() {
                 <p>{c.usage}</p>
               </div>
               <Stack>
+                <Source name={c.name} hosts={c.group === "AI tools"} />
                 <Panel>
                   <Demo />
                 </Panel>
-                <Source name={c.name} hosts={c.group === "AI tools"} />
               </Stack>
             </article>
           );
