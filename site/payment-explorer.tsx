@@ -1,63 +1,83 @@
-import { batch, createMemo, createSignal, onCleanup, Show } from "solid-js";
 import {
-  Button,
-  Grid,
-  NetworkGraph,
-  Notice,
-  Panel,
-  RankedBars,
-  Row,
-  Stack,
-  TraceWaterfall,
-} from "../src/solid";
+  batch,
+  createMemo,
+  createSignal,
+  For,
+  onCleanup,
+  Show,
+} from "solid-js";
+import { Button, Notice, Switch, TraceWaterfall } from "../src/solid";
 import {
   amount,
   attempts,
+  carried,
+  channelAt,
+  channels,
   duration,
-  edges,
   nameOf,
-  nodes,
   nodeState,
+  order,
   recipient,
   sender,
+  tokenAt,
   totalFee,
-  turnaround,
 } from "./payment";
+import { Mark, PaymentRoute } from "./payment-route";
 
-// The trace covers under half a second, so replay it slowly enough to follow.
-const slowdown = 5;
-const sats = (value: number) => value.toLocaleString("en-US") + " sats";
-const fees = attempts.flatMap((attempt) =>
-  attempt.fees.map((fee) => ({
-    label: nameOf(fee.node) + " · " + attempt.label,
-    value: fee.sats,
-  })),
-);
+// A payment takes under half a second. Slow it down enough to follow.
+const slowdown = 8;
+const number = (value: number) => value.toLocaleString("en-US");
+const names = (ids: readonly string[]) => ids.map(nameOf).join(" and ");
 const reducedMotion = () =>
   document.body.dataset.motion === "reduce" ||
   matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** An invented pattern that stands in for a real proof of payment. */
+function Proof() {
+  const turns = [0, 2, 1, 3, 1, 0, 3, 2, 3, 1, 0, 2, 2, 3, 0, 1, 1, 2, 3, 0];
+  return (
+    <svg class="pay-proof" viewBox="0 0 200 40" aria-hidden="true">
+      <For each={turns}>
+        {(turn, i) => (
+          <path
+            d="M0 0h20a20 20 0 0 1-20 20z"
+            transform={`translate(${(i() % 10) * 20} ${i() > 9 ? 20 : 0}) rotate(${turn * 90} 10 10)`}
+          />
+        )}
+      </For>
+    </svg>
+  );
+}
 
 export function PaymentExplorer() {
   const [step, setStep] = createSignal(-1);
   const [time, setTime] = createSignal(0);
   const [selected, select] = createSignal<string>(sender);
+  const [reveal, setReveal] = createSignal(true);
   const attempt = createMemo(() => attempts[step()]);
   const spans = createMemo(() => attempt()?.spans ?? []);
   const phase = createMemo(() => {
     const current = attempt();
     if (!current) return "ready";
-    if (time() < turnaround(current)) return "sending";
-    if (time() < duration(current)) return "returning";
+    if (time() < duration(current)) return "sending";
     return current.failure ? "failed" : "paid";
   });
-  const running = () => phase() === "sending" || phase() === "returning";
-  // Getters keep the graph layout while playback changes the states.
-  const graph = nodes.map((node) => ({
-    ...node,
-    get state() {
-      return nodeState(attempt(), time(), node.id);
-    },
-  }));
+  const running = () => phase() === "sending";
+  // The ticket quotes the route that the button will try next.
+  const quote = createMemo(
+    () => attempts[phase() === "failed" ? step() + 1 : Math.max(0, step())],
+  );
+  const total = () => amount + totalFee(quote());
+  const via = () => quote().fees.map((fee) => fee.node);
+  const wallet = createMemo(() =>
+    channels
+      .filter((channel) => channel.from === sender)
+      .map((channel) => channelAt(attempt(), time(), channel))
+      .reduce((sum, now) => ({
+        free: sum.free + now.free,
+        held: sum.held + now.held,
+      })),
+  );
   const match = createMemo(() => spans().find((s) => s.node === selected()));
   // The trace always marks one row. Keep it when a node has no row to match.
   const row = createMemo<string | undefined>(
@@ -95,131 +115,204 @@ export function PaymentExplorer() {
       });
   }
 
-  const action = () =>
-    running()
-      ? "Sending…"
-      : ["Send payment", "Try another route", "Start again"][step() + 1];
-  const status = () =>
-    running()
-      ? "pending"
-      : phase() === "failed"
-        ? "error"
-        : phase() === "paid"
-          ? "success"
-          : "neutral";
+  // The wallet only reports what a sender can know at each moment.
   const message = createMemo(() => {
-    const current = attempt();
-    const failure = current?.failure;
-    const to = nameOf(recipient);
+    const failure = attempt()?.failure;
     switch (phase()) {
       case "sending":
-        return (
-          <>
-            <strong>{current.label} is on its way.</strong> Each node forwards
-            the payment to the next one.
-          </>
-        );
-      case "returning":
-        return failure ? (
-          <>
-            <strong>A hop failed.</strong> The error is returning to You.
-          </>
-        ) : (
-          <>
-            <strong>The payment reached {to}.</strong> The preimage, your proof
-            of payment, is returning to You.
-          </>
-        );
+        return "Sending. Waiting for an answer from the network.";
       case "failed":
         return (
           <>
             <strong>Payment failed.</strong> The hop from{" "}
             {nameOf(failure!.from)} to {nameOf(failure!.to)} failed. You paid
-            nothing. Try another route.
+            nothing. Try another route for {totalFee(quote())} sats.
           </>
         );
       case "paid":
         return (
           <>
-            <strong>Paid.</strong> {to} received {sats(amount)}. You paid{" "}
-            {sats(amount + totalFee(current))}, including {totalFee(current)}{" "}
-            sats in fees.
+            <strong>Paid.</strong> {nameOf(recipient)} received {number(amount)}{" "}
+            sats. The failed attempt cost no fee.
           </>
         );
       default:
-        return (
-          <>
-            <strong>Ready to send.</strong> Send {sats(amount)} to {to} and
-            follow each hop.
-          </>
-        );
+        return "You pay the routing fee only if the payment arrives.";
     }
+  });
+  // The cutaway tells the rest of the story, including what the wallet misses.
+  const story = createMemo(() => {
+    const current = attempt();
+    if (!current)
+      return "Each pipe is a payment channel. The filled part is ready to move toward Bakery.";
+    const now = tokenAt(current, time());
+    if (!now)
+      return current.failure
+        ? (reveal()
+            ? current.failure.reason + " Your wallet cannot see that."
+            : "Your wallet cannot see why.") +
+            " It only learns that the hop failed."
+        : `Every hold settled. ${names(via())} kept ${totalFee(current)} sats between them.`;
+    if (now.kind === "error")
+      return "The error travels back. Each channel releases its hold.";
+    if (now.kind === "preimage")
+      return "The proof of payment travels back. Each channel settles its hold.";
+    const hop = current.spans.findIndex((span) => span.from === now.from);
+    return current.spans[hop].failed
+      ? `${nameOf(now.from)} needs ${number(carried(current, hop))} sats on its side of this channel.${reveal() ? " It has far less." : ""}`
+      : `${nameOf(now.from)} ${now.from === sender ? "send" : "sends"} ${number(carried(current, hop))} sats to ${nameOf(now.to)}.`;
+  });
+  const about = createMemo(() => {
+    const id = selected();
+    if (id === sender)
+      return "You start the payment and pay every routing fee.";
+    if (id === recipient)
+      return "Bakery receives the order. It charges no routing fee.";
+    const fee = attempts
+      .flatMap((a) => a.fees)
+      .find((quoted) => quoted.node === id)!;
+    const failed = nodeState(attempt(), time(), id) === "failed";
+    return (
+      `${nameOf(id)} quotes ${fee.sats} sats to forward this payment.` +
+      (failed ? " It could not, so it earned nothing." : "")
+    );
   });
 
   return (
-    <section aria-label="Payment explorer" data-density="editorial">
-      <Panel>
-        <Stack>
-          <h2>Payment explorer</h2>
-          <Row>
-            {/* Button's pending state disables it, which would drop focus. */}
-            <Button
-              tone="primary"
-              aria-disabled={running()}
-              aria-busy={running()}
-              onClick={advance}
-            >
-              {action()}
-            </Button>
-          </Row>
-          <Notice status={status()}>{message()}</Notice>
-          <Show when={phase() === "failed" && attempt().failure}>
-            {(failure) => (
-              <p class="op-help">
-                Behind the scenes: {failure().reason} The sender cannot see that
-                balance. It only learns that the hop failed.
-              </p>
-            )}
-          </Show>
-          <NetworkGraph
-            label="Payment routes"
-            nodes={graph}
-            edges={edges}
-            value={selected()}
-            onChange={select}
-          />
-          <Show when={attempt() && !match()}>
-            <p class="op-help" role="status">
-              {nameOf(selected())} is not on this route, so it has no row in the
-              timing.
+    <section class="pay" aria-label="Payment explorer" data-density="editorial">
+      <div class="pay-wallet">
+        <div class="pay-order">
+          <div class="pay-balance">
+            <h2>Payment explorer</h2>
+            <p>
+              Your wallet{" "}
+              <strong>
+                {number(wallet().free)} <span>sats</span>
+              </strong>
+              <span class="pay-hold">
+                {wallet().held ? number(wallet().held) + " sats on hold" : ""}
+              </span>
             </p>
+          </div>
+          <div class="pay-ticket" data-paid={phase() === "paid"}>
+            <div class="pay-shop">
+              <Mark id={recipient} />
+              <h3>{nameOf(recipient)}</h3>
+              <Show when={phase() === "paid"} fallback={<span>Order</span>}>
+                <strong class="pay-stamp">Paid</strong>
+              </Show>
+            </div>
+            <table>
+              <caption class="op-sr-only">
+                {phase() === "paid" ? "Receipt" : "Order"}, in sats
+              </caption>
+              <tbody>
+                <For each={order}>
+                  {(line) => (
+                    <tr>
+                      <th scope="row">
+                        {line.count > 1 ? line.count + " × " : ""}
+                        {line.item}
+                      </th>
+                      <td>{number(line.sats)}</td>
+                    </tr>
+                  )}
+                </For>
+                <tr class="pay-fee">
+                  <th scope="row">
+                    Routing fee <small>via {names(via())}</small>
+                  </th>
+                  <td>{totalFee(quote())}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Total</th>
+                  <td>{number(total())} sats</td>
+                </tr>
+              </tfoot>
+            </table>
+            <Show when={phase() === "paid"}>
+              <div class="pay-proven">
+                <Proof />
+                <p>
+                  Sample proof of payment. Settled in {duration(attempt())} ms.
+                </p>
+              </div>
+            </Show>
+          </div>
+        </div>
+        <div class="pay-action">
+          <Notice
+            status={
+              phase() === "failed"
+                ? "error"
+                : phase() === "paid"
+                  ? "success"
+                  : "neutral"
+            }
+          >
+            {message()}
+          </Notice>
+          {/* Button's pending state disables it, which would drop focus. */}
+          <Button
+            tone="primary"
+            aria-disabled={running()}
+            aria-busy={running()}
+            onClick={advance}
+          >
+            {running()
+              ? "Sending…"
+              : phase() === "failed"
+                ? "Try another route"
+                : phase() === "paid"
+                  ? "Start again"
+                  : `Pay ${number(total())} sats`}
+          </Button>
+        </div>
+      </div>
+      <div class="pay-network">
+        <div class="pay-head">
+          <h3>Inside the network</h3>
+          <Switch
+            label="Show hidden balances"
+            checked={reveal()}
+            onChange={setReveal}
+          />
+        </div>
+        <p class="pay-story">{story()}</p>
+        <PaymentRoute
+          attempt={attempt()}
+          time={time()}
+          reveal={reveal()}
+          value={selected()}
+          onChange={select}
+        />
+        <ul class="pay-legend" aria-label="Channel key">
+          <li data-part="free">Ready to send</li>
+          <li data-part="held">On hold</li>
+          <li data-part="rest">Other side’s share</li>
+        </ul>
+        <p class="pay-about">
+          {about()}
+          <Show when={attempt() && !match()}>
+            {" "}
+            {nameOf(selected())} is not on this route.
           </Show>
-          <Grid>
-            <TraceWaterfall
-              label={(attempt()?.label ?? "Payment") + " timing"}
-              spans={spans()}
-              value={row()}
-              onChange={(id) =>
-                select(spans().find((span) => span.id === id)!.node)
-              }
-              elapsed={time()}
-            />
-            <Stack>
-              <RankedBars label="Quoted fees" unit="sats" items={fees} />
-              <p class="op-help">
-                {attempts
-                  .map((a) => a.label + " total: " + sats(totalFee(a)))
-                  .join(". ")}
-                . You pay fees only when a payment arrives.
-                <Show when={phase() === "failed" || step() > 0}>
-                  {" "}
-                  The failed attempt cost no fee.
-                </Show>
-              </p>
-            </Stack>
-          </Grid>
-        </Stack>
-      </Panel>
+        </p>
+        <details>
+          <summary>Hop timing</summary>
+          <TraceWaterfall
+            label={(attempt()?.label ?? "Payment") + " timing"}
+            spans={spans()}
+            value={row()}
+            onChange={(id) =>
+              select(spans().find((span) => span.id === id)!.node)
+            }
+            elapsed={time()}
+          />
+        </details>
+      </div>
     </section>
   );
 }

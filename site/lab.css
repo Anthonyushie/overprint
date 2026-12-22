@@ -313,3 +313,412 @@
     padding-inline: 6px;
   }
 }
+
+.pay {
+  display: grid;
+  grid-template-columns: minmax(300px, 356px) minmax(0, 1fr);
+  border: 1px solid var(--op-ink);
+  background: var(--op-panel);
+}
+.pay :is(h2, h3, p) {
+  margin: 0;
+}
+.pay :is(.pay-wallet, .pay-order) {
+  display: grid;
+  align-content: start;
+  gap: var(--op-space-4);
+  background: var(--op-yellow);
+}
+.pay-wallet {
+  padding: var(--op-space-5);
+  border-inline-end: 1px solid var(--op-ink);
+}
+.pay-balance :is(h2, p) {
+  color: #151515;
+}
+.pay-balance p {
+  margin-top: var(--op-space-4);
+  font-size: var(--op-type-1);
+}
+.pay-balance strong {
+  display: block;
+  font-size: 38px;
+  font-weight: 580;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.pay-balance strong span {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.pay-hold {
+  display: block;
+  min-height: 1.45em;
+}
+.pay-ticket {
+  padding: var(--op-space-4);
+  background: var(--op-panel);
+}
+.pay-ticket[data-paid="true"] {
+  padding-bottom: var(--op-space-6);
+  /* A torn edge, cut from the paper. */
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg)
+      bottom / 14px 7px repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - 7px) no-repeat;
+  animation: pay-print 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes pay-print {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.pay-shop {
+  display: flex;
+  align-items: center;
+  gap: var(--op-space-3);
+  padding-bottom: var(--op-space-3);
+  border-bottom: 1px solid var(--op-ink);
+}
+.pay-shop h3 {
+  flex: 1;
+  font-size: 20px;
+}
+.pay-shop span {
+  color: var(--op-muted);
+  font-size: var(--op-type-1);
+}
+.pay-mark {
+  display: block;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--op-ink);
+}
+.pay-shop .pay-mark {
+  width: 40px;
+  height: 40px;
+}
+.pay-ticket table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--op-type-1);
+}
+.pay-ticket :is(th, td) {
+  padding: 7px 0;
+  text-align: start;
+  font-weight: 400;
+  vertical-align: baseline;
+}
+.pay-ticket td {
+  text-align: end;
+  white-space: nowrap;
+  font-family: var(--op-mono);
+}
+.pay-ticket small {
+  display: block;
+  color: var(--op-muted);
+  font-size: var(--op-type-0);
+}
+.pay-fee > * {
+  border-top: 1px dashed var(--op-edge);
+}
+.pay-ticket tfoot :is(th, td) {
+  border-top: 1px solid var(--op-ink);
+  padding-block: 10px 0;
+  font-size: var(--op-type-2);
+  font-weight: 620;
+}
+.pay-proven {
+  margin-top: var(--op-space-4);
+  color: var(--op-muted);
+  font-size: var(--op-type-0);
+}
+.pay-proof {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--op-space-2);
+  fill: var(--op-ink);
+}
+.pay-stamp {
+  margin-block: -4px;
+  padding: 2px 12px;
+  border: 3px solid;
+  color: var(--op-good);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  rotate: -7deg;
+}
+.pay-action {
+  display: grid;
+  gap: var(--op-space-3);
+  padding: var(--op-space-3);
+  background: var(--op-panel);
+}
+.pay-action .op-button {
+  min-height: var(--op-control-4);
+  font-size: var(--op-type-2);
+}
+.pay-network {
+  display: grid;
+  align-content: start;
+  gap: var(--op-space-3);
+  min-width: 0;
+  padding: var(--op-space-5);
+}
+.pay-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--op-space-2) var(--op-space-4);
+  font-size: var(--op-type-1);
+}
+.pay-head h3 {
+  font-size: 20px;
+}
+.pay .pay-story {
+  max-width: 62ch;
+  min-height: 2.9em;
+  color: var(--op-ink);
+}
+.pay-map {
+  max-width: 860px;
+  width: 100%;
+  margin-inline: auto;
+}
+.pay-plane {
+  position: relative;
+}
+.pay-plane > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.pay-pipe {
+  fill: none;
+}
+.pay-pipe .wall {
+  stroke: var(--op-ink);
+  stroke-width: 21;
+}
+.pay-pipe .bore {
+  stroke: var(--op-well);
+  stroke-width: 18;
+}
+.pay-pipe .free {
+  stroke: var(--op-blue);
+  stroke-width: 18;
+}
+.pay-pipe .held {
+  stroke: var(--op-orange);
+  stroke-width: 18;
+}
+.pay-pipe .edge {
+  stroke: var(--op-ink);
+  stroke-width: 18;
+}
+.pay-pipe[data-hidden="true"] .wall {
+  stroke-dasharray: 5 4;
+}
+.pay-pipe[data-failed="true"] .wall {
+  stroke: var(--op-danger);
+  stroke-width: 24;
+}
+.pay-level {
+  position: absolute;
+  translate: -50% var(--shift);
+  font: 500 var(--op-type-0) / 1.35 var(--op-mono);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pay-level small {
+  display: block;
+  font-size: inherit;
+  color: var(--op-muted);
+}
+.pay-level[data-failed="true"] {
+  color: var(--op-danger);
+  font-weight: 700;
+}
+.op .pay-node {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 96px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--op-ink);
+  translate: -50% -30px;
+}
+.pay-tile {
+  position: relative;
+}
+.pay-badge {
+  position: absolute;
+  inset: -7px -7px auto auto;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  background: var(--op-ink);
+  color: var(--op-paper);
+}
+.pay-node[data-state="failed"] .pay-badge {
+  background: var(--op-danger);
+  color: var(--op-panel);
+}
+.pay-name {
+  line-height: 1.3;
+  font-size: var(--op-type-1);
+}
+.pay-name b {
+  padding: 1px 5px;
+  font-weight: 620;
+}
+.pay-name small {
+  display: block;
+  min-height: 1.3em;
+  color: var(--op-muted);
+  font-size: var(--op-type-0);
+}
+.pay-node:hover b {
+  text-decoration: underline;
+}
+.pay-node[aria-pressed="true"] b {
+  background: var(--op-selected);
+  color: var(--op-on-selected);
+}
+.pay-token {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  translate: -50% -50%;
+  border: 2px solid #151515;
+  border-radius: 50%;
+  background: var(--op-yellow);
+  color: #151515;
+  font: 700 12px var(--op-mono);
+  pointer-events: none;
+}
+.pay-token[data-kind="error"] {
+  border-radius: 0;
+  background: var(--op-danger);
+  border-color: var(--op-panel);
+  color: var(--op-panel);
+}
+.pay-token[data-kind="preimage"] {
+  background: var(--op-green);
+}
+.pay-map[data-plan="narrow"] {
+  max-width: 360px;
+}
+.pay-map[data-plan="narrow"] .pay-node {
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: center;
+  width: auto;
+  column-gap: 14px;
+  text-align: start;
+  translate: -30px -30px;
+}
+.pay-map[data-plan="narrow"] .pay-name b {
+  margin-inline-start: -5px;
+}
+.pay-map[data-plan="narrow"] .pay-level {
+  translate: 0 var(--shift);
+  text-align: start;
+}
+.pay-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--op-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--op-type-0);
+}
+.pay-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pay-legend li::before {
+  content: "";
+  width: 22px;
+  height: 11px;
+  border: 1px solid var(--op-ink);
+  background: var(--op-well);
+}
+.pay-legend [data-part="free"]::before {
+  background: var(--op-blue);
+}
+.pay-legend [data-part="held"]::before {
+  background: var(--op-orange);
+}
+.pay-about {
+  color: var(--op-muted);
+  font-size: var(--op-type-1);
+}
+.pay summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: var(--op-type-1);
+}
+.pay details[open] summary {
+  margin-bottom: var(--op-space-3);
+}
+/* In one column the pay button follows the reader, so the route stays in view
+   while the payment moves. */
+@media (max-width: 1100px) {
+  .pay {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pay .pay-wallet {
+    display: contents;
+  }
+  .pay .pay-order {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    padding: var(--op-space-5);
+    border-bottom: 1px solid var(--op-ink);
+  }
+  .pay-action {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    order: 1;
+    border-top: 1px solid var(--op-ink);
+  }
+  .pay-network :is(button, input, summary) {
+    scroll-margin-block: 120px 200px;
+  }
+}
+@media (max-width: 480px) {
+  .pay .pay-order,
+  .pay-network {
+    padding: var(--op-space-4) var(--op-space-3);
+  }
+}
+@media (forced-colors: active) {
+  .pay-pipe .free {
+    stroke: Highlight;
+  }
+  .pay-pipe :is(.wall, .edge) {
+    stroke: CanvasText;
+  }
+  .pay-legend li::before,
+  .pay-mark,
+  .pay-token {
+    forced-color-adjust: none;
+  }
+}
