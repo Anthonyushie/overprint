@@ -1,0 +1,124 @@
+/* @theme overprint */
+
+@import "default";
+
+section {
+  --paper: #fafafa;
+  --ink: #1f1f1f;
+  --muted: #5d5d60;
+  --accent: #204ad6;
+  --tint: #ebefff;
+  --rule: #d9d9da;
+  box-sizing: border-box;
+  padding: 72px 88px;
+  color: var(--ink);
+  background: var(--paper);
+  font: 32px/1.4 Geist, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+  justify-content: center;
+}
+
+section.night {
+  --paper: #100d16;
+  --ink: #f4f0f5;
+  --muted: #b9b1c2;
+  --accent: #d3a4ff;
+  --tint: #2c2036;
+  --rule: #3c3446;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12px;
+  background: linear-gradient(to right, #2457f5 0 45%, #d9a2fb 45% 66%, #ffe500 66% 82%, #ff6b0a 82% 94%, #05cf6b 94%);
+}
+
+section h1,
+section h2,
+section h3 {
+  color: var(--ink);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  border: 0;
+  padding: 0;
+  margin: 0 0 28px;
+}
+
+section h1 { font-size: 82px; }
+section h2 { font-size: 56px; }
+section h3 { font-size: 40px; }
+section strong, section a { color: var(--accent); }
+
+section header,
+section footer,
+section::after {
+  color: var(--muted);
+  font: 19px/1.4 "Geist Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .035em;
+}
+
+section header,
+section footer {
+  left: 88px;
+  right: 150px;
+  padding: 0;
+}
+
+section header { top: 43px; }
+section footer, section::after { bottom: 36px; }
+section::after { right: 88px; }
+
+section table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-size: .86em;
+  border-collapse: collapse;
+}
+
+section table tr, section table tr:nth-child(even) {
+  border: 0;
+  color: var(--ink);
+  background-color: transparent;
+}
+
+section table th,
+section table td {
+  padding: .48em .65em;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+section table th {
+  border-block: 2px solid var(--ink);
+  font-weight: 600;
+}
+
+section table td[align="right"] {
+  font-family: "Geist Mono", ui-monospace, monospace;
+}
+
+section table tr:last-child { background-color: var(--tint); }
+
+section table + p { margin-top: .7em; font-size: .8em; color: var(--muted); }
+
+section blockquote {
+  margin: 12px 0;
+  border-left: 8px solid var(--accent);
+  padding: .7em 1em;
+  color: var(--ink);
+  background-color: var(--tint);
+}
+
+section :not(pre) > code {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+section.lead h1 { font-size: 102px; }
+section.lead p { max-width: 47ch; color: var(--muted); }

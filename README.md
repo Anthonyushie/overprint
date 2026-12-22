@@ -10,7 +10,7 @@ Build data-rich interfaces with the typography of a print studio.
 
 Use Overprint with plain HTML and CSS, all 52 SolidJS components, or the six components available in each React and Vue adapter. Geist sets the headlines. Geist Mono lines up the figures. Use the same type and spacing scales for a poster catalogue, a print queue or a trace of parallel tool calls. Switch a single panel to **Night** without changing the rest of the page.
 
-[Integration guide](docs/guide.md) · [Component catalogue](src/catalog.json) · [Design brief](docs/spec.md) · [Changes](CHANGELOG.md)
+[Integration guide](docs/guide.md) · [Component catalogue](src/catalog.json) · [Themes for other apps](themes/) · [Design brief](docs/spec.md) · [Changes](CHANGELOG.md)
 
 ## Try the gallery
 

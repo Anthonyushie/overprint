@@ -1,0 +1,82 @@
+/* Overprint Pop for docsify 4. Load after the vue theme. */
+:root {
+  --theme-color: #204ad6;
+  --op-paper: #fafafa;
+  --op-ink: #1f1f1f;
+  --op-rule: #d9d9da;
+  --op-wash: #ebefff;
+}
+
+body,
+.sidebar,
+.sidebar-toggle {
+  color: var(--op-ink);
+  background: var(--op-paper);
+  font-family: Geist, system-ui, sans-serif;
+}
+
+.sidebar > h1,
+.markdown-section :is(h1, h2, h3, strong) {
+  font-weight: 650;
+  color: inherit;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.sidebar ul li a,
+.markdown-section .anchor span,
+.markdown-section :is(h1, h2, h3) a {
+  color: inherit;
+}
+
+.markdown-section {
+  max-width: 52rem;
+  padding: 1.5rem clamp(1rem, 5vw, 3rem) 4rem;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.markdown-section h1 {
+  border-top: 0.14em solid;
+  padding-top: 0.6em;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.markdown-section blockquote {
+  color: inherit;
+  background: var(--op-wash);
+  padding: 0.25rem 1rem;
+}
+
+.markdown-section tr,
+.markdown-section tr:nth-child(2n) {
+  border: 0;
+  background: transparent;
+}
+
+.markdown-section :is(th, td) {
+  padding: 0.65em 1em;
+  border: 0;
+  border-bottom: 1px solid var(--op-rule);
+}
+
+.markdown-section th {
+  border-bottom: 2px solid;
+}
+
+.markdown-section tr:hover {
+  background: var(--op-wash);
+}
+
+:focus-visible {
+  outline: 3px solid var(--theme-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .content {
+    transition: none;
+  }
+}
