@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Open Workspace in Components to try Payment explorer. Send a fictional Lightning payment, see where it fails and retry on another route.
 - Show the Components heading and navigation while examples load. Keep those links usable if the gallery download fails.
 - Precompress preview text with Brotli during the build. Browsers can still request gzip or uncompressed text and fonts keep their original bytes.
 - Fetch the gallery module immediately on direct Components links, without downloading it on other pages.

@@ -10,6 +10,7 @@ import {
   setQuery,
 } from "./catalogue-state";
 import { Source } from "./source";
+import { PaymentExplorer } from "./payment-explorer";
 import { RecordClub } from "./record-club";
 export default function Catalogue() {
   const visible = createMemo(() => {
@@ -61,6 +62,7 @@ export default function Catalogue() {
       </div>
       <Show when={group() === "Workspace" && !query()}>
         <RecordClub />
+        <PaymentExplorer />
       </Show>
       <For
         each={visible()}
