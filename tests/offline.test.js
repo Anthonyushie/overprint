@@ -36,7 +36,11 @@ test("offline preview is opt-in, reopens without a network and clears only its o
   });
   assert.ok(paths.includes("/library/geist.woff2"));
   assert.ok(paths.includes("/sources.js"));
-  assert.ok(paths.includes("/shared.js"));
+  const shared = await page
+    .locator('link[rel="modulepreload"][href^="./shared-"]')
+    .evaluateAll((links) => links.map((link) => new URL(link.href).pathname));
+  assert.ok(shared.length > 0);
+  for (const path of shared) assert.ok(paths.includes(path), path);
   assert.ok(paths.includes("/catalogue.js"));
   assert.ok(!paths.some((p) => p.includes("mcp") || p.endsWith(".json")));
   // Storage can be partially evicted while a worker is still registered.

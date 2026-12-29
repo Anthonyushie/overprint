@@ -3,6 +3,7 @@ import { Icon } from "../src/solid";
 import {
   channelAt,
   channels,
+  nameOf,
   nodes,
   nodeState,
   recipient,
@@ -173,6 +174,13 @@ export function PaymentRoute(p: {
     return words[now];
   };
   const token = createMemo(() => tokenAt(p.attempt, p.time));
+  const channelStates = channels.map((channel) =>
+    createMemo(() => ({
+      ...channelAt(p.attempt, p.time, channel),
+      failed: state(channel.from) === "failed",
+      visible: p.reveal || channel.from === sender,
+    })),
+  );
 
   return (
     <div
@@ -188,26 +196,23 @@ export function PaymentRoute(p: {
       >
         <svg viewBox={"0 0 " + plan().size.join(" ")} aria-hidden="true">
           <For each={channels}>
-            {(channel) => {
+            {(channel, i) => {
               const path = createMemo(() => {
                 const [a, b, c, d] = curve(plan(), channel);
                 return `M${a} C${b} ${c} ${d}`;
               });
-              const now = createMemo(() =>
-                channelAt(p.attempt, p.time, channel),
-              );
+              const now = channelStates[i()];
               const free = () => now().free / channel.size;
               const held = () => now().held / channel.size;
-              const visible = () => p.reveal || channel.from === sender;
               return (
                 <g
                   class="pay-pipe"
-                  data-hidden={!visible()}
-                  data-failed={state(channel.from) === "failed"}
+                  data-hidden={!now().visible}
+                  data-failed={now().failed}
                 >
                   <path class="wall" d={path()} />
                   <path class="bore" d={path()} />
-                  <Show when={visible()}>
+                  <Show when={now().visible}>
                     <path
                       class="free"
                       d={path()}
@@ -234,24 +239,23 @@ export function PaymentRoute(p: {
         </svg>
         <For each={channels}>
           {(channel, i) => {
-            const now = () => channelAt(p.attempt, p.time, channel);
-            const failed = () => state(channel.from) === "failed";
-            const visible = () => p.reveal || channel.from === sender;
+            const now = channelStates[i()];
             return (
               <span
                 class="pay-level"
-                data-failed={failed()}
+                data-failed={now().failed}
                 style={{
                   ...place(plan().labels[i()]),
                   "--shift": plan().labels[i()][2],
                 }}
               >
-                {visible()
-                  ? (failed() ? "Only " : "") + short(now().free) + " ready"
-                  : failed()
+                <span class="op-sr-only">{nameOf(channel.from)} to {nameOf(channel.to)}: </span>
+                {now().visible
+                  ? (now().failed ? "Only " : "") + short(now().free) + " ready"
+                  : now().failed
                     ? "Hop failed"
                     : "Hidden"}
-                <Show when={visible() && now().held}>
+                <Show when={now().visible && now().held}>
                   <small>{short(now().held)} on hold</small>
                 </Show>
               </span>

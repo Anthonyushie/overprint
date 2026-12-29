@@ -1,4 +1,4 @@
-import { createMemo, For, Show } from "solid-js";
+import { createMemo, ErrorBoundary, For, Show, Suspense } from "solid-js";
 import { examples, usage } from "virtual:examples";
 import { Button, Input, Notice, Panel } from "../src/solid";
 import {
@@ -10,8 +10,14 @@ import {
   setQuery,
 } from "./catalogue-state";
 import { Source } from "./source";
-import { PaymentExplorer } from "./payment-explorer";
+import { PressConsole } from "./press-console";
 import { RecordClub } from "./record-club";
+import { loadDemo } from "./load-demo";
+
+const PaymentExplorer = loadDemo(
+  async () => ({ default: (await import("./payment-explorer")).PaymentExplorer }),
+  "payments-demo.css",
+);
 export default function Catalogue() {
   const visible = createMemo(() => {
     const term = query().trim().toLowerCase();
@@ -60,9 +66,16 @@ export default function Catalogue() {
           )}
         </For>
       </div>
+      <Show when={group() === "Conversation" && !query()}>
+        <PressConsole />
+      </Show>
       <Show when={group() === "Workspace" && !query()}>
         <RecordClub />
-        <PaymentExplorer />
+        <ErrorBoundary fallback={<p role="alert">Couldn’t load Payment explorer. Reload to retry.</p>}>
+          <Suspense fallback={<p role="status">Loading Payment explorer…</p>}>
+            <PaymentExplorer />
+          </Suspense>
+        </ErrorBoundary>
       </Show>
       <For
         each={visible()}
@@ -83,7 +96,10 @@ export default function Catalogue() {
                 <h2>{c.name}</h2>
                 <p>{usage[c.i]}</p>
               </div>
-              <Source name={c.name} hosts={c.group === "AI tools"} />
+              <Source
+                name={c.name}
+                hosts={c.group === "AI tools" || c.group === "Conversation"}
+              />
               <Panel>
                 <Demo />
               </Panel>

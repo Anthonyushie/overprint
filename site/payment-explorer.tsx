@@ -242,34 +242,6 @@ export function PaymentExplorer() {
             </Show>
           </div>
         </div>
-        <div class="pay-action">
-          <Notice
-            status={
-              phase() === "failed"
-                ? "error"
-                : phase() === "paid"
-                  ? "success"
-                  : "neutral"
-            }
-          >
-            {message()}
-          </Notice>
-          {/* Button's pending state disables it, which would drop focus. */}
-          <Button
-            tone="primary"
-            aria-disabled={running()}
-            aria-busy={running()}
-            onClick={advance}
-          >
-            {running()
-              ? "Sending…"
-              : phase() === "failed"
-                ? "Try another route"
-                : phase() === "paid"
-                  ? "Start again"
-                  : `Pay ${number(total())} sats`}
-          </Button>
-        </div>
       </div>
       <div class="pay-network">
         <div class="pay-head">
@@ -312,6 +284,36 @@ export function PaymentExplorer() {
             elapsed={time()}
           />
         </details>
+      </div>
+      <div class="pay-action-wrap">
+        <div class="pay-action">
+          <Notice
+            status={
+              phase() === "failed"
+                ? "error"
+                : phase() === "paid"
+                  ? "success"
+                  : "neutral"
+            }
+          >
+            {message()}
+          </Notice>
+          {/* Button's pending state disables it, which would drop focus. */}
+          <Button
+            tone="primary"
+            aria-disabled={running()}
+            aria-busy={running()}
+            onClick={advance}
+          >
+            {running()
+              ? "Sending…"
+              : phase() === "failed"
+                ? "Try another route"
+                : phase() === "paid"
+                  ? "Start again"
+                  : `Pay ${number(total())} sats`}
+          </Button>
+        </div>
       </div>
     </section>
   );
