@@ -126,6 +126,7 @@ try {
         "activity",
         "lab",
         "proof",
+        "blackbox",
       ].entries()) {
         await page.goto(url + "#" + slug);
         await ready();
@@ -671,7 +672,7 @@ try {
   await audit("native");
   assert.deepEqual([...errors], []);
   console.log(
-    "96 default views, 8 Press views, layout comparison, native page, snapshots, scope, navigation, audio, focus and state passed",
+    "104 default views, 8 Press views, layout comparison, native page, snapshots, scope, navigation, audio, focus and state passed",
   );
 } finally {
   await browser?.close();

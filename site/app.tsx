@@ -46,7 +46,12 @@ import { createStudio } from "./studio";
 import { Dashboard } from "./dashboard";
 import { ProofRoom } from "./proof-room";
 import { Lab, CaptionStudy } from "./lab";
+import { loadDemo } from "./load-demo";
 const Catalogue = lazy(() => import("./catalogue"));
+const Blackbox = loadDemo(
+  async () => ({ default: (await import("./blackbox")).Blackbox }),
+  "blackbox-demo.css",
+);
 const names = ["Showcase", "Lab", "Admin", "Components", "Tokens", "Guide"];
 function Themes() {
   return (
@@ -66,7 +71,9 @@ function Themes() {
     </div>
   );
 }
-const demos = ["Paper Studies", "Side B", "Open Studio"];
+const featured = ["Paper Studies", "Side B", "Open Studio"];
+const demos = [...featured, "BLACKBOX"];
+const demoSlugs = ["showcase", "records", "workshops", "blackbox"];
 const themes = Object.keys(tokens.themes) as Theme[];
 // The comparison is URL-only and never overwrites normal preview preferences.
 const layout = () => new URLSearchParams(location.search).get("layout");
@@ -135,8 +142,7 @@ function App() {
   }
   const [page, setPage] = createSignal(location.hash.slice(1) || "showcase");
   const [commands, setCommands] = createSignal(false);
-  const index = () =>
-    Math.max(0, ["showcase", "records", "workshops"].indexOf(page()));
+  const index = () => Math.max(0, demoSlugs.indexOf(page()));
   const showcase = () =>
     !pages.some((n) => n.slug === page() && n.slug !== "showcase");
   createEffect(() => {
@@ -206,7 +212,7 @@ function App() {
     ...demos.map((label, i) => ({
       label,
       group: "Examples",
-      run: () => go(["showcase", "records", "workshops"][i]),
+      run: () => go(demoSlugs[i]),
     })),
     ...(["jobs", "admin"].includes(page())
       ? [{ label: "New job", group: "Actions", run: () => studio.edit() }]
@@ -436,10 +442,10 @@ function App() {
               <span class="op-meta">Examples</span>
             </button>
             <nav aria-label="Examples">
-              <For each={demos}>
+              <For each={featured}>
                 {(d, i) => (
                   <a
-                    href={"#" + ["showcase", "records", "workshops"][i()]}
+                    href={"#" + demoSlugs[i()]}
                     aria-current={index() === i() ? "page" : undefined}
                   >
                     <small>0{i() + 1}</small> {d}
@@ -453,6 +459,12 @@ function App() {
               <>
                 <Editions />
                 <CaptionStudy />
+                <div class="bar">
+                  <span class="op-meta">More examples / Synthetic data</span>
+                  <a class="op-button" href="#blackbox">
+                    BLACKBOX · Replay a CNC incident <Icon name="arrow" />
+                  </a>
+                </div>
               </>
             }
           >
@@ -461,6 +473,17 @@ function App() {
             </Match>
             <Match when={page() === "workshops"}>
               <Workshop />
+            </Match>
+            <Match when={page() === "blackbox"}>
+              <ErrorBoundary
+                fallback={
+                  <p role="alert">Couldn’t load BLACKBOX. Reload to retry.</p>
+                }
+              >
+                <Suspense fallback={<p role="status">Loading BLACKBOX…</p>}>
+                  <Blackbox />
+                </Suspense>
+              </ErrorBoundary>
             </Match>
           </Cases>
         </main>

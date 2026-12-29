@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add BLACKBOX at `#blackbox`. Replay a minute of synthetic machine signals, retry a failed inspection and review the evidence before downloading a local report.
 - Open Workspace in Components to try Payment explorer. Pay a fictional bakery over Lightning, watch a channel run short and retry on another route for a printed receipt.
 - Open Conversation in Components to try Press console, a synthetic preflight desk linking a four-step graph, timeline, token budget, evaluation matrix, tool retry, cancellation and operator approval.
 - Expose ChatTranscript, ChatComposer, ToolCall and ApprovalPrompt in the React 19, Vue 3.5 and Svelte 5 entries alongside complete agent console examples.
