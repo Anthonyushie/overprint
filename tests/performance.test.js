@@ -88,9 +88,13 @@ test("cold mobile Lab loads its heading, styles and fonts within 134 KiB", async
       .filter((r) => r.name.startsWith(location.origin))
       .map((r) => [new URL(r.name).pathname, r.encodedBodySize]);
   });
+  const shared = await page
+    .locator('link[rel="modulepreload"][href^="./shared-"]')
+    .evaluateAll((links) => links.map((link) => new URL(link.href).pathname));
+  assert.ok(shared.length > 0);
   for (const path of [
     "/app.js",
-    "/shared.js",
+    ...shared,
     "/site.css",
     "/library/overprint.css",
     "/library/geist.woff2",

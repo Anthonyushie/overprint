@@ -1,11 +1,11 @@
 import { solidFiles } from "./solid.js";
 import { createHash, hash as digest } from "node:crypto";
 import { brotliCompressSync } from "node:zlib";
-import { copyFile, readFile, writeFile } from "node:fs/promises";
+import { copyFile, readFile, readdir, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 import { compileSolid } from "../src/compiler/index.js";
 import rows from "../src/catalog.json" with { type: "json" };
-import { resolve } from "node:path";
+import { basename, resolve } from "node:path";
 import { sources, display } from "./examples.js";
 const snippets = {
   ...Object.fromEntries(rows.map(({ name }, i) => [name, display[i]])),
@@ -49,10 +49,11 @@ const plugin = {
     }));
   },
 };
-await build({
+const { metafile } = await build({
+  metafile: true,
   entryPoints: ["site/app.tsx", "site/catalogue.tsx"],
   splitting: true,
-  chunkNames: "shared",
+  chunkNames: "shared-[hash]",
   bundle: true,
   platform: "browser",
   format: "esm",
@@ -63,6 +64,9 @@ await build({
 });
 const pages = ["index.html", "native.html"];
 const styles = ["site.css", "desk.css", "press.css", "lab.css"];
+const demoStyles = (await readdir("site"))
+  .filter((name) => name.endsWith("-demo.css"))
+  .sort();
 await build({
   stdin: {
     contents: styles.map((name) => `@import "./${name}";`).join("\n"),
@@ -73,13 +77,28 @@ await build({
   outfile: "dist/site.css",
   minify: true,
 });
-for (const path of pages) await copyFile("site/" + path, "dist/" + path);
+if (demoStyles.length) {
+  await build({
+    entryPoints: demoStyles.map((name) => "site/" + name),
+    bundle: true,
+    outdir: "dist",
+    minify: true,
+  });
+}
+const preloads = metafile.outputs["dist/app.js"].imports
+  .filter(({ kind, external }) => kind === "import-statement" && !external)
+  .map(({ path }) => `<link rel="modulepreload" href="./${basename(path)}" />`);
+const index = await readFile("site/index.html", "utf8");
+await writeFile(
+  "dist/index.html",
+  index.replace("<!-- shared modules -->", preloads.join("\n    ")),
+);
+await copyFile("site/native.html", "dist/native.html");
 const assets = [
   ...pages,
   "site.css",
-  "app.js",
-  "shared.js",
-  "catalogue.js",
+  ...demoStyles,
+  ...Object.keys(metafile.outputs).map((path) => basename(path)),
   "sources.js",
   "library/overprint.css",
   "library/geist.woff2",

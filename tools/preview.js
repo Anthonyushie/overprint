@@ -28,7 +28,7 @@ export async function preview(port = 0) {
   const server = createServer(async (req, res) => {
     const pathname = new URL(req.url, "http://localhost").pathname;
     const file = pathname === "/" ? "index.html" : pathname.slice(1);
-    if (!/^(library\/)?[a-z0-9-]+\.(html|js|css|woff2|json)$/.test(file))
+    if (!/^(library\/)?[a-zA-Z0-9-]+\.(html|js|css|woff2|json)$/.test(file))
       return res.writeHead(404).end();
     const type = types[file.split(".").pop()];
     res.setHeader("Vary", "Accept-Encoding");
